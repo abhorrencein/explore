@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Darkroom</title>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/admin.css">
+<link rel="stylesheet" href="/assets/admin.css?v=3">
 </head>
 <body class="adm">
 <nav class="mini"><a href="/" class="brand">Darkroom</a>
@@ -77,9 +77,10 @@
       <div class="picbox">
         <span class="note">Editor's picture — pinned beside the note in a yellow-border frame (an old issue, you as a kid with one, anything)</span>
         <img id="hPicPrev" alt="" hidden>
-        <label>Image <input id="hPic" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label>Image — uploads the moment you pick it <input id="hPic" type="file" accept="image/jpeg,image/png,image/webp"></label>
         <label>Caption <input id="hPicCap" placeholder="Where it started."></label>
         <button id="hPicDel" type="button" class="ghost" hidden>Remove picture</button>
+        <pre id="hPicLog" class="log" hidden></pre>
       </div>
       <label>Spotify — paste a song / album / playlist link (shown as “Travel soundtrack”)
         <input id="hSpot" placeholder="https://open.spotify.com/track/…"></label>
@@ -110,6 +111,6 @@
 </main>
 
 <script src="/assets/vendor/exifr.js"></script>
-<script src="/assets/admin.js" type="module"></script>
+<script src="/assets/admin.js?v=3" type="module"></script>
 </body>
 </html>

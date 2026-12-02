@@ -241,3 +241,4 @@ figure{min-width:0}
 .cv-side .sound{margin:0 0 1.2rem;max-width:30rem}
 .cv-side .sound-lbl{font:500 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:.4rem}
 .cv-side .sound iframe{display:block;border-radius:12px}
+.foot{flex-wrap:wrap}.foot .ver{color:#F4EF32;font-weight:700}

@@ -415,9 +415,36 @@ function showPic() {
 $("#hPic").addEventListener("change", e => {
   const f = e.target.files[0]; if (!f) return;
   if (/heic|heif/i.test(f.type + f.name)) { alert("HEIC can't be read in the browser — export as JPEG first."); e.target.value = ""; return; }
-  PIC = { file: f, remove: false }; markDirty(); showPic();
+  PIC = { file: f, remove: false }; showPic(); savePic();
 });
-$("#hPicDel").onclick = () => { PIC = { file: null, remove: true }; $("#hPic").value = ""; markDirty(); showPic(); };
+$("#hPicDel").onclick = () => { if (!confirm("Remove the editor's picture?")) return; PIC = { file: null, remove: true }; $("#hPic").value = ""; showPic(); savePic(); };
+async function picChanges(fresh, log) { // mutates fresh, returns files + deletes
+  const files = [], dels = [], old = fresh.editorPic;
+  const oldPaths = old ? old.widths.map(w => "public" + old.src.replace("{w}", w)) : [];
+  if (PIC.file) {
+    log("  developing picture…");
+    const im = await processImage(PIC.file), v = Date.now().toString(36);
+    const src = `/img/home/editor-${v}-{w}.${im.ext}`;
+    im.outs.forEach(o => files.push({ path: "public" + src.replace("{w}", o.w), blob: o.blob }));
+    fresh.editorPic = { src, widths: im.widths, w: im.w, h: im.h, color: im.color, lqip: im.lqip };
+    dels.push(...oldPaths);
+  } else if (PIC.remove) { delete fresh.editorPic; dels.push(...oldPaths); }
+  if (fresh.editorPic) fresh.editorPic.caption = $("#hPicCap").value.trim();
+  return { files, dels };
+}
+async function savePic() {
+  const logEl = $("#hPicLog"); logEl.hidden = false; logEl.innerHTML = ""; const log = m => { logEl.innerHTML += m + "\n"; };
+  $("#hPic").disabled = true;
+  try {
+    const fresh = JSON.parse(await readFile("site.config.json") || "{}");
+    const { files, dels } = await picChanges(fresh, log);
+    files.push({ path: "site.config.json", blob: new Blob([JSON.stringify(fresh, null, 2) + "\n"]) });
+    const sha = await commit(files, dels, PIC.remove ? "Homepage: remove editor's picture" : "Homepage: editor's picture", log);
+    CFG.editorPic = fresh.editorPic; PIC = { file: null, remove: false }; $("#hPic").value = ""; showPic();
+    log("✓ uploaded"); await waitLive("/", sha, log);
+  } catch (e) { log("✗ " + (e?.message || e)); console.error(e); }
+  finally { $("#hPic").disabled = false; }
+}
 $("#hPicCap").addEventListener("input", markDirty);
 ["hName", "hAuthor", "hTag", "hBio", "hLinks", "hSpot", "hYt", "hSpotL", "hYtL", "hIntroT", "hIntro", "hSideT", "hSide"].forEach(id => $("#" + id).addEventListener("input", () => { markDirty(); if (id === "hBio") $("#hPrev").innerHTML = md($("#hBio").value); }));
 $("#hSave").onclick = async () => {
@@ -426,17 +453,7 @@ $("#hSave").onclick = async () => {
     const fresh = JSON.parse(await readFile("site.config.json") || "{}"); // keep keys this form doesn't touch
     Object.assign(fresh, { siteName: $("#hName").value.trim() || fresh.siteName, author: $("#hAuthor").value.trim(), tagline: $("#hTag").value.trim(), bio: $("#hBio").value.trim(), introTitle: $("#hIntroT").value.trim(), intro: $("#hIntro").value.trim(), sidebarTitle: $("#hSideT").value.trim(), sidebar: $("#hSide").value.trim(), spotify: $("#hSpot").value.trim(), youtube: $("#hYt").value.trim(), spotifyLabel: $("#hSpotL").value.trim(), youtubeLabel: $("#hYtL").value.trim(),
       links: $("#hLinks").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(([a, b]) => a && /^https?:\/\//.test(b || "")).map(([label, url]) => ({ label, url })) });
-    const files = [], dels = [], old = fresh.editorPic;
-    const oldPaths = old ? old.widths.map(w => "public" + old.src.replace("{w}", w)) : [];
-    if (PIC.file) {
-      log("  developing editor's picture…");
-      const im = await processImage(PIC.file), v = Date.now().toString(36);
-      const src = `/img/home/editor-${v}-{w}.${im.ext}`;
-      im.outs.forEach(o => files.push({ path: "public" + src.replace("{w}", o.w), blob: o.blob }));
-      fresh.editorPic = { src, widths: im.widths, w: im.w, h: im.h, color: im.color, lqip: im.lqip };
-      dels.push(...oldPaths);
-    } else if (PIC.remove) { delete fresh.editorPic; dels.push(...oldPaths); }
-    if (fresh.editorPic) fresh.editorPic.caption = $("#hPicCap").value.trim();
+    const { files, dels } = await picChanges(fresh, log);
     files.push({ path: "site.config.json", blob: new Blob([JSON.stringify(fresh, null, 2) + "\n"]) });
     const sha = await commit(files, dels, "Homepage: update bio & details", log);
     CFG = fresh; PIC = { file: null, remove: false }; $("#hPic").value = ""; showPic();

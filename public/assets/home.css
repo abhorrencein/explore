@@ -257,3 +257,6 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 @media (max-width:1100px){.mag .pinned{flex:0 1 300px}}
 @media (max-width:640px){.mag .pinned{flex-basis:100%;max-width:340px;margin-inline:auto}}
 @media (max-width:640px){.mag .about .side{flex-direction:column;flex-wrap:nowrap}.mag .pinned{width:88%;flex:none}}
+/* v1.0 QA */
+@media (max-width:1100px){.burst{margin-right:0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

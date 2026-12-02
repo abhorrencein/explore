@@ -135,7 +135,7 @@ const head = ({ title, desc, og }) => `<!doctype html>
 </head>`;
 
 const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${LOGO}<span>${esc(cfg.siteName)}</span></a><span class="right">${right}</span></nav>`;
-const foot = `<footer class="foot"><span>${esc(cfg.siteName)} by ${esc(cfg.author || "")}</span><span>${esc(cfg.tagline)}</span></footer>`;
+const foot = `<footer class="foot"><span>${esc(cfg.siteName)} by ${esc(cfg.author || "")}</span><span>${esc(cfg.tagline)}</span><span class="ver">Version ${esc(String(cfg.version || "1.0"))} — officially official</span></footer>`;
 const lightbox = `<div class="lb" hidden>
   <div class="lb-top"><span class="lb-n"></span><div class="lb-btns">
     <button data-a="full">Full resolution</button><button data-a="prev" aria-label="Previous">←</button><button data-a="next" aria-label="Next">→</button><button data-a="close" aria-label="Close">✕</button>
@@ -264,6 +264,7 @@ const home = `${homeHead}
   <nav><a href="#issues">Issues</a><i>/</i><a href="#places">Places</a><i>/</i><a href="#about">About</a></nav>
 </header>
 <main>
+<h1 class="vh">${esc(F.siteName)} — a visual diary by ${esc(F.author || "")}</h1>
 ${F.intro ? `<section class="what" id="what">
   <h2 class="what-h">${esc(F.introTitle || "What on earth is this?")}</h2>
   <div class="what-body">${(() => {
@@ -295,7 +296,7 @@ ${countries.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Noth
   <ul>${places.map(({ a, c, p }, i) => `<li style="--c:${["#F5228D", "#164BFF", "#20C9C3", "#F04424", "#A5D928", "#F4EF32"][i % 6]}"><a href="/${c.slug}#${esc(p.id)}">${esc(a)}<small>${esc(c.name)}</small></a></li>`).join("")}</ul>
 </section>
 </main>
-<footer class="foot"><span>${esc(F.siteName)} by ${esc(F.author || "")}</span><span>${esc(F.tagline)}</span></footer>
+<footer class="foot"><span>${esc(F.siteName)} by ${esc(F.author || "")}</span><span>${esc(F.tagline)}</span><span class="ver">Version ${esc(String(F.version || "1.0"))} — officially official</span></footer>
 <script src="/assets/site.js" defer></script>
 </body></html>`;
 await fs.writeFile("public/index.html", home);

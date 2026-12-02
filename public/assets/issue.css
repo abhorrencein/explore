@@ -40,3 +40,9 @@ html{font-family:var(--body)}
 .lb-cap .t{font:600 1.5rem/1.1 var(--head);text-transform:uppercase}
 .lb-cap .c{font-family:var(--serif)}
 .lb-top{border-bottom:4px solid var(--y)}
+/* v1.0 QA: long country names scale to the side column instead of pushing the page wider */
+.cover{grid-template-columns:min(72vw,calc((100svh - 3.4rem) * var(--car,1))) minmax(0,1fr)}
+.cv-side{container-type:inline-size;min-width:0}
+.cname{font-size:clamp(2.6rem,19cqi,9.5rem)}
+.inside a{overflow:hidden;container-type:inline-size}
+.inside span{font-size:clamp(.62rem,11cqi,.85rem);overflow-wrap:anywhere;hyphens:auto}
