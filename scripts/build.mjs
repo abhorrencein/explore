@@ -214,7 +214,7 @@ ${topbar(`${label(c)} &nbsp;·&nbsp; ${CT(c, "name")}`)}
 </header>
 ${(() => { // the fold-out map: every place in this Volume, numbered in running order
   const pl = uniq(ordered.map(area)).filter(a => a && c.map?.[a]).map(a => ({ a, p: ordered.find(q => area(q) === a && sideOf(q) !== "hidden") || ordered.find(q => area(q) === a) }));
-  const svg = volumeMap(c, pl); if (!svg) return "";
+  const svg = cfg.showMaps && volumeMap(c, pl); if (!svg) return "";
   return `<details class="foldout"><summary><b>${U("map_open", "Unfold the map")}</b><span class="fo-m">${pl.length} ${U("places_n", "places")} · ${U("map_scale", "not to scale, barely to anything")}</span></summary><div class="fo-in">${svg}<ol class="fo-key">${pl.map((x, i) => `<li><a href="#${esc(x.p.id)}"><span class="fk-n">${i + 1}</span>${L(esc(x.a), esc(areaHi(c, x.a)))}</a></li>`).join("")}</ol></div></details>`;
 })()}
 
@@ -299,11 +299,10 @@ ${foot}<script src="/assets/site.js?v=${V}" defer></script></body></html>`);
 
 // ---------- Foods from Around the World: the food shelf. Whatever we ate, all phone, untouched; grouped by country ----------
 {
-  const order = [...mainIssues, ...backIssues].map(c => c.name);
-  const byC = uniq(food.photos.map(p => p.country || "Somewhere")).sort((a, b) => ((order.indexOf(a) + 1) || 99) - ((order.indexOf(b) + 1) || 99));
+  const byC = uniq([...food.photos].sort((a, b) => a.file.localeCompare(b.file)).map(p => p.country || "Somewhere")); // in the order we ate our way through them
   const flat = byC.flatMap(n => food.photos.filter(p => (p.country || "Somewhere") === n));
   const data = flat.map((p, i) => ({ id: p.id, n: i + 1, lq: p.lqip, title: p.title, caption: p.caption, location: [p.location, p.country].filter(Boolean).join(", "), hi: hp_(food, p), tech: [phoneLine(p), tech(p)].filter(Boolean).join("  ·  "), src: largest(food, p), full: fullUrl(food, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
-  const ctryHi = n => { const c = countries.find(x => x.name === n && !isFood(x)); return c ? CT(c, "name") : esc(n); };
+  const ctryHi = n => { const c = countries.find(x => x.name === n && !isFood(x)); return c ? CT(c, "name") : L(esc(n), HI.ui?.[`fc_${n}`] && esc(HI.ui[`fc_${n}`])); };
   const html = `${head({ title: `Foods from Around the World — ${cfg.siteName}`, desc: "A culinary journey: whatever we have eaten around the world so far, shot on the phone.", og: "" })}
 <body class="foodpage">
 ${topbar(U("food_h", "Foods from Around the World"))}
@@ -390,7 +389,7 @@ const home0 = `${homeHead}
 <div id="issues">
 ${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Nothing developed yet.</p>`}
 </div>
-${(() => { const svg = regionMap(mainIssues, backIssues); return svg ? `<section class="mapsec" id="map"><h2 class="sec">${U("map_h", "The map")}<span>.</span></h2><p class="map-s">${U("map_s", "Everywhere so far, roughly. Yellow: the Volumes, click to go. Pencil hatching: been there before the Nikon. Not to scale, barely to anything.")}</p>${svg}</section>` : ""; })()}
+${(() => { const svg = cfg.showMaps && regionMap(mainIssues, backIssues); return svg ? `<section class="mapsec" id="map"><h2 class="sec">${U("map_h", "The map")}<span>.</span></h2><p class="map-s">${U("map_s", "Everywhere so far, roughly. Yellow: the Volumes, click to go. Pencil hatching: been there before the Nikon. Not to scale, barely to anything.")}</p>${svg}</section>` : ""; })()}
 <section class="food-tease"><a href="/food"><span class="ft-k">${U("food_k", "New: a culinary journey")}</span><b>${U("food_h", "Foods from Around the World")}</b><span class="ft-s">${food.photos.length ? `${food.photos.length} ${U("food_n", "plates")} · ${uniq(food.photos.map(p => p.country)).length} ${U("food_c", "countries")} · ${U("food_ph", "all shot on the phone")}` : U("food_soon", "Whatever we ate, wherever we were, shot on the phone. The kitchen's warming up.")} ▸</span></a>${food.photos.slice(0, 4).map(p => hp(food, p, "15vw")).join("")}</section>
 <section class="issues next-up"><div class="iss next"><span class="no">${U("vol", "Vol.")} ${vol((mainIssues.at(-1)?.issue || 0) + 1)}</span><b>${U("darkroom", "In the darkroom")}</b><small>${U("next_volume", "Next volume developing")}</small></div></section>
 
