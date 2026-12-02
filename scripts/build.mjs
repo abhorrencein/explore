@@ -266,8 +266,12 @@ const home = `${homeHead}
 <main>
 ${F.intro ? `<section class="what" id="what">
   <h2 class="what-h">${esc(F.introTitle || "What on earth is this?")}</h2>
-  <div class="what-body">${md(F.intro)}</div>
-  ${F.sidebar ? `<aside class="artdept"><h3>${esc(F.sidebarTitle || "")}</h3>${md(F.sidebar)}</aside>` : ""}
+  <div class="what-body">${(() => {
+    // "[[claude]]" in the intro = where Claude barges in; without it the box sits at the end
+    const box = F.sidebar ? `<aside class="artdept"><p class="scratch">${esc(F.sidebarTitle || "Record scratch")}</p>${md(F.sidebar)}</aside>` : "";
+    const [a, b] = String(F.intro).split(/\n*\[\[claude\]\]\n*/);
+    return b === undefined ? md(a) + box : md(a) + box + `<div class="resume">${md(b)}</div>`;
+  })()}</div>
 </section>` : ""}
 <section class="about" id="about">
   <h2 class="sec">Hello<span>.</span></h2>
