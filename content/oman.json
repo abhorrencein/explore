@@ -396,9 +396,9 @@
     {
       "id": "rhs-man-4x3",
       "file": "RHS Man 4x3.jpg",
-      "title": "RHS Man 4x3",
-      "caption": "",
-      "location": "",
+      "title": "Intermission",
+      "caption": "A man checks his phone on a brocade bench in the marble foyer.",
+      "location": "Royal Opera House, Muscat",
       "v": "hkul0",
       "camera": "Nikon Z5II",
       "lens": "Nikkor Z 24–200mm f/4–6.3",
@@ -415,14 +415,16 @@
       "ext": "webp",
       "color": "#d68742",
       "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoYABIAPtFaqU2oJKQpKAqpIBoJYgCdMzQ5adDoSNCPhc6TOKMZlgoAdjvKAADgldKZ6GbC8iK8dzAvoS1NOZ2bVj0tElyWU7VuxutLGuh/SDzTyy0isLcbkpPNn/jeiqBVL9HxhNWGAKf1AjG/FnAfnKGbJVCIXDNvNSW7WCrbzPZ3e8P+HWMKOQIrAdIbceIDZjaLVQ4HjPKyNZRXLC9waZzY1syJc7pAH9HsnAA=",
-      "bytes": 17793151
+      "bytes": 17793151,
+      "side": "b",
+      "reviewed": true
     },
     {
       "id": "rhs-seats",
       "file": "RHS Seats.jpg",
-      "title": "RHS Seats",
-      "caption": "",
-      "location": "",
+      "title": "House Seats",
+      "caption": "Red velvet rows waiting under carved teak arches.",
+      "location": "Royal Opera House, Muscat",
       "v": "hkuyu",
       "camera": "Nikon Z5II",
       "lens": "Nikkor Z 24–200mm f/4–6.3",
@@ -439,14 +441,16 @@
       "ext": "webp",
       "color": "#2f0a02",
       "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBQCdASoYABIAPtFaqU2oJSQiKAqpABoJYgCdMxgBqfybnDcSkspjxk2bfO6mj93EAAD+9B8VBRJH6s9l138YgJWXfqaTtZJCgO9bdkdhpNTioTx6YZMj4Z8TT+p5ghX1pKT17/TZT9UhUDAyQZ4j+N/A0DBbJIaHVI9iatuJLaYBbsIFL6Cj28TQAA==",
-      "bytes": 17657896
+      "bytes": 17657896,
+      "side": "b",
+      "reviewed": true
     },
     {
       "id": "rhs-detail",
       "file": "RHS Detail.jpg",
-      "title": "RHS Detail",
-      "caption": "",
-      "location": "",
+      "title": "The Fine Print",
+      "caption": "Carved teak lattice, close enough to count the curls.",
+      "location": "Royal Opera House, Muscat",
       "v": "hkvd3",
       "camera": "Nikon Z5II",
       "lens": "Nikkor Z 24–200mm f/4–6.3",
@@ -463,7 +467,9 @@
       "ext": "webp",
       "color": "#39150e",
       "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBACdASoYABgAPtFYpUyoJSOiKA1RABoJQBOgAiORQ8H8x/Jyfy6VnSRAAP7vE3FaOyWDCT5Wym0TjuHmolzu0nKRPoujK+Z8F2Pq6Vd2lONYj6UqOz5joSh8fMS952WZHTEkg73/k29JgAA=",
-      "bytes": 12646003
+      "bytes": 12646003,
+      "side": "b",
+      "reviewed": true
     }
   ],
   "color": "#1E3FA6"
