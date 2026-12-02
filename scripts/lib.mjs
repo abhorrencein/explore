@@ -3,41 +3,18 @@ import path from "node:path";
 import { existsSync } from "node:fs";
 
 export const ORIG = "originals";
-export const CONTENT = "content";
-export const IMG = "public/img";
-export const WIDTHS = [960, 2400];
-export const PALETTE = ["#D9381E", "#1E3FA6", "#0E6B4E", "#C2185B", "#C98A00", "#5B2A86"];
 
 export const cfg = JSON.parse(await fs.readFile("site.config.json", "utf8"));
 
-export const slug = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
-  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
-export const isCameraName = stem => /^(img|dsc|dscf|dscn|_dsc|_mg|pxl|gopr|dji|p\d{3}|r\d{3}|l\d{3})[_-]?\d+/i.test(stem);
-
-// "03 Marina Bay at dusk.jpg" -> "Marina Bay at dusk"
-export const titleOf = file => {
-  const stem = path.parse(file).name;
-  if (isCameraName(stem)) return "";
-  return stem.replace(/^\d+[\s._-]+/, "").replace(/[_]+/g, " ").replace(/\s+/g, " ").trim();
-};
-
 export async function loadCountries() {
-  if (!existsSync(CONTENT)) return [];
-  const files = (await fs.readdir(CONTENT)).filter(f => f.endsWith(".json"));
-  const all = await Promise.all(files.map(async f => JSON.parse(await fs.readFile(path.join(CONTENT, f), "utf8"))));
+  if (!existsSync("content")) return [];
+  const files = (await fs.readdir("content")).filter(f => f.endsWith(".json"));
+  const all = await Promise.all(files.map(async f => JSON.parse(await fs.readFile(path.join("content", f), "utf8"))));
   return all.sort((a, b) => a.issue - b.issue);
 }
 
-export const saveCountry = c => fs.writeFile(path.join(CONTENT, `${c.slug}.json`), JSON.stringify(c, null, 2) + "\n");
-
 export const esc = (s = "") => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 export const pad = n => String(n).padStart(2, "0");
-export const roman = n => ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"][n] || String(n);
-
-// "2026-11-14T19:05:00" -> Date in local wall-clock (no timezone shifting)
-export const wall = s => { if (!s) return null; const [d, t = "00:00:00"] = s.split("T"); const [y, m, dd] = d.split("-").map(Number); const [h, mi] = t.split(":").map(Number); return new Date(y, m - 1, dd, h, mi); };
-
 export function vivid(hex, light = 0.38, minSat = 0.5) {
   if (!hex) return null;
   let [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);

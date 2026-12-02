@@ -105,14 +105,11 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 .mag .bio p:first-child{font:italic 400 clamp(22px,2vw,26px)/1.25 var(--f-ed);column-span:all;max-width:36ch;font-size:clamp(22px,2vw,26px)}
 .mag .bio a{text-decoration-color:var(--acid);text-decoration-thickness:3px}
 .mag .about .side{grid-column:10/13;display:flex;flex-direction:column;gap:var(--s4)}
-.stat{font:500 11px/1.5 var(--f-mono);text-transform:uppercase;letter-spacing:.12em;border-top:3px solid var(--pap);padding-top:var(--s2)}
-.stat b{display:block;font:400 clamp(56px,6vw,96px)/.9 var(--f-hero);color:var(--acid);letter-spacing:-.02em}
 .mag .links{display:flex;flex-direction:column;gap:var(--s2);font:600 15px/1.1 var(--f-head);text-transform:uppercase;letter-spacing:.04em;padding:0}
 .mag .links a{text-decoration:none;background:var(--acid);color:var(--blk);padding:var(--s2) var(--s3);border:2px solid var(--blk);align-self:flex-start}
 
 /* ——— issues ——— */
 .issues{padding:var(--s8) var(--m);background:var(--verm);border-bottom:4px solid var(--blk)}
-.issue-list{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);margin-top:var(--s6);align-items:start}
 .iss{grid-column:span 5;display:block;text-decoration:none;background:var(--pap);border:var(--rule);box-shadow:10px 10px 0 var(--blk);padding:var(--s3) var(--s3) var(--s4);position:relative}
 .iss:nth-child(2n){grid-column:span 4;transform:rotate(1.5deg);margin-top:var(--s7)}
 .iss .hph{aspect-ratio:4/3;border:2px solid var(--blk)}
@@ -148,7 +145,7 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
   .film{grid-column:1/5;grid-row:8/10;margin-top:var(--s6);flex-direction:row}
   .film a{flex:1}
   .checks{grid-column:5/9;grid-row:9}
-  .essay-strip,.mag .about,.issue-list{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .essay-strip,.mag .about{grid-template-columns:repeat(8,minmax(0,1fr))}
   .prints{grid-column:1/-1}
   .index{grid-column:2/8;margin-top:var(--s7)}
   .mag .bio{grid-column:1/-1}
@@ -173,7 +170,7 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
   .stamp{grid-column:1/-1;grid-row:7;justify-self:start}
   .film{grid-column:1/-1;grid-row:8;margin-top:var(--s3)}
   .checks{grid-column:1/-1;grid-row:9}
-  .essay-strip,.mag .about,.issue-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .essay-strip,.mag .about{grid-template-columns:repeat(4,minmax(0,1fr))}
   .prints{overflow-x:auto;padding:var(--s3) 4px var(--s5);scroll-snap-type:x mandatory}
   .prints a{flex:0 0 62%;scroll-snap-align:center}
   .index{grid-column:1/-1}
@@ -188,11 +185,6 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 /* intro first, then the issues in order */
 .mag .about .side{grid-column:9/13}
 .mag .bio{grid-column:1/9}
-.mag .about .stat{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}
-.mag .about .stat b{display:inline;font-size:clamp(44px,4.4vw,72px)}
-.tv .vid{aspect-ratio:16/9;border:2px solid var(--blk);background:#000}
-.tv .vid iframe{width:100%;height:100%;display:block}
-.mag .sound.tv{background:var(--acid);transform:rotate(1.2deg)}
 .cov.way1{background-color:var(--blue)}
 .cov.way1 .exifbar,.cov.way1 .cov-deck span{background:var(--pap)}
 .essay-strip.way1{background-color:var(--lime)}
@@ -284,26 +276,12 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 @media (max-width:767px){.mag .colophon{padding:var(--s4)}.ver-l,.ver-t{grid-column:1/-1}.ver-l{flex-direction:row;flex-wrap:wrap;align-items:center;margin-bottom:var(--s3)}.ver-t{columns:1}}
 
 /* Back Issues — the phone-era archive: one contained, plain block */
-.backs{background:var(--blk);padding:var(--s8) var(--wrap);border-bottom:4px solid var(--blk)}
-.backs-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:var(--s5);background:var(--pap);border:2px dashed rgba(17,17,17,.55);outline:3px solid var(--pap);outline-offset:6px;padding:var(--s6)}
-.backs-head{grid-column:1/5;display:flex;flex-direction:column;gap:var(--s3)}
-.backs-k{font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase}
-.backs h2{font:400 clamp(40px,4.4vw,64px)/.9 var(--f-hero);text-transform:uppercase;letter-spacing:-.01em;border-bottom:3px solid var(--blk);padding-bottom:var(--s3)}
-.backs-note{font:400 14px/1.55 var(--f-mono);max-width:38ch}
-.backs-note b{font-weight:500;background:var(--acid);padding:0 3px}
 .shelf{grid-column:5/-1;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s4);align-content:start}
-.shelf a,.shelf .b-empty{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--blk)}
-.b-ph{display:block;aspect-ratio:1;overflow:hidden;border:2px solid var(--blk);background:#ddd}
-.b-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.shelf a:hover .b-ph{outline:3px solid var(--acid);outline-offset:-5px}
-.b-no{align-self:flex-start;background:var(--blk);color:var(--pap);font:500 11px/1 var(--f-mono);letter-spacing:.1em;padding:4px 6px}
+.shelf a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--blk)}
 .shelf b{font:600 18px/1.05 var(--f-head);text-transform:uppercase}
 .shelf small{font:400 11px/1.35 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;opacity:.75}
-.b-empty{border:2px dashed rgba(17,17,17,.45);padding:var(--s3);min-height:150px;justify-content:flex-end}
-@media (max-width:1199px){.backs-head{grid-column:1/-1}.shelf{grid-column:1/-1}.backs-in{grid-template-columns:repeat(8,minmax(0,1fr))}}
-@media (max-width:767px){.backs-in{grid-template-columns:1fr;padding:var(--s4);outline-offset:4px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}}
-.b-ph{position:relative;aspect-ratio:.77 !important;border:7px solid #FFCE00 !important;outline:2px solid var(--blk)}
-.b-mast{position:absolute;left:6px;top:5px;right:6px;font:400 13px/.9 var(--f-hero);text-transform:uppercase;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.6);font-style:normal}
+@media (max-width:1199px){.shelf{grid-column:1/-1}}
+@media (max-width:767px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}}
 
 /* ===== Hello: editor's note as numbered segments, props in place ===== */
 .mag .about .sec{grid-column:1/9}

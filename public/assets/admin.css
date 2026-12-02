@@ -28,8 +28,6 @@
 .card .meta{font:.66rem var(--mono);letter-spacing:.06em;color:var(--soft);margin-top:.45rem;line-height:1.5;word-break:break-word}
 .card .f{display:flex;flex-direction:column;gap:.6rem}
 .card .x{position:absolute;top:.6rem;right:0}
-.card .capwrap{position:relative}
-.card .capwrap .ghost{position:absolute;right:.35rem;bottom:.45rem;background:var(--cream)}
 .card.done{opacity:.55}
 .card .st{font:.66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--theme)}
 

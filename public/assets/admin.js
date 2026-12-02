@@ -215,8 +215,6 @@ const placeName = coords => !coords ? Promise.resolve("") : (geoQueue = geoQueue
 }));
 
 const settingsOf = x => [x.device === "phone" && `📱 ${x.camera}`, x.focal, x.aperture, x.shutter, x.iso && `ISO ${x.iso}`].filter(Boolean).join(" · ");
-const countryName = () => $("#country").value === "__new" ? $("#newName").value : countries.find(c => c.slug === $("#country").value)?.name;
-const tidy = t => t ? t.charAt(0).toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? "" : ".") : "";
 
 // ---------------- upload cards ----------------
 let items = [];
@@ -377,10 +375,10 @@ $("#publish").onclick = async () => {
       while ([...gc.photos, ...g.fresh].some(p => p.id === id)) id = `${slug(title)}-${k++}`;
       const { outs, ...meta } = img;
       const clean = await stripJpeg(it.file);
-      const { taken, ...exif } = it.exif; // capture time is used for ordering only, never published
+      const { taken, coords, ...exif } = it.exif; // capture time and GPS are used locally only (ordering, place name), never published
       if (back && !exif.camera) Object.assign(exif, { device: "phone", camera: site.backPhone || "Phone", lens: "" }); // exports often lose EXIF
       const v = Date.now().toString(36).slice(-5);
-      g.fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), note: it.note.trim(), ...(it.hero ? { hero: true } : {}), v, ...(it.alt ? { alt: it.alt } : {}), ...exif, ...meta, bytes: clean.size });
+      g.fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), ...(it.note.trim() ? { note: it.note.trim() } : {}), ...(it.hero ? { hero: true } : {}), v, ...(it.alt ? { alt: it.alt } : {}), ...exif, ...meta, bytes: clean.size });
       files.push({ path: `originals/${gc.folder}/${it.file.name}`, blob: clean });
       for (const o of outs) files.push({ path: `public/img/${gc.slug}/${imgName({ id, v, ext: img.ext }, o.w)}`, blob: o.blob });
       status(it, "ready to commit", "ok");

@@ -18,22 +18,9 @@ const short = c => isBack(c) ? (monthOf(c) || `B${pad(c.issue)}`) : `Vol. ${vol(
 const label = c => isBack(c) ? `Back Issue · ${monthOf(c) || `B${pad(c.issue)}`}` : `Volume ${vol(c.issue)}`;
 const mainIssues = countries.filter(c => !isBack(c)), backIssues = countries.filter(isBack).sort((a, b) => (a.month || "").localeCompare(b.month || "") || a.issue - b.issue);
 
-// ---------- static assets from node_modules ----------
-const FONTS = {
-  "garamond.woff2": "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2",
-  "garamond-italic.woff2": "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2",
-  "jost.woff2": "@fontsource-variable/jost/files/jost-latin-wght-normal.woff2",
-  "fraunces.woff2": "@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2",
-  "fraunces-italic.woff2": "@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2",
-  "newsreader.woff2": "@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2",
-  "newsreader-italic.woff2": "@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2",
-  "dm-mono.woff2": "@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2",
-  "dm-mono-500.woff2": "@fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2",
-};
-await fs.mkdir("public/assets/fonts", { recursive: true });
-for (const [out, src] of Object.entries(FONTS)) await fs.copyFile(path.join("node_modules", src), path.join("public/assets/fonts", out));
+// ---------- static assets ----------
 await fs.mkdir("public/assets/vendor", { recursive: true });
-await fs.copyFile("node_modules/exifr/dist/full.umd.js", "public/assets/vendor/exifr.js");
+await fs.copyFile("node_modules/exifr/dist/lite.umd.js", "public/assets/vendor/exifr.js");
 if (dev && !existsSync("public/_originals")) await fs.symlink(path.resolve(ORIG), "public/_originals", "dir");
 
 // ---------- helpers ----------
@@ -73,67 +60,6 @@ function pic(c, p, sizes, eager = false) {
 
 const LOGO = `<svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg>`;
 
-const cap = p => `<figcaption>
-  <h3>${esc(p.title)}</h3>
-  ${p.caption ? `<p class="sub">${esc(p.caption)}</p>` : ""}
-  <p class="meta">${p.location ? `<span class="loc">${esc(p.location)}</span>` : ""}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p>
-</figcaption>`;
-
-// ---------- visual-essay sequencer ----------
-// Heroes (p.hero) get their own spread; supporting frames are grouped as solo/pair/trio spreads.
-const lead = p => `<p class="cap"><b class="lead">${esc(p.title)}.</b> ${p.caption ? esc(p.caption) : ""}${p.location ? ` <span class="where">${esc(p.location)}</span>` : ""}</p>${tech(p) ? `<p class="tech">${esc(tech(p))}</p>` : ""}`;
-const fig = (c, p, sizes, cls = "") => `<figure id="${esc(p.id)}" class="${cls}" style="--ar:${ar(p).toFixed(4)}">${pic(c, p, sizes)}</figure>`;
-
-function sequence(photos) {
-  const out = []; let pend = [];
-  const flush = () => {
-    const g = pend; pend = [];
-    if (!g.length) return;
-    const sizes = g.length === 4 ? [2, 2] : g.length === 1 ? [1] : g.length === 2 ? [2] : [];
-    if (!sizes.length) { let n = g.length; while (n > 0) { const k = n === 4 ? 2 : Math.min(3, n); sizes.push(k); n -= k; } }
-    let i = 0; for (const k of sizes) { const set = g.slice(i, i + k); i += k; out.push({ type: k === 1 ? "solo" : k === 2 ? "pair" : "trio", items: set }); }
-  };
-  for (let i = 0; i < photos.length; i++) {
-    const p = photos[i];
-    if (!p.hero) { pend.push(p); continue; }
-    if (ar(p) >= 1.3) { flush(); out.push({ type: "bleed", items: [p] }); continue; }
-    let inset = null;
-    if (pend.length === 1) inset = pend.pop();
-    else { flush(); const j = photos.findIndex((q, k) => k > i && !q.hero); if (j > -1 && j === i + 1) { inset = photos[j]; i = j; } }
-    flush();
-    out.push({ type: "hero", items: inset ? [p, inset] : [p] });
-  }
-  flush();
-  return out;
-}
-
-function renderSpread(c, sp, k, page, head) {
-  const [p, q] = sp.items, flip = (k % 2 ? "flip" : "") + (p && ar(p) < 0.95 ? " tall" : "");
-  const folio = `<span class="folio ${page % 2 ? "r" : "l"}">${page % 2 ? `${esc(head)} &nbsp; ${page}` : `${page} &nbsp; ${esc(cfg.siteName)}`}</span>`;
-  switch (sp.type) {
-    case "hero": return `<section class="spread hero ${flip}" style="--bg:${band(p, k)};--ar:${ar(p).toFixed(4)}">
-  ${fig(c, p, "(min-width: 900px) 62vw, 100vw", "main")}
-  <div class="col">
-    ${p.location ? `<p class="kicker">${esc(p.location)}</p>` : ""}
-    <h2>${esc(p.title)}</h2>
-    ${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}
-    ${tech(p) ? `<p class="tech">${esc(tech(p))}</p>` : ""}
-    ${q ? `<div class="inset">${fig(c, q, "(min-width: 900px) 20vw, 50vw")}<div class="txt">${lead(q)}</div></div>` : ""}
-  </div>${folio}</section>`;
-    case "bleed": return `<section class="spread bleed">
-  ${fig(c, p, "100vw", "main")}
-  <div class="box"><h2>${esc(p.title)}</h2>${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${devTag(p)}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></div>${folio}</section>`;
-    case "solo": return `<section class="spread solo ${flip}" style="--ar:${ar(p).toFixed(4)};background:${band(p, k + 3)}">
-  ${fig(c, p, "(min-width: 900px) 58vw, 100vw", "main")}
-  <div class="col"><h3>${esc(p.title)}</h3>${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}${p.location ? `<p class="kicker">${esc(p.location)}</p>` : ""}${tech(p) ? `<p class="tech">${esc(tech(p))}</p>` : ""}</div>${folio}</section>`;
-    default: { // pair / trio: equal heights, captions set in columns beneath
-      const sum = sp.items.reduce((s, x) => s + ar(x), 0);
-      return `<section class="spread ${sp.type}" style="--sum:${sum.toFixed(3)}">
-  <div class="set">${sp.items.map(x => `<div class="cell" style="--ar:${ar(x).toFixed(4)}">${fig(c, x, `(min-width: 900px) ${Math.round(100 * ar(x) / sum)}vw, 100vw`)}${lead(x)}</div>`).join("")}</div>${folio}</section>`;
-    }
-  }
-}
-
 const head = ({ title, desc, og }) => `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
@@ -159,7 +85,6 @@ const lightbox = `<div class="lb" hidden>
 </div>`;
 
 // ---------- country pages ----------
-const backMonths = [];
 for (const [ci, c] of countries.entries()) {
   if (isBack(c)) { // back-issue countries live inside their month's issue; keep /slug as a pointer
     const key = c.month || "undated";

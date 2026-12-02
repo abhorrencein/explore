@@ -1,7 +1,6 @@
 node_modules/
 public/index.html
 public/*/index.html
-public/assets/fonts/
 public/assets/vendor/
 public/_originals
 .DS_Store
