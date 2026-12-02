@@ -66,6 +66,31 @@ async function loadCountries() {
 const toggleNew = () => document.querySelectorAll(".newc").forEach(e => e.hidden = $("#country").value !== "__new");
 $("#country").onchange = toggleNew;
 
+// ---------------- metadata stripping (lossless) ----------------
+// Drops EXIF/XMP (APP1) and IPTC (APP13) segments from a JPEG without re-encoding.
+// Keeps ICC colour profile. Re-inserts a minimal EXIF holding only Orientation.
+async function stripJpeg(file) {
+  if (!/jpe?g$/i.test(file.type) && !/\.jpe?g$/i.test(file.name)) return file;
+  const b = new Uint8Array(await file.arrayBuffer());
+  if (b[0] !== 0xFF || b[1] !== 0xD8) return file;
+  const orient = (await window.exifr.orientation(file).catch(() => 1)) || 1;
+  const parts = [b.subarray(0, 2)];
+  let i = 2, inserted = false;
+  const orientSeg = () => new Uint8Array([0xFF, 0xE1, 0x00, 0x22, 0x45, 0x78, 0x69, 0x66, 0, 0, 0x4D, 0x4D, 0, 0x2A, 0, 0, 0, 8,
+    0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, orient, 0, 0, 0, 0, 0, 0]);
+  while (i < b.length) {
+    if (b[i] !== 0xFF) return file; // not a clean segment stream; leave untouched
+    const m = b[i + 1];
+    if (m === 0xDA) { if (!inserted && orient !== 1) parts.push(orientSeg()); parts.push(b.subarray(i)); break; }
+    const len = (b[i + 2] << 8) | b[i + 3];
+    const seg = b.subarray(i, i + 2 + len);
+    if (m !== 0xE1 && m !== 0xED) parts.push(seg);
+    if (m === 0xE0 && !inserted && orient !== 1) { parts.push(orientSeg()); inserted = true; }
+    i += 2 + len;
+  }
+  return new File(parts, file.name, { type: "image/jpeg" });
+}
+
 // ---------------- image processing ----------------
 const canvas = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
 function downscale(src, w, h) { // progressive halving keeps it sharp
@@ -179,20 +204,22 @@ const b64 = blob => new Promise(res => { const r = new FileReader(); r.onload = 
 const jsonBlob = obj => new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json" });
 
 async function commit(files, deletes, message, log) {
-  const ref = await ghJSON(`/git/ref/heads/${S.branch}`);
-  const base = await ghJSON(`/git/commits/${ref.object.sha}`);
   const tree = [];
   let i = 0;
-  for (const f of files) {
+  for (const f of files) { // upload once, reuse on retry
     log(`  uploading ${f.path.split("/").slice(-2).join("/")} (${++i}/${files.length})`);
     const blob = await ghJSON("/git/blobs", { method: "POST", body: JSON.stringify({ content: await b64(f.blob), encoding: "base64" }) });
     tree.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });
   }
   for (const p of deletes) tree.push({ path: p, mode: "100644", type: "blob", sha: null });
-  const t = await ghJSON("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
-  const c = await ghJSON("/git/commits", { method: "POST", body: JSON.stringify({ message, tree: t.sha, parents: [ref.object.sha] }) });
-  await gh(`/git/refs/heads/${S.branch}`, { method: "PATCH", body: JSON.stringify({ sha: c.sha }) });
-  return c.sha;
+  for (let attempt = 1; ; attempt++) {
+    const ref = await ghJSON(`/git/ref/heads/${S.branch}`);
+    const base = await ghJSON(`/git/commits/${ref.object.sha}`);
+    const t = await ghJSON("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
+    const c = await ghJSON("/git/commits", { method: "POST", body: JSON.stringify({ message, tree: t.sha, parents: [ref.object.sha] }) });
+    try { await gh(`/git/refs/heads/${S.branch}`, { method: "PATCH", body: JSON.stringify({ sha: c.sha }) }); return c.sha; }
+    catch (e) { if (attempt >= 4 || !/422|409/.test(e.message)) throw e; log("  repo changed meanwhile — retrying…"); await sleep(1500); }
+  }
 }
 
 async function waitLive(path, needle, log) {
@@ -218,6 +245,7 @@ $("#publish").onclick = async () => {
     } else c = structuredClone(countries.find(x => x.slug === $("#country").value));
 
     const files = [], fresh = [];
+    items.sort((a, b) => (a.exif.taken || "").localeCompare(b.exif.taken || ""));
     for (const [n, it] of items.entries()) {
       if (c.photos.some(p => p.file === it.file.name)) { log(`  skipped ${it.file.name} (already in ${c.name})`); continue; }
       log(`processing ${n + 1}/${items.length} · ${it.file.name}`);
@@ -228,16 +256,15 @@ $("#publish").onclick = async () => {
       while ([...c.photos, ...fresh].some(p => p.id === id)) id = `${slug(title)}-${k++}`;
       if (!it.caption && it.note) it.caption = await writeCaption(it);
       const { outs, ...meta } = img;
-      fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), note: it.note.trim(), ...it.exif, ...meta, bytes: it.file.size });
-      files.push({ path: `originals/${c.folder}/${it.file.name}`, blob: it.file });
+      const clean = await stripJpeg(it.file);
+      const { taken, ...exif } = it.exif; // capture time is used for ordering only, never published
+      fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), note: it.note.trim(), ...exif, ...meta, bytes: clean.size });
+      files.push({ path: `originals/${c.folder}/${it.file.name}`, blob: clean });
       for (const o of outs) files.push({ path: `public/img/${c.slug}/${id}-${o.w}.${img.ext}`, blob: o.blob });
       it.el.querySelector(".st").textContent = "ready";
     }
     if (!fresh.length) throw new Error("Nothing new to publish.");
-    for (const p of fresh) { // slot in by capture time, keep any manual order
-      const at = p.taken ? c.photos.findIndex(q => q.taken && q.taken > p.taken) : -1;
-      at < 0 ? c.photos.push(p) : c.photos.splice(at, 0, p);
-    }
+    c.photos.push(...fresh); // new frames go to the end, in capture order — reorder in Manage
     files.push({ path: `content/${c.slug}.json`, blob: jsonBlob(c) });
     log(`committing ${fresh.length} photo${fresh.length > 1 ? "s" : ""} to ${S.repo}…`);
     await commit(files, [], `${c.name}: add ${fresh.map(p => p.title).join(", ")}`.slice(0, 200), log);
