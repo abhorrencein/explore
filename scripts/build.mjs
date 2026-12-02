@@ -183,41 +183,101 @@ ${lightbox}
   await fs.writeFile(`public/${c.slug}/index.html`, html);
 }
 
-// ---------- home ----------
+// ---------- home: 1994 maximalist travel-magazine cover ----------
 const total = countries.reduce((s, c) => s + c.photos.length, 0);
-const issues = countries.map((c, i) => {
-  const ordered = [...c.photos.filter(p => p.cover), ...c.photos.filter(p => !p.cover)];
-  const [cover, ...more] = ordered; const strip = more.slice(0, 3);
-  const sum = strip.reduce((s, p) => s + ar(p), 0);
-  return `<a class="issue-card" href="/${c.slug}" style="--bg:${band(cover, i)};--car:${ar(cover).toFixed(4)}">
-  <div class="frame" style="--ar:${ar(cover).toFixed(4)}">${pic(c, cover, "(min-width: 900px) 45vw, 100vw", i === 0)}</div>
-  <div class="ic-txt">
-    <p class="issue">Issue ${pad(c.issue)} &nbsp;·&nbsp; ${c.photos.length} frames</p>
-    <h2 class="cname">${esc(c.name)}</h2>
-    ${c.intro ? `<p class="dek">${esc(c.intro)}</p>` : ""}
-    <div class="strip" style="--sum:${sum.toFixed(3)}">${strip.map(p => `<figure style="--ar:${ar(p).toFixed(4)}">${pic(c, p, "20vw")}<figcaption><h3>${esc(p.title)}</h3></figcaption></figure>`).join("")}</div>
-    <span class="go">Read the issue →</span>
-  </div>
-</a>`;
-}).join("\n");
+const F = cfg;
+const homeHead = `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="build" content="${process.env.VERCEL_GIT_COMMIT_SHA || "dev"}">
+<title>${esc(F.siteName)} — by ${esc(F.author || "")}</title><meta name="description" content="${esc(F.tagline)}">
+<meta property="og:title" content="${esc(F.siteName)}"><meta property="og:description" content="${esc(F.tagline)}">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M17 3H3v34h14" fill="none" stroke="#F4EF32" stroke-width="5"/></svg>')}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/home.css">
+</head>`;
 
-const home = `${head({ title: cfg.siteName, desc: cfg.tagline })}
-<body class="home">
-<header class="masthead">
-  ${LOGO}
-  <div><h1 class="mh">${esc(cfg.siteName).replace(" ", "<br>")}</h1>
-  <p class="by-r">by ${esc(cfg.author || "")}</p><p class="tag">${esc(cfg.tagline)}</p></div>
+const hp = (c, p, sizes, cls = "") => `<div class="hph ${cls}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[Math.min(1, p.widths.length - 1)])}" srcset="${srcset(c, p)}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.title)}" loading="lazy" decoding="async"></div>`;
+const settings = p => [p.focal, p.aperture, p.shutter, p.iso && `ISO${p.iso}`].filter(Boolean).join(" &nbsp;");
+
+function coverStory(c) {
+  const ps = c.photos, used = new Set();
+  const take = (...tests) => { for (const t of tests) { const p = ps.find(q => !used.has(q.id) && t(q)); if (p) { used.add(p.id); return p; } } return null; };
+  const bg = take(p => p.cover && ar(p) >= 1.2, p => p.hero && ar(p) >= 1.25, p => ar(p) >= 1.25, () => true);
+  const feature = take(p => p.hero && ar(p) >= 0.9, p => p.hero, () => true);
+  const film = [take(p => p.hero && ar(p) < 0.95, p => ar(p) < 0.95, () => true), take(p => ar(p) < 1.05 && ar(p) >= 0.95, p => ar(p) < 1.3, () => true)].filter(Boolean);
+  const essay = ps.filter(p => !used.has(p.id)).slice(0, 4);
+  const areas = uniq(ps.map(area)).slice(0, 5);
+  const heroes = ps.map((p, i) => ({ p, n: i + 1 })).filter(x => x.p.hero).slice(0, 5);
+  const cam = mostCommon(ps.map(p => p.camera));
+  const deck = c.intro || areas.slice(0, 3).join(" · ");
+  return `
+<section class="cov" style="--bg-img:${band(bg, 0)}">
+  <a class="cov-photo" href="/${c.slug}">${hp(c, bg, "(min-width: 900px) 70vw, 100vw", "big")}</a>
+  <span class="tag-issue">Issue No.${pad(c.issue)}</span>
+  <h2 class="cov-title"><a href="/${c.slug}">${esc(c.name)}</a></h2>
+  ${deck ? `<p class="cov-deck"><span>${esc(deck)}</span></p>` : ""}
+  <div class="burst"><span>${ps.length}<br>Frames</span></div>
+  ${feature ? `<a class="feature" href="/${c.slug}#${esc(feature.id)}">
+    <span class="lbl">Feature</span>
+    <b>${esc(feature.title)}</b>
+    ${feature.caption ? `<i>${esc(feature.caption)}</i>` : ""}
+  </a>` : ""}
+  <p class="exifbar"><span>◉ ${esc(bg.location || c.name)}</span><span>${esc(bg.title)}</span>${cam ? `<span>${esc(cam)}</span>` : ""}<span>${settings(bg)}</span></p>
+  <span class="stamp">Field<br>Report</span>
+  <div class="film">${film.map(p => `<a href="/${c.slug}#${esc(p.id)}">${hp(c, p, "18vw")}</a>`).join("")}</div>
+  ${areas.length ? `<ul class="checks">${areas.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+</section>
+<section class="essay-strip">
+  <p class="lbl-big">The Photo Essay <span class="arrow">⟶</span></p>
+  <div class="prints">${essay.map((p, i) => `<a href="/${c.slug}#${esc(p.id)}" style="--r:${[-3, 2, -1.5, 3][i % 4]}deg">${hp(c, p, "22vw")}<span>${esc(p.title)}</span></a>`).join("")}</div>
+  <div class="index">
+    <h3>In this issue</h3>
+    <ol>${heroes.map(({ p, n }) => `<li><a href="/${c.slug}#${esc(p.id)}"><span>P.${pad(n * 2 + 2)}</span>${esc(p.title)}</a></li>`).join("")}</ol>
+    <a class="read" href="/${c.slug}">Read Issue No.${pad(c.issue)} →</a>
+  </div>
+</section>`;
+}
+
+const latest = countries.at(-1);
+const places = countries.flatMap(c => uniq(c.photos.map(area)).map(a => ({ a, c, p: c.photos.find(p => area(p) === a) })));
+const home = `${homeHead}
+<body class="mag">
+<header class="mast">
+  <a class="logo" href="/"><svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg><span><b>${esc(F.siteName)}</b><small>by ${esc(F.author || "")} — ${esc(F.tagline)}</small></span></a>
+  <nav><a href="#issues">Issues</a><i>/</i><a href="#places">Places</a><i>/</i><a href="#about">About</a></nav>
 </header>
-${cfg.bio || cfg.links?.length ? `<section class="about">
-  <p class="issue">About</p>
-  <div class="bio">${md(cfg.bio)}</div>
-  ${cfg.links?.length ? `<p class="links">${cfg.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
-  <p class="stats"><b>${countries.length}</b> ${countries.length === 1 ? "issue" : "issues"} <b>${total}</b> frames</p>
-</section>` : ""}
-<main class="contents">
-  ${issues || `<p class="empty">Nothing developed yet.</p>`}
+<main>
+${latest ? coverStory(latest) : `<p class="empty">Nothing developed yet.</p>`}
+
+<section class="about" id="about">
+  <h2 class="sec">About<span>.</span></h2>
+  ${F.bio ? `<div class="bio">${md(F.bio)}</div>` : ""}
+  <div class="side">
+    <p class="stat"><b>${countries.length}</b>${countries.length === 1 ? "issue" : "issues"}</p>
+    <p class="stat"><b>${total}</b>frames</p>
+    ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
+  </div>
+</section>
+
+<section class="issues" id="issues">
+  <h2 class="sec">Issues<span>.</span></h2>
+  <div class="issue-list">
+  ${countries.slice().reverse().map(c => { const cv = c.photos.find(p => p.cover) || c.photos[0]; return `<a class="iss" href="/${c.slug}">
+    ${hp(c, cv, "(min-width: 900px) 30vw, 100vw")}
+    <span class="no">No.${pad(c.issue)}</span><b>${esc(c.name)}</b><small>${c.photos.length} frames</small></a>`; }).join("")}
+    <div class="iss next"><span class="no">No.${pad((latest?.issue || 0) + 1)}</span><b>In the darkroom</b><small>Next issue developing</small></div>
+  </div>
+</section>
+
+<section class="places" id="places">
+  <h2 class="sec">Places<span>.</span></h2>
+  <ul>${places.map(({ a, c, p }, i) => `<li style="--c:${["#F5228D", "#164BFF", "#20C9C3", "#F04424", "#A5D928", "#F4EF32"][i % 6]}"><a href="/${c.slug}#${esc(p.id)}">${esc(a)}<small>${esc(c.name)}</small></a></li>`).join("")}</ul>
+</section>
 </main>
-${foot}
+<footer class="foot"><span>${esc(F.siteName)} by ${esc(F.author || "")}</span><span>${esc(F.tagline)}</span></footer>
 <script src="/assets/site.js" defer></script>
 </body></html>`;
 await fs.writeFile("public/index.html", home);
