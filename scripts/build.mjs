@@ -111,7 +111,7 @@ const head = ({ title, desc, theme, og }) => `<!doctype html>
 <link rel="stylesheet" href="/assets/site.css">
 </head>`;
 
-const foot = `<footer class="foot"><span>${esc(cfg.siteName)} — ${esc(cfg.tagline)}</span><span>Vol. ${esc(cfg.volume)} · ${new Date().getFullYear()}</span></footer>`;
+const foot = `<footer class="foot"><span>${esc(cfg.siteName)} — ${esc(cfg.tagline)}</span><span>Vol. ${esc(cfg.volume)}</span></footer>`;
 
 const lightbox = `<div class="lb" hidden>
   <div class="lb-top"><span class="lb-n"></span><div class="lb-btns">
@@ -135,12 +135,12 @@ for (const [ci, c] of countries.entries()) {
     days.at(-1).photos.push(p);
   }
   const showDays = days.length > 1;
-  const story = days.map((d, i) => `${showDays && d.date ? `<div class="dayline"><span class="rn">${roman(i + 1)}.</span><span class="d">${fmtDay(d.date)}</span><span class="pl">${esc(uniq(d.photos.map(p => p.location?.split(",").at(-1).trim())).slice(0, 4).join(" · "))}</span></div>` : ""}
+  const story = days.map((d, i) => `${showDays && d.date ? `<div class="dayline"><span class="rn">${roman(i + 1)}.</span><span class="d">${esc(uniq(d.photos.map(p => p.location?.split(",").at(-1).trim())).slice(0, 3).join(" · ")) || "&nbsp;"}</span></div>` : ""}
 ${plan(d.photos).map(b => renderBlock(c, b, p => numOf.get(p.id))).join("\n")}`).join("\n");
 
   const cams = uniq(c.photos.map(p => p.camera)), lenses = uniq(c.photos.map(p => p.lens));
   const places = uniq(c.photos.map(p => p.location?.split(",").at(-1).trim()));
-  const colophon = [["Frames", pad(c.photos.length)], ["Dates", dateRange(c)], ["Camera", cams.join(", ")], ["Lens", lenses.join(", ")], ["Places", places.slice(0, 6).join(", ")]]
+  const colophon = [["Frames", pad(c.photos.length)], ["Camera", cams.join(", ")], ["Lens", lenses.join(", ")], ["Places", places.slice(0, 6).join(", ")]]
     .filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
   const next = countries[(ci + 1) % countries.length];
 
@@ -149,10 +149,10 @@ ${plan(d.photos).map(b => renderBlock(c, b, p => numOf.get(p.id))).join("\n")}`)
 
   const html = `${head({ title: `${c.name} — ${cfg.siteName}`, desc: c.intro || `Photographs from ${c.name}`, theme, og: src(c, cover, cover.widths[Math.min(1, cover.widths.length - 1)]) })}
 <body style="--theme:${theme}">
-<nav class="mini"><a href="/" class="brand">${esc(cfg.siteName)}</a><span>No. ${pad(c.issue)}</span><span class="hide-sm">${esc(monthOf(c))}</span></nav>
+<nav class="mini"><a href="/" class="brand">${esc(cfg.siteName)}</a><span>No. ${pad(c.issue)}</span></nav>
 
 <header class="cover">
-  <p class="issue"><span>No. ${pad(c.issue)}</span><span>${esc(cfg.tagline)}</span><span>${esc(monthOf(c))}</span></p>
+  <p class="issue"><span>No. ${pad(c.issue)}</span><span>${esc(cfg.tagline)}</span><span>${c.photos.length} frames</span></p>
   <h1 class="cname" style="--len:${c.name.length}">${esc(c.name)}</h1>
   <div class="cover-img">${pic(c, cover, "100vw", { eager: true })}</div>
   <p class="cover-cap"><b>${pad(numOf.get(cover.id))}</b> <i>${esc(cover.title)}</i>${cover.caption ? ` — ${esc(cover.caption)}` : ""}${cover.location ? ` <span>${esc(cover.location)}</span>` : ""}</p>
@@ -186,7 +186,7 @@ const entries = countries.map((c, i) => {
     <span class="e-no">No. ${pad(c.issue)}</span>
     <h2>${esc(c.name)}</h2>
     ${c.intro ? `<p class="e-dek">${esc(c.intro)}</p>` : ""}
-    <p class="e-meta">${esc(dateRange(c))} · ${c.photos.length} frames</p>
+    <p class="e-meta">${c.photos.length} frames</p>
     <span class="e-go">Read the roll →</span>
   </div>
 </a>`;
@@ -195,7 +195,7 @@ const entries = countries.map((c, i) => {
 const home = `${head({ title: `${cfg.siteName} — ${cfg.tagline}`, desc: cfg.tagline, theme: countries[0]?.color || "#D9381E" })}
 <body style="--theme:${countries[0]?.color || "#D9381E"}">
 <header class="masthead">
-  <p class="issue"><span>Vol. ${esc(cfg.volume)}</span><span>${countries.length} ${countries.length === 1 ? "country" : "countries"} · ${total} frames</span><span>${new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span></p>
+  <p class="issue"><span>Vol. ${esc(cfg.volume)}</span><span>${countries.length} ${countries.length === 1 ? "country" : "countries"} · ${total} frames</span><span>${esc(cfg.siteName)}</span></p>
   <h1 class="mh">${esc(cfg.siteName)}</h1>
   <p class="tag">${esc(cfg.tagline)}</p>
 </header>
