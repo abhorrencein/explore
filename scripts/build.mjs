@@ -83,9 +83,20 @@ const head = ({ title, desc, og }) => `<!doctype html>
 <link rel="stylesheet" href="/assets/site.css?v=${V}"><link rel="stylesheet" href="/assets/issue.css?v=${V}">
 </head>`;
 
-const toggle = `<button type="button" class="lang-t" aria-label="हिंदी / English"><span class="l-en" lang="hi">${esc(HI.ui.toggle_to_hi || "हिंदी")}</span><span class="l-hi" lang="en">${esc(HI.ui.toggle_to_en || "English")}</span></button>`;
-const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${LOGO}<span>${esc(cfg.siteName)}</span></a><span class="right">${right}</span>${toggle}</nav>`;
-const foot = `<footer class="foot"><span>${U("foot_by", `${esc(cfg.siteName)} by ${esc(cfg.author || "")}`)}</span><span>${L(esc(cfg.tagline), SITE("tagline"))}</span><span class="ver">${U("version", "Version")} ${esc(String(cfg.version || "1.0"))} — ${U("foot_ver", "officially official")}</span></footer>`;
+const MASCOT = `<svg class="masc" viewBox="0 0 120 104" aria-hidden="true">
+  <rect x="34" y="6" width="22" height="14" rx="3" fill="#F04424" stroke="#111" stroke-width="4"/>
+  <rect x="6" y="16" width="108" height="78" rx="16" fill="#F4EF32" stroke="#111" stroke-width="5"/>
+  <rect x="84" y="24" width="18" height="10" rx="3" fill="#fff" stroke="#111" stroke-width="3"/>
+  <circle cx="60" cy="56" r="30" fill="#164BFF" stroke="#111" stroke-width="5"/>
+  <circle cx="60" cy="56" r="21" fill="#fff" stroke="#111" stroke-width="3"/>
+  <circle class="eye" cx="52" cy="50" r="4" fill="#111"/><circle class="eye" cx="68" cy="50" r="4" fill="#111"/>
+  <path class="mous" d="M60 60c-6-6-16-6-22 1c5 0 9 3 12 5c4 2 8 1 10-3c2 4 6 5 10 3c3-2 7-5 12-5c-6-7-16-7-22-1z" fill="#111"/>
+  <path d="M53 68q7 6 14 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="24" cy="30" r="4" fill="#F5228D"/>
+</svg>`;
+const toggle = `<button type="button" class="lang-t" aria-label="हिंदी / English">${MASCOT}<span class="bub"><span class="l-en" lang="hi">${esc(HI.ui.toggle_to_hi || "हिंदी")}</span><span class="l-hi" lang="en">${esc(HI.ui.toggle_to_en || "English")}</span></span></button>`;
+const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${LOGO}<span>${esc(cfg.siteName)}</span></a><span class="right">${right}</span></nav>`;
+const foot = `<footer class="foot"><span>${U("foot_by", `${esc(cfg.siteName)} by ${esc(cfg.author || "")}`)}</span><span>${L(esc(cfg.tagline), SITE("tagline"))}</span><span class="ver">${U("version", "Version")} ${esc(String(cfg.version || "1.0"))} — ${U("foot_ver", "officially official")}</span></footer>${toggle}`;
 const lightbox = () => `<div class="lb" hidden>
   <div class="lb-top"><span class="lb-n"></span><div class="lb-btns">
     <button data-a="full">${U("lb_full", "Full resolution")}</button><button data-a="prev" aria-label="Previous">←</button><button data-a="next" aria-label="Next">→</button><button data-a="close" aria-label="Close">✕</button>
@@ -232,7 +243,7 @@ ${lightbox()}
   await fs.writeFile("public/back/index.html", `${head({ title: `The archive — ${cfg.siteName}`, desc: "Phone-era back issues", og: "" })}
 <body class="backmag">${topbar("The archive")}
 <main class="arch"><p class="ak">Phone era · untouched, straight off the camera roll</p><h1>The archive</h1><p class="ad">Trips from before the Nikon. Filed by month, kept small, not the point.</p><ul>${list}</ul><p><a href="/">← Back to the Volumes</a></p></main>
-${foot}</body></html>`);
+${foot}<script src="/assets/site.js?v=${V}" defer></script></body></html>`);
 }
 
 // ---------- home: 1994 maximalist travel-magazine cover ----------
@@ -301,7 +312,7 @@ const home = `${homeHead}
 <body class="mag">
 <header class="mast">
   <a class="logo" href="/"><svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg><span><b>${esc(F.siteName)}</b><small>by ${esc(F.author || "")} — ${L(esc(F.tagline), SITE("tagline"))}</small></span></a>
-  <nav><a href="#issues">${U("nav_volumes", "Volumes")}</a><i>/</i><a href="#intro" class="ur-open">${U("nav_about", "About")}</a><i>/</i><a href="#places">${U("nav_places", "Places")}</a></nav>${toggle}
+  <nav><a href="#issues">${U("nav_volumes", "Volumes")}</a><i>/</i><a href="#intro" class="ur-open">${U("nav_about", "About")}</a><i>/</i><a href="#places">${U("nav_places", "Places")}</a></nav>
 </header>
 <div class="teaser"><p>${U("teaser", `<b>${esc(F.siteName)}</b> is a photo journal by ${esc(F.author || "")}, one country at a time.`)}</p><a href="#intro" class="ur-open">${U("teaser_btn", "What on earth is this? ▸")}</a></div>
 <main>
@@ -377,6 +388,7 @@ await fs.writeFile("public/404.html", `${homeHead}
 <header class="mast"><a class="logo" href="/"><svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg><span><b>${esc(F.siteName)}</b><small>by ${esc(F.author || "")}</small></span></a></header>
 <main class="lost-main"><p class="tag-issue">${U("lost_tag", "Error No.404")}</p><h1 class="cov-title">${U("lost_h", "Off the map")}</h1>
 <p class="lost-txt">${U("lost_txt", `This page has wandered off without a guide. Mostly harmless. Try the <a href="/">latest issue</a>`)}${mainIssues.length ? ` · ${mainIssues.map(c => `<a href="/${c.slug}">${CT(c, "name")}</a>`).join(", ")}` : ""}.</p></main>
+${foot}
 <script src="/assets/site.js?v=${V}" defer></script>
 </body></html>`);
 const base = (cfg.siteUrl || "").replace(/\/$/, "");

@@ -186,11 +186,24 @@ figure{min-width:0}
 html:not([data-lang=hi]) .l-hi,html[data-lang=hi] .l-en{display:none !important}
 /* Devanagari partners for the house fonts: Teko under Anton/Oswald, Hind under the sans and mono, Tiro under Newsreader */
 [lang=hi]{font-synthesis:none}
-.lang-t{position:relative;z-index:30;flex:none;align-self:center;font:600 15px/1 "Hind","Oswald",sans-serif;letter-spacing:.02em;background:#F5228D;color:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:9px 14px 7px;transform:rotate(-3deg);cursor:pointer;white-space:nowrap}
-.lang-t:hover{transform:rotate(2deg) scale(1.06);background:#F4EF32;color:#111}
-.lang-t:active{transform:translate(3px,3px) rotate(-3deg);box-shadow:1px 1px 0 #111}
-.lang-t .l-hi{font-family:"Oswald",sans-serif;letter-spacing:.04em;text-transform:uppercase}
-@media (max-width:767px){.lang-t{font-size:13px;padding:7px 10px 5px}}
+/* the mascot: a moustached camera that offers to read the site in Hindi */
+.lang-t{position:fixed;right:clamp(10px,2vw,24px);bottom:clamp(10px,2vw,24px);z-index:60;display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;
+  filter:drop-shadow(5px 5px 0 #111);animation:masc-bob 3.2s ease-in-out infinite}
+.lang-t .masc{width:clamp(96px,9vw,136px);height:auto;transition:transform .2s}
+.lang-t .bub{order:-1;position:relative;background:#F5228D;color:#fff;border:3px solid #111;border-radius:18px;padding:12px 16px 9px;font:600 clamp(18px,1.7vw,26px)/1.1 "Hind","Oswald",sans-serif;white-space:nowrap;transform:rotate(-4deg)}
+.lang-t .bub::after{content:"";position:absolute;right:-14px;top:50%;width:16px;height:16px;background:#F5228D;border:3px solid #111;border-left:0;border-bottom:0;transform:translateY(-50%) rotate(45deg) skew(10deg,10deg)}
+.lang-t .bub .l-hi{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.lang-t:hover .masc{transform:rotate(-8deg) scale(1.08)}
+.lang-t:hover .bub{background:#F4EF32;color:#111}.lang-t:hover .bub::after{background:#F4EF32}
+.lang-t:active{filter:drop-shadow(2px 2px 0 #111)}
+html[data-lang=hi] .lang-t .bub{background:#164BFF}html[data-lang=hi] .lang-t .bub::after{background:#164BFF}
+html[data-lang=hi] .lang-t .mous{transform:translateY(-2px) scaleX(1.15);transform-origin:60px 62px}
+.lang-t .eye{animation:masc-blink 5s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes masc-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+@keyframes masc-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.lang-t,.lang-t .eye{animation:none}}
+.lb:not([hidden]) ~ .lang-t,body:has(.lb:not([hidden])) .lang-t{display:none}
+@media (max-width:767px){.lang-t .masc{width:76px}.lang-t .bub{font-size:16px;padding:10px 12px 8px}}
 /* Devanagari needs room: no tracking (it breaks conjuncts), a little more leading */
 [lang=hi]{letter-spacing:0 !important;text-transform:none}
 html[data-lang=hi] .cov-deck span,html[data-lang=hi] .sub,html[data-lang=hi] .dek,html[data-lang=hi] .cn-c{line-height:1.55}
