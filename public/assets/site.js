@@ -65,6 +65,8 @@ document.querySelectorAll(".ph img").forEach(i => {
     });
   }
   layout(true);
+  // deep links (/oman#photo-id) land after the rows are built
+  if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) requestAnimationFrame(() => t.scrollIntoView({ block: "start" })); }
   let raf; addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => layout(false)); });
   addEventListener("orientationchange", () => setTimeout(() => layout(true), 250));
 })();

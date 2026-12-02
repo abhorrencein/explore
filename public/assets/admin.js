@@ -8,6 +8,8 @@ const isCam = s => /^(img|dsc|dscf|dscn|_dsc|_mg|pxl|gopr|dji|p\d{3}|r\d{3}|l\d{
 const stem = f => f.replace(/\.[^.]+$/, "");
 const titleOf = f => isCam(stem(f)) ? "" : stem(f).replace(/^\d+[\s._-]+/, "").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// image file name; "v" busts the year-long CDN cache if a photo is ever re-uploaded under the same name
+const imgName = (p, w) => `${p.id}${p.v ? "-" + p.v : ""}-${w}.${p.ext || "webp"}`;
 
 // tiny markdown: paragraphs, *italic*, **bold**, [text](url)
 export const md = t => String(t || "").trim().split(/\n\s*\n/).filter(Boolean).map(par => "<p>" + esc(par.trim())
@@ -281,9 +283,10 @@ $("#publish").onclick = async () => {
       const { outs, ...meta } = img;
       const clean = await stripJpeg(it.file);
       const { taken, ...exif } = it.exif; // capture time is used for ordering only, never published
-      fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), note: it.note.trim(), ...(it.hero ? { hero: true } : {}), ...(it.alt ? { alt: it.alt } : {}), ...exif, ...meta, bytes: clean.size });
+      const v = Date.now().toString(36).slice(-5);
+      fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), note: it.note.trim(), ...(it.hero ? { hero: true } : {}), v, ...(it.alt ? { alt: it.alt } : {}), ...exif, ...meta, bytes: clean.size });
       files.push({ path: `originals/${c.folder}/${it.file.name}`, blob: clean });
-      for (const o of outs) files.push({ path: `public/img/${c.slug}/${id}-${o.w}.${img.ext}`, blob: o.blob });
+      for (const o of outs) files.push({ path: `public/img/${c.slug}/${imgName({ id, v, ext: img.ext }, o.w)}`, blob: o.blob });
       status(it, "ready to commit", "ok");
     }
     if (!fresh.length) throw new Error("Nothing new to publish.");
@@ -313,7 +316,7 @@ function renderManage() {
   const ext = p => p.ext || "webp";
   $("#mList").innerHTML = M.photos.map(p => `<div class="mrow" draggable="true" data-id="${esc(p.id)}">
     <span class="grip">⋮⋮</span><div class="mv"><button class="ghost up" title="Move up">↑</button><button class="ghost dn" title="Move down">↓</button></div>
-    <img src="/img/${M.slug}/${p.id}-${p.widths[0]}.${ext(p)}" alt="" loading="lazy">
+    <img src="/img/${M.slug}/${imgName(p, p.widths[0])}" alt="" loading="lazy">
     <div class="f">
       <label>Title <input data-k="title" value="${esc(p.title)}"></label>
       <label>Where <input data-k="location" value="${esc(p.location)}"></label>
@@ -354,7 +357,7 @@ $("#mDelIssue").onclick = async () => {
   if (prompt(`This deletes the whole ${M.name} issue — every photo and original. Type the issue name to confirm.`) !== M.name) return;
   const logEl = $("#mLog"); logEl.hidden = false; logEl.innerHTML = ""; const log = m => { logEl.innerHTML += m + "\n"; };
   try {
-    const dels = [`content/${M.slug}.json`, ...M.photos.flatMap(p => [`originals/${M.folder}/${p.file}`, ...p.widths.map(w => `public/img/${M.slug}/${p.id}-${w}.${p.ext || "webp"}`)])];
+    const dels = [`content/${M.slug}.json`, ...M.photos.flatMap(p => [`originals/${M.folder}/${p.file}`, ...p.widths.map(w => `public/img/${M.slug}/${imgName(p, w)}`)])];
     await commit([], dels, `Delete issue: ${M.name}`, log); dirty = false;
     log("✓ deleted"); await loadCountries(); renderManage();
   } catch (e) { log("✗ " + e.message); }
@@ -367,9 +370,18 @@ $("#mSave").onclick = async () => {
   try {
     const gone = M.photos.filter(p => deleted.has(p.id));
     if (gone.length && !confirm(`Delete ${gone.length} photo(s) permanently, including the originals?`)) throw new Error("cancelled");
-    const dels = gone.flatMap(p => [`originals/${M.folder}/${p.file}`, ...p.widths.map(w => `public/img/${M.slug}/${p.id}-${w}.${p.ext || "webp"}`)]);
+    const dels = gone.flatMap(p => [`originals/${M.folder}/${p.file}`, ...p.widths.map(w => `public/img/${M.slug}/${imgName(p, w)}`)]);
     M.photos = M.photos.filter(p => !deleted.has(p.id));
-    const files = [{ path: `content/${M.slug}.json`, blob: jsonBlob(M) }];
+    // merge your edits onto the latest saved copy, so photos published meanwhile (another tab, another device) aren't lost
+    const F = JSON.parse(await readFile(`content/${M.slug}.json`) || "null") || M;
+    const mine = new Map(M.photos.map(p => [p.id, p]));
+    const EDIT = ["title", "caption", "location", "note", "hero", "cover"];
+    const merged = M.photos.map(p => { const f = F.photos.find(q => q.id === p.id) || p; const out = { ...f }; EDIT.forEach(k => { if (p[k] === undefined || p[k] === false) delete out[k]; else out[k] = p[k]; }); return out; });
+    const added = F.photos.filter(q => !mine.has(q.id) && !deleted.has(q.id));
+    if (added.length) log(`  kept ${added.length} photo(s) published meanwhile`);
+    const out = { ...F, name: M.name, intro: M.intro, color: M.color, issue: M.issue, spotify: M.spotify, photos: [...merged, ...added] };
+    if (!out.spotify) delete out.spotify;
+    const files = [{ path: `content/${M.slug}.json`, blob: jsonBlob(out) }];
     log("committing…");
     const sha = await commit(files, dels, `${M.name}: edit${gone.length ? `, remove ${gone.length}` : ""}`, log);
     log("✓ saved"); dirty = false;

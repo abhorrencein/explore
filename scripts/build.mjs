@@ -2,6 +2,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { existsSync } from "node:fs";
+import sharp from "sharp";
 import { cfg, loadCountries, esc, pad, ORIG, vivid, md, spotifyEmbed, youtubeEmbed } from "./lib.mjs";
 
 const dev = process.argv.includes("--dev");
@@ -28,7 +29,7 @@ if (dev && !existsSync("public/_originals")) await fs.symlink(path.resolve(ORIG)
 // ---------- helpers ----------
 const uniq = a => [...new Set(a.filter(Boolean))];
 const area = p => (p.location || "").split(",").at(-1).trim();
-const src = (c, p, w) => `/img/${c.slug}/${p.id}-${w}.${p.ext || "webp"}`;
+const src = (c, p, w) => `/img/${c.slug}/${p.id}${p.v ? "-" + p.v : ""}-${w}.${p.ext || "webp"}`;
 const srcset = (c, p) => p.widths.map(w => `${src(c, p, w)} ${w}w`).join(", ");
 const largest = (c, p) => src(c, p, p.widths.at(-1));
 const fullUrl = (c, p) => dev ? `/_originals/${encodeURIComponent(c.folder)}/${encodeURIComponent(p.file)}`
@@ -38,6 +39,13 @@ let KIT = { camera: "", lens: "" };
 const mostCommon = a => { const m = new Map(); a.filter(Boolean).forEach(v => m.set(v, (m.get(v) || 0) + 1)); return [...m].sort((x, y) => y[1] - x[1])[0]?.[0] || ""; };
 const tech = p => [p.camera !== KIT.camera && p.camera, p.lens !== KIT.lens && p.lens, p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join("  ·  ");
 const ar = p => p.w / p.h;
+const abs = u => (cfg.siteUrl || "").replace(/\/$/, "") + u;
+await fs.mkdir("public/og", { recursive: true });
+async function ogCard(c, p, name) { // JPEG works everywhere link previews do (WhatsApp, iMessage, X, LinkedIn)
+  const from = "public" + src(c, p, p.widths[Math.min(1, p.widths.length - 1)]);
+  try { await sharp(from).resize(1200, 630, { fit: "cover", position: "attention" }).jpeg({ quality: 82 }).toFile(`public/og/${name}.jpg`); return `/og/${name}.jpg`; }
+  catch { return src(c, p, p.widths[Math.min(1, p.widths.length - 1)]); }
+}
 // 90s colour: every band takes a saturated colour pulled from its photo; greys fall back to a bold palette
 const BOLD = ["#C8102E", "#0047AB", "#00875A", "#E2561B", "#6B1FA8", "#C2185B", "#00798C"];
 const sat = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx ? (mx - mn) / mx : 0; };
@@ -118,10 +126,12 @@ const head = ({ title, desc, og }) => `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="build" content="${process.env.VERCEL_GIT_COMMIT_SHA || "dev"}">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${og ? `<meta property="og:image" content="${og}">` : ""}
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M17 3H3v34h14" fill="none" stroke="#FFC800" stroke-width="5"/></svg>')}">
-<link rel="preload" href="/assets/fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:site_name" content="${esc(cfg.siteName)}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${og ? `<meta property="og:image" content="${abs(og)}"><meta name="twitter:card" content="summary_large_image">` : ""}
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M17 3H3v34h14" fill="none" stroke="#F4EF32" stroke-width="5"/></svg>')}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/issue.css">
 </head>`;
 
 const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${LOGO}<span>${esc(cfg.siteName)}</span></a><span class="right">${right}</span></nav>`;
@@ -151,7 +161,8 @@ for (const [ci, c] of countries.entries()) {
   const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, tech: tech(p),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
 
-  const html = `${head({ title: `${c.name} — ${cfg.siteName}`, desc: c.intro || `Photographs from ${c.name}`, og: src(c, cover, cover.widths[Math.min(1, cover.widths.length - 1)]) })}
+  const og = await ogCard(c, cover, c.slug);
+  const html = `${head({ title: `${c.name} — ${cfg.siteName}`, desc: c.intro || `Photographs from ${c.name}`, og })}
 <body>
 ${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
 
@@ -187,13 +198,16 @@ ${lightbox}
 // ---------- home: 1994 maximalist travel-magazine cover ----------
 const total = countries.reduce((s, c) => s + c.photos.length, 0);
 const F = cfg;
+const latest = countries.at(-1);
+const homeOg = latest ? await ogCard(latest, latest.photos.find(p => p.cover && p.w / p.h >= 1.2) || latest.photos.find(p => p.w / p.h >= 1.25) || latest.photos[0], "home") : "";
 const homeHead = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="build" content="${process.env.VERCEL_GIT_COMMIT_SHA || "dev"}">
 <title>${esc(F.siteName)} — by ${esc(F.author || "")}</title><meta name="description" content="${esc(F.tagline)}">
-<meta property="og:title" content="${esc(F.siteName)}"><meta property="og:description" content="${esc(F.tagline)}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(F.siteName)} — by ${esc(F.author || "")}"><meta property="og:description" content="${esc(F.tagline)}">
+${homeOg ? `<meta property="og:image" content="${abs(homeOg)}"><meta name="twitter:card" content="summary_large_image">` : ""}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M17 3H3v34h14" fill="none" stroke="#F4EF32" stroke-width="5"/></svg>')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -242,7 +256,6 @@ function coverStory(c, k = 0) {
 </section>`;
 }
 
-const latest = countries.at(-1);
 const places = countries.flatMap(c => uniq(c.photos.map(area)).map(a => ({ a, c, p: c.photos.find(p => area(p) === a) })));
 const home = `${homeHead}
 <body class="mag">
@@ -276,4 +289,14 @@ ${countries.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Noth
 <script src="/assets/site.js" defer></script>
 </body></html>`;
 await fs.writeFile("public/index.html", home);
+
+await fs.writeFile("public/404.html", `${homeHead}
+<body class="mag lost">
+<header class="mast"><a class="logo" href="/"><svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg><span><b>${esc(F.siteName)}</b><small>by ${esc(F.author || "")}</small></span></a></header>
+<main class="lost-main"><p class="tag-issue">Error No.404</p><h1 class="cov-title">Off the map</h1>
+<p class="lost-txt">This page has wandered off without a guide. Mostly harmless. Try the <a href="/">latest issue</a>${countries.length ? ` or ${countries.map(c => `<a href="/${c.slug}">${esc(c.name)}</a>`).join(", ")}` : ""}.</p></main>
+</body></html>`);
+const base = (cfg.siteUrl || "").replace(/\/$/, "");
+await fs.writeFile("public/robots.txt", `User-agent: *\nDisallow: /admin\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ""}`);
+if (base) await fs.writeFile("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", ...countries.map(c => "/" + c.slug)].map(u => `  <url><loc>${base}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`built ${countries.length} countr${countries.length === 1 ? "y" : "ies"}, ${total} photos${dev ? " (dev)" : ""}`);

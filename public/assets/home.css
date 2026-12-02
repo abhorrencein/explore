@@ -200,3 +200,12 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 .issues.next-up .iss{max-width:520px;transform:rotate(-1deg)}
 .cov + .essay-strip + .cov{border-top:none}
 @media (max-width:1100px){.mag .about .side{grid-column:1/-1;flex-direction:column}}
+/* 404 */
+.lost{min-height:100vh;background:var(--turq);background-image:var(--speck)}
+.lost-main{padding:var(--s8) var(--m);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)}
+.lost .tag-issue{margin:0}
+.lost .cov-title{margin:0;transform:rotate(-2deg)}
+.lost-txt{background:var(--pap);border:var(--rule);box-shadow:6px 6px 0 var(--blk);padding:var(--s4) var(--s5);font:400 18px/1.5 var(--f-body);max-width:40ch}
+.lost-txt a{text-decoration-color:var(--pink);text-decoration-thickness:3px}
+/* anchor targets clear the masthead */
+.cov{scroll-margin-top:12px}

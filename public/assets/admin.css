@@ -79,3 +79,10 @@
 .mrow .mv{display:flex;flex-direction:column;gap:.3rem;padding-top:1.6rem}
 .mrow .mv button{padding:.2rem .45rem}
 .mrow .grip{display:none}
+/* phone: let the tab bar scroll instead of the page */
+@media (max-width:700px){
+  .adm .mini{overflow-x:auto;gap:.6rem;flex-wrap:nowrap}
+  .adm .mini .tab{flex:none}
+  .adm .row>label{min-width:0;flex:1 1 100%}
+  .adm .h{font-size:2.6rem}
+}
