@@ -33,7 +33,10 @@ const srcset = (c, p) => p.widths.map(w => `${src(c, p, w)} ${w}w`).join(", ");
 const largest = (c, p) => src(c, p, p.widths.at(-1));
 const fullUrl = (c, p) => dev ? `/_originals/${encodeURIComponent(c.folder)}/${encodeURIComponent(p.file)}`
   : cfg.fullResBase ? cfg.fullResBase.replace(/\/?$/, "/") + encodeURIComponent(c.folder) + "/" + encodeURIComponent(p.file) : "";
-const tech = p => [p.camera, p.lens, p.lens?.includes(p.focal) ? "" : p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join("  ·  ");
+// per-photo settings only; body/lens shown once per issue unless a frame used different kit
+let KIT = { camera: "", lens: "" };
+const mostCommon = a => { const m = new Map(); a.filter(Boolean).forEach(v => m.set(v, (m.get(v) || 0) + 1)); return [...m].sort((x, y) => y[1] - x[1])[0]?.[0] || ""; };
+const tech = p => [p.camera !== KIT.camera && p.camera, p.lens !== KIT.lens && p.lens, p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join("  ·  ");
 const ar = p => p.w / p.h;
 
 function pic(c, p, sizes, eager = false) {
@@ -92,6 +95,7 @@ const lightbox = `<div class="lb" hidden>
 // ---------- country pages ----------
 for (const [ci, c] of countries.entries()) {
   const ordered = [...c.photos];
+  KIT = { camera: mostCommon(ordered.map(p => p.camera)), lens: mostCommon(ordered.map(p => p.lens)) };
   const ci0 = ordered.findIndex(p => p.cover);
   if (ci0 > 0) ordered.unshift(...ordered.splice(ci0, 1));
   const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
@@ -115,7 +119,7 @@ ${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
     <p class="issue">Issue ${pad(c.issue)}</p>
     <h1 class="cname">${esc(c.name)}</h1>
     ${c.intro ? `<p class="dek">${esc(c.intro)}</p>` : ""}
-    <p class="by">Photographs by ${esc(cfg.author || "")} &nbsp;·&nbsp; ${ordered.length} frames</p>
+    <p class="by">Photographs by ${esc(cfg.author || "")} &nbsp;·&nbsp; ${ordered.length} frames${KIT.camera ? `<br>Shot on ${esc([KIT.camera, KIT.lens].filter(Boolean).join(", "))}` : ""}</p>
     <div class="inside">${teaser.map(p => `<a href="#${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[0])}" alt="" loading="lazy"><span>${esc(p.title)}</span></a>`).join("")}</div>
   </div>
 </header>
