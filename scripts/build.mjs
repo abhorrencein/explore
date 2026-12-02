@@ -247,6 +247,8 @@ ${lightbox}
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthLong = key => { const m = /^(\d{4})-(\d{2})$/.exec(key); return m ? `${MONTHS_LONG[+m[2] - 1]} ${m[1]}` : "Undated"; };
 const TOAST = 10;
+// a month with several countries is a digest (Reader's Digest energy); the 10-frame cap is per country
+const digest = n => n <= 1 ? "Single Issue" : `${["", "", "Double", "Triple", "Quadruple", "Quintuple", "Sextuple"][n] || n + "×"} Digest`;
 const byMonth = new Map();
 for (const c of backIssues) { const k = c.month || "undated"; byMonth.set(k, [...(byMonth.get(k) || []), c]); }
 const backMags = [...byMonth.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([key, cs]) => {
@@ -267,16 +269,16 @@ for (const [mi, m] of backMags.entries()) {
   const og = await ogCard(cc, cp, `back-${m.key}`);
   const html = `${head({ title: `Back Issue · ${monthLong(m.key)} — ${cfg.siteName}`, desc: `In this issue: ${m.stories.map(s => s.c.name).join(", ")}`, og })}
 <body class="backmag">
-${topbar(`Back Issue &nbsp;·&nbsp; ${monthLong(m.key)}`)}
+${topbar(`Back Issue &nbsp;·&nbsp; ${monthLong(m.key)} &nbsp;·&nbsp; ${digest(m.stories.length)}`)}
 <header class="bm-cover">
   <div class="bm-frame" style="--car:${ar(cp).toFixed(4)}">
     ${bpic(cc, cp, "(min-width:768px) 60vw, 100vw", true)}
-    <div class="bm-mast"><span class="bm-logo">${LOGO}${esc(cfg.siteName)}</span><span class="bm-date">Back Issue · ${monthLong(m.key)}</span></div>
+    <div class="bm-mast"><span class="bm-logo">${LOGO}${esc(cfg.siteName)}</span><span class="bm-date">Back Issue · ${monthLong(m.key)} · ${digest(m.stories.length)}</span></div>
     <div class="bm-lines">
       <p class="bm-in">In this issue we go to</p>
       <ul>${m.stories.map(s => `<li><a href="#${esc(s.c.slug)}"><b>${esc(s.c.name)}</b>${s.c.intro ? `<span>${esc(s.c.intro)}</span>` : ""}</a></li>`).join("")}</ul>
     </div>
-    <span class="bm-price">${m.frames} frames · raw from the roll</span>
+    <span class="bm-price">${digest(m.stories.length)} · ${m.frames} frames · raw from the roll</span>
   </div>
   <aside class="bm-note">${cfg.backNote ? md(cfg.backNote) : ""}<p class="bm-kit">Shot on ${esc(phonesUsed.join(" & ") || "a phone")} · every frame untouched, straight off the camera roll</p></aside>
 </header>
@@ -420,7 +422,7 @@ ${F.intro ? `<section class="what" id="what">
       <h2>Back Issues</h2>
       ${F.backNote ? `<div class="backs-note">${md(F.backNote)}</div>` : ""}
     </div>
-    <ul class="shelf">${backMags.map(m => { const { c, p } = m.cover; return `<li><a href="/back/${m.key}"><span class="b-ph"><img src="${src(c, p, p.widths[0])}" alt="${esc(p.title)}" loading="lazy" width="${p.w}" height="${p.h}"><i class="b-mast">${esc(F.siteName)}</i></span><span class="b-no">${esc(monthLong(m.key))}</span><b>${m.stories.map(s => esc(s.c.name)).join(" · ")}</b><small>${m.frames} frames</small></a></li>`; }).join("") || `<li class="b-empty"><span class="b-no">Undated</span><b>Being dug out of the camera roll</b><small>Filing shortly</small></li>`}</ul>
+    <ul class="shelf">${backMags.map(m => { const { c, p } = m.cover; return `<li><a href="/back/${m.key}"><span class="b-ph"><img src="${src(c, p, p.widths[0])}" alt="${esc(p.title)}" loading="lazy" width="${p.w}" height="${p.h}"><i class="b-mast">${esc(F.siteName)}</i></span><span class="b-no">${esc(monthLong(m.key))}</span><b>${m.stories.map(s => esc(s.c.name)).join(" · ")}</b><small>${digest(m.stories.length)} · ${m.frames} frames</small></a></li>`; }).join("") || `<li class="b-empty"><span class="b-no">Undated</span><b>Being dug out of the camera roll</b><small>Filing shortly</small></li>`}</ul>
   </div>
 </section>
 
