@@ -19,7 +19,8 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 const monthOf = c => { const m = /^(\d{4})-(\d{2})/.exec(c.month || ""); return m ? `${MON[+m[2] - 1]} ${m[1]}` : ""; };
 const short = c => isBack(c) ? (monthOf(c) || `B${pad(c.issue)}`) : `${U("vol", "Vol.")} ${vol(c.issue)}`;
 const label = c => isBack(c) ? `Back Issue · ${monthOf(c) || `B${pad(c.issue)}`}` : `${U("volume", "Volume")} ${vol(c.issue)}`;
-const isFood = c => c.series === "food", food = countries.find(isFood) || { slug: "food", name: "Foods from Around the World", folder: "Foods from Around the World", photos: [] };
+const isFood = c => c.series === "food", food0 = countries.find(isFood) || { slug: "food", name: "Foods from Around the World", folder: "Foods from Around the World", photos: [] };
+const food = { ...food0, photos: food0.photos.filter(p => p.reviewed) }; // a dish appears once it's identified: never a filename as a title
 const mainIssues = countries.filter(c => !isBack(c) && !isFood(c)), backIssues = countries.filter(isBack).sort((a, b) => (a.month || "").localeCompare(b.month || "") || a.issue - b.issue);
 
 // ---------- static assets ----------
