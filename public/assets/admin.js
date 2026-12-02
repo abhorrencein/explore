@@ -392,7 +392,7 @@ $("#publish").onclick = async () => {
     const total = touched.reduce((n, g) => n + g.fresh.length, 0);
     log(`committing ${total} photo${total > 1 ? "s" : ""} to ${S.repo}…`);
     const sha = await commit(files, [], `${touched.map(g => g.c.name).join(", ")}: add ${touched.flatMap(g => g.fresh.map(p => p.title)).join(", ")}`.slice(0, 200), log);
-    log("✓ committed — now tell Claude in chat: it'll review these and suggest titles, places & heroes");
+    log("✓ committed — Claude drafts titles and puts these on the Proof Desk within the hour");
     items.forEach(i => i.el.classList.add("done"));
     await loadCountries(); $("#country").value = touched[0].c.slug; toggleNew(); syncCtry();
     await waitLive(back ? `/back/${c.month}` : `/${c.slug}`, sha, log);
