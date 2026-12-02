@@ -233,8 +233,7 @@
       "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoYAA0APtFUo0uoJKMhsAgBABoJZACw7Bh2WHXe/4ntmwAA/skXSQr5plZflkVukhRWywiU72SqcnVA9RwDYJTZbj9Et+UVCz9tj1fAE8YTVxCUQKSu8/h8W96C//p0tDUHWAHThaY7w/oYoYdYCFcfLOWgAA==",
       "bytes": 17871238,
       "reviewed": true,
-      "side": "b",
-      "pick": true
+      "side": "b"
     },
     {
       "id": "nizwa-souq-vessels",
@@ -417,7 +416,9 @@
       "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoYABIAPtFaqU2oJKQpKAqpIBoJYgCdMzQ5adDoSNCPhc6TOKMZlgoAdjvKAADgldKZ6GbC8iK8dzAvoS1NOZ2bVj0tElyWU7VuxutLGuh/SDzTyy0isLcbkpPNn/jeiqBVL9HxhNWGAKf1AjG/FnAfnKGbJVCIXDNvNSW7WCrbzPZ3e8P+HWMKOQIrAdIbceIDZjaLVQ4HjPKyNZRXLC9waZzY1syJc7pAH9HsnAA=",
       "bytes": 17793151,
       "side": "b",
-      "reviewed": true
+      "reviewed": true,
+      "pick": true,
+      "hero": true
     },
     {
       "id": "rhs-seats",
