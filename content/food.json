@@ -261,8 +261,8 @@
     {
       "id": "20261027-100054",
       "file": "20261027_100054.jpg",
-      "title": "Omani Breakfast",
-      "caption": "Paper-thin flatbread with a ring of small clay pots: slow-cooked beans, chickpeas, lentils and savoury accompaniments for tearing and dipping.",
+      "title": "Dukanah Breakfast",
+      "caption": "The house breakfast: lentils, shakshuka eggs, baqilla beans, lubya with chickpeas, feta with za'atar, fresh cream with honey, cucumber and olives, with Omani bread and chapati.",
       "location": "Dukanah Cafe, Muscat",
       "device": "phone",
       "v": "iqvh3",
@@ -875,9 +875,9 @@
     {
       "id": "20260107-193021",
       "file": "20260107_193021.jpg",
-      "title": "String Hopper Kottu",
-      "caption": "Delicate string hoppers chopped on the griddle with vegetables and spice, served on a banana leaf with curry.",
-      "location": "",
+      "title": "Vegetable Kottu",
+      "caption": "The island's griddle dish: bread chopped with vegetables and spice to a clatter of blades, served on a banana leaf with curry.",
+      "location": "Wew Thawulla Restaurant, Sigiriya",
       "device": "phone",
       "v": "l8pja",
       "camera": "Samsung Galaxy S22 Ultra",
@@ -1043,8 +1043,8 @@
     {
       "id": "20260112-161350",
       "file": "20260112_161350.jpg",
-      "title": "Vegetable Fried Rice & Dhal",
-      "caption": "Wok-fried rice with vegetables and egg-yellow spice, with a dish of dhal.",
+      "title": "Vegetable Kottu & Dhal",
+      "caption": "Griddle-chopped kottu with vegetables, turned out in a dome, with a dish of dhal alongside.",
       "location": "",
       "device": "phone",
       "v": "l8u13",
@@ -1066,7 +1066,7 @@
       "bytes": 220388,
       "country": "Sri Lanka",
       "reviewed": true,
-      "origin": "China"
+      "origin": "Sri Lanka"
     },
     {
       "id": "20260112-161559",
@@ -1127,8 +1127,8 @@
     {
       "id": "20230930-150739",
       "file": "20230930_150739.jpg",
-      "title": "Chilli Paneer",
-      "caption": "Cubes of paneer tossed with peppers in a glossy, sweet-hot chilli sauce.",
+      "title": "Chilli Aloo",
+      "caption": "Potato cubes tossed with peppers in a glossy, sweet-hot chilli sauce: Kathmandu's favourite bar snack.",
       "location": "Kathmandu",
       "device": "phone",
       "v": "lemy2",
@@ -1150,7 +1150,7 @@
       "bytes": 2431344,
       "country": "Nepal",
       "reviewed": true,
-      "origin": "India (Indo-Chinese)"
+      "origin": "Nepal"
     },
     {
       "id": "20231001-143355",
