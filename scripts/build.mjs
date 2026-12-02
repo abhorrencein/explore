@@ -2,7 +2,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { existsSync } from "node:fs";
-import { cfg, loadCountries, esc, pad, ORIG, vivid } from "./lib.mjs";
+import { cfg, loadCountries, esc, pad, ORIG, vivid, md } from "./lib.mjs";
 
 const dev = process.argv.includes("--dev");
 const countries = (await loadCountries()).filter(c => c.photos.length);
@@ -116,6 +116,7 @@ const head = ({ title, desc, og }) => `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="build" content="${process.env.VERCEL_GIT_COMMIT_SHA || "dev"}">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${og ? `<meta property="og:image" content="${og}">` : ""}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M17 3H3v34h14" fill="none" stroke="#FFC800" stroke-width="5"/></svg>')}">
@@ -188,7 +189,7 @@ const issues = countries.map((c, i) => {
   const ordered = [...c.photos.filter(p => p.cover), ...c.photos.filter(p => !p.cover)];
   const [cover, ...more] = ordered; const strip = more.slice(0, 3);
   const sum = strip.reduce((s, p) => s + ar(p), 0);
-  return `<a class="issue-card" href="/${c.slug}" style="--bg:${band(cover, i)}">
+  return `<a class="issue-card" href="/${c.slug}" style="--bg:${band(cover, i)};--car:${ar(cover).toFixed(4)}">
   <div class="frame" style="--ar:${ar(cover).toFixed(4)}">${pic(c, cover, "(min-width: 900px) 45vw, 100vw", i === 0)}</div>
   <div class="ic-txt">
     <p class="issue">Issue ${pad(c.issue)} &nbsp;·&nbsp; ${c.photos.length} frames</p>
@@ -207,6 +208,12 @@ const home = `${head({ title: cfg.siteName, desc: cfg.tagline })}
   <div><h1 class="mh">${esc(cfg.siteName).replace(" ", "<br>")}</h1>
   <p class="by-r">by ${esc(cfg.author || "")}</p><p class="tag">${esc(cfg.tagline)}</p></div>
 </header>
+${cfg.bio || cfg.links?.length ? `<section class="about">
+  <p class="issue">About</p>
+  <div class="bio">${md(cfg.bio)}</div>
+  ${cfg.links?.length ? `<p class="links">${cfg.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
+  <p class="stats"><b>${countries.length}</b> ${countries.length === 1 ? "issue" : "issues"} <b>${total}</b> frames</p>
+</section>` : ""}
 <main class="contents">
   ${issues || `<p class="empty">Nothing developed yet.</p>`}
 </main>

@@ -69,3 +69,13 @@
 .adm .mini{justify-content:flex-start}
 .adm .mini .brand{margin-right:auto}
 .adm .mini .tab{font:500 .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:.35rem .3rem}
+
+.adm .col.wide{max-width:52rem}
+.adm .tools{align-items:center}
+.adm .danger{color:#b3261e;border-color:#e0b3ad;margin-left:auto}
+.adm .linkbtn{text-decoration:none;align-self:flex-end;padding:.65rem .8rem}
+.adm .preview{border:1px dashed #cdbfa6;padding:1rem 1.2rem;background:#fff8}
+.bio-prev p{margin:.4rem 0;font-size:1.05rem}
+.mrow .mv{display:flex;flex-direction:column;gap:.3rem;padding-top:1.6rem}
+.mrow .mv button{padding:.2rem .45rem}
+.mrow .grip{display:none}

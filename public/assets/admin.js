@@ -9,6 +9,16 @@ const stem = f => f.replace(/\.[^.]+$/, "");
 const titleOf = f => isCam(stem(f)) ? "" : stem(f).replace(/^\d+[\s._-]+/, "").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// tiny markdown: paragraphs, *italic*, **bold**, [text](url)
+export const md = t => String(t || "").trim().split(/\n\s*\n/).filter(Boolean).map(par => "<p>" + esc(par.trim())
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>")
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\n/g, "<br>") + "</p>").join("");
+
+// unsaved-changes guard
+let dirty = false;
+const markDirty = () => { dirty = true; };
+addEventListener("beforeunload", e => { if (dirty || items.length) { e.preventDefault(); e.returnValue = ""; } });
+
 // ---------------- settings ----------------
 const S = JSON.parse(localStorage.getItem("darkroom") || "{}");
 S.branch ||= "main";
@@ -49,6 +59,7 @@ document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-pressed", x === t));
   document.querySelectorAll(".pane").forEach(p => p.hidden = p.id !== t.dataset.tab);
   if (t.dataset.tab === "manage") renderManage();
+  if (t.dataset.tab === "site") loadSite();
 });
 
 // ---------------- countries ----------------
@@ -203,6 +214,7 @@ const fill = (item, k, v, force) => {
 const status = (item, msg, state = "") => { const s = item.el.querySelector(".st"); s.dataset.state = state; s.querySelector(".msg").textContent = msg; };
 
 async function develop(item, force = false) {
+  if (item.file.size > 95 * 1048576) { item.skip = true; return status(item, "too big for GitHub (max ~95 MB) — export a smaller JPEG", "err"); }
   status(item, "developing…", "busy");
   try {
     const out = await api({ mode: "develop", image: await jpegFrom(item.file), filename: item.file.name, country: countryName(),
@@ -213,7 +225,8 @@ async function develop(item, force = false) {
     status(item, `developed${out.location && out.location_confidence !== "high" ? ` · place is a ${out.location_confidence}-confidence guess` : ""}`, "ok");
   } catch (e) {
     fill(item, "title", titleOf(item.file.name)); fill(item, "location", item.gps);
-    status(item, e.message, "err");
+    const heic = /heic|heif/i.test(item.file.type + item.file.name);
+    status(item, heic && /decode|source|bitmap/i.test(e.message) ? "this browser can’t read HEIC — export as JPEG (or use Safari)" : e.message, "err");
   }
 }
 async function rewrite(item) {
@@ -268,7 +281,7 @@ async function waitLive(path, needle, log) {
   log("  deploying… (usually under a minute)");
   for (let i = 0; i < 40; i++) {
     await sleep(6000);
-    try { const html = await (await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" })).text(); if (html.includes(needle)) return log(`✓ Live → <a href="${path}" target="_blank">${location.origin}${path}</a>`); } catch {}
+    try { const html = await (await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" })).text(); if (html.includes(`content="${needle}"`)) return log(`✓ Live → <a href="${path}" target="_blank">${location.origin}${path}</a>`); } catch {}
   }
   log("… still deploying. Check back in a minute.");
 }
@@ -289,6 +302,7 @@ $("#publish").onclick = async () => {
     const files = [], fresh = [];
     items.sort((a, b) => (a.exif.taken || "").localeCompare(b.exif.taken || ""));
     for (const [n, it] of items.entries()) {
+      if (it.skip) { log(`  skipped ${it.file.name} (too large)`); continue; }
       if (c.photos.some(p => p.file === it.file.name)) { log(`  skipped ${it.file.name} (already in ${c.name})`); continue; }
       log(`processing ${n + 1}/${items.length} · ${it.file.name}`);
       status(it, "processing…", "busy");
@@ -308,11 +322,11 @@ $("#publish").onclick = async () => {
     c.photos.push(...fresh); // new frames go to the end, in capture order — reorder in Manage
     files.push({ path: `content/${c.slug}.json`, blob: jsonBlob(c) });
     log(`committing ${fresh.length} photo${fresh.length > 1 ? "s" : ""} to ${S.repo}…`);
-    await commit(files, [], `${c.name}: add ${fresh.map(p => p.title).join(", ")}`.slice(0, 200), log);
+    const sha = await commit(files, [], `${c.name}: add ${fresh.map(p => p.title).join(", ")}`.slice(0, 200), log);
     log("✓ committed");
     items.forEach(i => i.el.classList.add("done"));
     await loadCountries(); $("#country").value = c.slug; toggleNew();
-    await waitLive(`/${c.slug}`, `data-id="${fresh.at(-1).id}"`, log);
+    await waitLive(`/${c.slug}`, sha, log);
     items.forEach(i => { URL.revokeObjectURL(i.url); i.el.remove(); }); items = []; updateBar();
   } catch (e) { log("✗ " + e.message); }
   btn.disabled = false;
@@ -320,16 +334,17 @@ $("#publish").onclick = async () => {
 
 // ---------------- manage ----------------
 let M = null, deleted = new Set();
-$("#mCountry").onchange = renderManage;
 function renderManage() {
   const c0 = countries.find(c => c.slug === $("#mCountry").value) || countries[0];
   if (!c0) { $("#mList").innerHTML = `<p class="note">No countries yet — upload some photos first.</p>`; return; }
   $("#mCountry").value = c0.slug;
-  M = structuredClone(c0); deleted = new Set();
+  M = structuredClone(c0); deleted = new Set(); dirty = false;
   $("#mIntro").value = M.intro || ""; $("#mColor").value = M.color || "#D9381E";
+  $("#mName").value = M.name; $("#mIssue").value = M.issue; $("#mView").href = `/${M.slug}`;
+  $("#mCount").textContent = `${M.photos.length} photos · ${M.photos.filter(p => p.hero).length} heroes · ${M.photos.filter(p => !p.caption || !p.location).length} missing subtitle/place`;
   const ext = p => p.ext || "webp";
   $("#mList").innerHTML = M.photos.map(p => `<div class="mrow" draggable="true" data-id="${esc(p.id)}">
-    <span class="grip">⋮⋮</span>
+    <span class="grip">⋮⋮</span><div class="mv"><button class="ghost up" title="Move up">↑</button><button class="ghost dn" title="Move down">↓</button></div>
     <img src="/img/${M.slug}/${p.id}-${p.widths[0]}.${ext(p)}" alt="" loading="lazy">
     <div class="f">
       <label>Title <input data-k="title" value="${esc(p.title)}"></label>
@@ -343,9 +358,13 @@ function renderManage() {
   const list = $("#mList");
   list.querySelectorAll(".mrow").forEach(row => {
     const p = () => M.photos.find(x => x.id === row.dataset.id);
-    row.querySelectorAll("[data-k]").forEach(i => i.oninput = () => p()[i.dataset.k] = i.value);
-    row.querySelector(".star").onclick = () => { M.photos.forEach(x => delete x.cover); p().cover = true; list.querySelectorAll(".star").forEach(s => s.setAttribute("aria-pressed", s.closest(".mrow") === row)); };
-    row.querySelector(".herob").onclick = e => { const x = p(); x.hero = !x.hero; e.currentTarget.setAttribute("aria-pressed", x.hero); };
+    row.querySelectorAll("[data-k]").forEach(i => i.oninput = () => { p()[i.dataset.k] = i.value; markDirty(); });
+    const move = d => { const sib = d < 0 ? row.previousElementSibling : row.nextElementSibling; if (!sib) return;
+      d < 0 ? list.insertBefore(row, sib) : list.insertBefore(sib, row);
+      const order = [...list.children].map(r => r.dataset.id); M.photos.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); markDirty(); row.scrollIntoView({ block: "nearest" }); };
+    row.querySelector(".up").onclick = () => move(-1); row.querySelector(".dn").onclick = () => move(1);
+    row.querySelector(".star").onclick = () => { M.photos.forEach(x => delete x.cover); p().cover = true; markDirty(); list.querySelectorAll(".star").forEach(s => s.setAttribute("aria-pressed", s.closest(".mrow") === row)); };
+    row.querySelector(".herob").onclick = e => { const x = p(); x.hero = !x.hero; markDirty(); e.currentTarget.setAttribute("aria-pressed", x.hero); };
     row.querySelector(".aib").onclick = async () => {
       const x = p(), msg = row.querySelector(".aimsg"); msg.textContent = "developing…";
       try {
@@ -354,10 +373,10 @@ function renderManage() {
         const set = (k, v) => { if (!v) return; x[k] = v; row.querySelector(`[data-k="${k}"]`).value = v; };
         set("title", out.title); set("caption", out.subtitle); if (out.location_confidence !== "low") set("location", out.location);
         if (out.alt) x.alt = out.alt;
-        msg.textContent = `✓ developed${out.hero ? " · AI suggests making this a hero ◆" : ""} — review, then Save`;
+        markDirty(); msg.textContent = `✓ developed${out.hero ? " · AI suggests making this a hero ◆" : ""} — review, then Save`;
       } catch (e) { msg.textContent = "✗ " + e.message; }
     };
-    row.querySelector(".delb").onclick = () => { const id = row.dataset.id; deleted.has(id) ? deleted.delete(id) : deleted.add(id); row.classList.toggle("del"); };
+    row.querySelector(".delb").onclick = () => { const id = row.dataset.id; deleted.has(id) ? deleted.delete(id) : deleted.add(id); row.classList.toggle("del"); markDirty(); };
     row.ondragstart = () => row.classList.add("dragging");
     row.ondragend = () => { row.classList.remove("dragging"); const order = [...list.children].map(r => r.dataset.id); M.photos.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); };
   });
@@ -367,8 +386,26 @@ function renderManage() {
     after ? list.insertBefore(drag, after) : list.append(drag);
   };
 }
-$("#mIntro").oninput = e => M && (M.intro = e.target.value);
-$("#mColor").oninput = e => M && (M.color = e.target.value);
+$("#mIntro").oninput = e => { if (M) { M.intro = e.target.value; markDirty(); } };
+$("#mColor").oninput = e => { if (M) { M.color = e.target.value; markDirty(); } };
+$("#mName").oninput = e => { if (M) { M.name = e.target.value; markDirty(); } };
+$("#mIssue").oninput = e => { if (M) { M.issue = Math.max(1, +e.target.value || 1); markDirty(); } };
+$("#mCountry").onchange = () => { if (dirty && !confirm("Discard unsaved changes to this issue?")) { $("#mCountry").value = M.slug; return; } renderManage(); };
+$("#mDevAll").onclick = async () => {
+  const rows = [...document.querySelectorAll(".mrow")].filter(r => { const x = M.photos.find(p => p.id === r.dataset.id); return x && (!x.caption || !x.location); });
+  if (!rows.length) return alert("Every photo already has a subtitle and place.");
+  for (const r of rows) await r.querySelector(".aib").onclick();
+};
+$("#mDelIssue").onclick = async () => {
+  if (!M) return;
+  if (prompt(`This deletes the whole ${M.name} issue — every photo and original. Type the issue name to confirm.`) !== M.name) return;
+  const logEl = $("#mLog"); logEl.hidden = false; logEl.innerHTML = ""; const log = m => { logEl.innerHTML += m + "\n"; };
+  try {
+    const dels = [`content/${M.slug}.json`, ...M.photos.flatMap(p => [`originals/${M.folder}/${p.file}`, ...p.widths.map(w => `public/img/${M.slug}/${p.id}-${w}.${p.ext || "webp"}`)])];
+    await commit([], dels, `Delete issue: ${M.name}`, log); dirty = false;
+    log("✓ deleted"); await loadCountries(); renderManage();
+  } catch (e) { log("✗ " + e.message); }
+};
 
 $("#mSave").onclick = async () => {
   if (!M) return;
@@ -381,11 +418,34 @@ $("#mSave").onclick = async () => {
     M.photos = M.photos.filter(p => !deleted.has(p.id));
     const files = [{ path: `content/${M.slug}.json`, blob: jsonBlob(M) }];
     log("committing…");
-    await commit(files, dels, `${M.name}: edit${gone.length ? `, remove ${gone.length}` : ""}`, log);
-    log("✓ saved — live in about a minute");
-    await loadCountries(); $("#mCountry").value = M.slug; renderManage();
+    const sha = await commit(files, dels, `${M.name}: edit${gone.length ? `, remove ${gone.length}` : ""}`, log);
+    log("✓ saved"); dirty = false;
+    const slugNow = M.slug;
+    await loadCountries(); $("#mCountry").value = slugNow; renderManage();
+    await waitLive(`/${slugNow}`, sha, log);
   } catch (e) { log("✗ " + e.message); }
   btn.disabled = false;
+};
+
+// ---------------- homepage ----------------
+let CFG = null;
+async function loadSite() {
+  if (!S.token) return;
+  CFG = JSON.parse(await readFile("site.config.json") || "{}");
+  $("#hName").value = CFG.siteName || ""; $("#hAuthor").value = CFG.author || ""; $("#hTag").value = CFG.tagline || "";
+  $("#hBio").value = CFG.bio || ""; $("#hLinks").value = (CFG.links || []).map(l => `${l.label} | ${l.url}`).join("\n");
+  $("#hPrev").innerHTML = md(CFG.bio);
+}
+["hName", "hAuthor", "hTag", "hBio", "hLinks"].forEach(id => $("#" + id).addEventListener("input", () => { markDirty(); if (id === "hBio") $("#hPrev").innerHTML = md($("#hBio").value); }));
+$("#hSave").onclick = async () => {
+  const logEl = $("#hLog"); logEl.hidden = false; logEl.innerHTML = ""; const log = m => { logEl.innerHTML += m + "\n"; };
+  try {
+    const fresh = JSON.parse(await readFile("site.config.json") || "{}"); // keep keys this form doesn't touch
+    Object.assign(fresh, { siteName: $("#hName").value.trim() || fresh.siteName, author: $("#hAuthor").value.trim(), tagline: $("#hTag").value.trim(), bio: $("#hBio").value.trim(),
+      links: $("#hLinks").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(([a, b]) => a && /^https?:\/\//.test(b || "")).map(([label, url]) => ({ label, url })) });
+    const sha = await commit([{ path: "site.config.json", blob: new Blob([JSON.stringify(fresh, null, 2) + "\n"]) }], [], "Homepage: update bio & details", log);
+    dirty = false; log("✓ saved"); await waitLive("/", sha, log);
+  } catch (e) { log("✗ " + e.message); }
 };
 
 // ---------------- boot ----------------

@@ -213,3 +213,27 @@ figure{min-width:0}
   .tile figcaption{padding:.55rem .8rem .8rem}
 }
 .by-r{font:italic 500 clamp(1.4rem,3vw,2.6rem)/1 var(--display);color:var(--y);margin-top:.35rem}
+
+/* ——— homepage: bio + edge-to-edge issue cards ——— */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:1rem clamp(1.5rem,4vw,4rem);
+  padding:clamp(2rem,5vw,4.5rem) var(--gut);background:var(--paper);color:var(--ink);border-bottom:10px solid var(--y)}
+.about .issue{opacity:.7;padding-top:.6rem}
+.bio{font:400 clamp(1.15rem,1.6vw,1.45rem)/1.5 var(--serif);columns:2 22rem;column-gap:2.5rem}
+.bio p{margin-bottom:.9em;break-inside:avoid-column}
+.bio p:first-child{font-size:1.18em;line-height:1.4}
+.bio a{text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:3px}
+.links{display:flex;flex-direction:column;gap:.5rem;font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;padding-top:.6rem}
+.links a{text-decoration:none;border-bottom:3px solid var(--y);align-self:flex-start;padding-bottom:.15rem}
+.stats{grid-column:1;grid-row:2;font:500 .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.7;display:flex;gap:.5rem;flex-wrap:wrap}
+.stats b{font:500 2.2rem/1 var(--display);letter-spacing:0;color:#C8102E}
+.contents{padding:0}
+.issue-card{grid-template-columns:min(66vw,calc(82svh * var(--car,1.4))) 1fr;padding:0;gap:0;border-bottom:10px solid var(--y)}
+.issue-card .frame{padding:0;width:100%}
+.issue-card .frame::before{display:none}
+.issue-card .frame .ph{border-left:clamp(12px,1.6vw,22px) solid var(--y)}
+.ic-txt{padding:clamp(1.5rem,3vw,3rem) var(--gut)}
+@media (max-width:860px){
+  .about{grid-template-columns:1fr}
+  .stats{grid-column:auto;grid-row:auto}
+  .issue-card{display:block}
+}

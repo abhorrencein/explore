@@ -50,3 +50,8 @@ export function vivid(hex, light = 0.38, minSat = 0.5) {
   const [R, G, B] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
   return "#" + [R, G, B].map(v => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("");
 }
+
+// tiny markdown for the bio: paragraphs, *italic*, **bold**, [text](url)
+export const md = t => String(t || "").trim().split(/\n\s*\n/).filter(Boolean).map(par => "<p>" + esc(par.trim())
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>")
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\n/g, "<br>") + "</p>").join("");
