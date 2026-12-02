@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 const [draftsPath, out] = process.argv.slice(2);
 const d = JSON.parse(await fs.readFile(draftsPath, "utf8"));
-await fs.rm(out, { recursive: true, force: true });
+await fs.rm(path.join(out, "img"), { recursive: true, force: true }); // keep the desk page itself
 await fs.mkdir(path.join(out, "img"), { recursive: true });
 const cache = {};
 const load = async s => (cache[s] ||= JSON.parse(await fs.readFile(`content/${s}.json`, "utf8")));
