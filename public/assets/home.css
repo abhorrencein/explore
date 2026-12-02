@@ -329,3 +329,8 @@ html.js .unravel:not(.open) .what-body{display:none}
 .tally .fn a{color:var(--acid)}
 @media (max-width:767px){.tally .fuel ul{grid-template-columns:1fr}.tally .fuel li{border-right:0 !important}}
 .mag .tally li small span{font:inherit;text-transform:none;letter-spacing:0}
+/* masthead byline + teaser: loud, not footnotes */
+.logo small{font:italic 500 clamp(17px,1.65vw,26px)/1.2 var(--f-ed);text-transform:none;letter-spacing:0;margin-top:var(--s2);max-width:44ch}
+.teaser{font:600 clamp(16px,1.5vw,24px)/1.25 var(--f-head);text-transform:uppercase;letter-spacing:.02em;padding-top:var(--s4);padding-bottom:var(--s4)}
+.teaser a{font:400 clamp(18px,1.7vw,28px)/1 var(--f-hero);border:2px solid var(--acid);padding:var(--s2) var(--s3)}
+.teaser a:hover{background:var(--acid);color:var(--blk)}
