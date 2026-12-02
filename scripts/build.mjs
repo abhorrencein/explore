@@ -373,14 +373,24 @@ ${F.intro ? `<section class="what" id="what">
 </section>` : ""}
 <section class="about" id="about">
   <h2 class="sec">Hello<span>.</span></h2>
-  ${F.bio ? `<div class="bio">${md(F.bio)}</div>` : ""}
-  <div class="side">
-    ${F.editorPic ? (() => { const e = F.editorPic, big = e.src.replace("{w}", e.widths.at(-1)); return `<figure class="pinned"><a href="${big}" target="_blank" rel="noopener"><span class="tape"></span><span class="ybox"><img src="${e.src.replace("{w}", e.widths[0])}" srcset="${e.widths.map(w => `${e.src.replace("{w}", w)} ${w}w`).join(", ")}" sizes="(max-width:640px) 80vw, 30vw" width="${e.w}" height="${e.h}" alt="${esc(e.caption || "From the editor's shelf")}" loading="lazy" style="background:${e.color} url(${e.lqip}) center/cover"></span></a><span class="stamp-s">Where it started</span>${e.caption ? `<figcaption>${md(e.caption).replace(/<\/?p>/g, "")}</figcaption>` : ""}</figure>`; })() : ""}
-    ${youtubeEmbed(F.youtube) ? `<div class="sound tv"><p class="sound-lbl">▶ ${esc(F.youtubeLabel || "Watch")}</p><div class="vid"><iframe src="${youtubeEmbed(F.youtube)}" title="${esc(F.youtubeLabel || "Video")}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div></div>` : ""}
-    ${spotifyEmbed(F.spotify) ? `<div class="sound"><p class="sound-lbl">♫ ${esc(F.spotifyLabel || "Travel soundtrack")}</p><iframe src="${spotifyEmbed(F.spotify)}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Travel soundtrack"></iframe></div>` : ""}
-    <p class="stat"><b>${mainIssues.length}</b>${mainIssues.length === 1 ? "volume" : "volumes"}${backMags.length ? ` · <b>${backMags.length}</b>back` : ""} · <b>${total}</b>frames</p>
-    ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
-  </div>
+  <p class="hello-stat"><b>${mainIssues.length}</b> ${mainIssues.length === 1 ? "volume" : "volumes"}${backMags.length ? ` · <b>${backMags.length}</b> back` : ""} · <b>${total}</b> frames</p>
+  ${(() => { // editor's note in segments: "## Heading" starts one; [[picture]] [[youtube]] [[spotify]] [[gear]] [[shelves]] drop the props in place
+    const props = {
+      picture: () => { const e = F.editorPic; if (!e) return ""; const big = e.src.replace("{w}", e.widths.at(-1)); return `<figure class="pinned"><a href="${big}" target="_blank" rel="noopener"><span class="tape"></span><span class="ybox"><img src="${e.src.replace("{w}", e.widths[0])}" srcset="${e.widths.map(w => `${e.src.replace("{w}", w)} ${w}w`).join(", ")}" sizes="(max-width:767px) 80vw, 30vw" width="${e.w}" height="${e.h}" alt="${esc(e.caption || "From the editor's shelf")}" loading="lazy" style="background:${e.color} url(${e.lqip}) center/cover"></span></a><span class="stamp-s">Where it started</span>${e.caption ? `<figcaption>${md(e.caption).replace(/<\/?p>/g, "")}</figcaption>` : ""}</figure>`; },
+      youtube: () => youtubeEmbed(F.youtube) ? `<div class="vid"><iframe src="${youtubeEmbed(F.youtube)}" title="${esc(F.youtubeLabel || "Video")}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>` : "",
+      spotify: () => spotifyEmbed(F.spotify) ? `<iframe class="spot" src="${spotifyEmbed(F.spotify)}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${esc(F.spotifyLabel || "Travel soundtrack")}"></iframe>` : "",
+      gear: () => (F.gear || []).length ? `<ul class="gear">${F.gear.map(g => `<li><b>${esc(g.name)}</b>${g.detail ? `<span>${esc(g.detail)}</span>` : ""}${g.role ? `<i>${esc(g.role)}</i>` : ""}</li>`).join("")}</ul>` : "",
+      shelves: () => `<ul class="shelves"><li><i>Vol. A, B…</i><b>Volumes</b><span>Nikon trips. Full photo essays.</span></li><li><i>By month</i><b>Back Issues</b><span>Before the Nikon. Phone frames, max 10 a country.</span></li><li><i>CN.01…</i><b>Cliff Notes</b><span>Phone frames inside a Volume, kept at the back.</span></li></ul>`,
+    };
+    const segs = String(F.bio || "").split(/^##\s+/m).map(x => x.trim()).filter(Boolean);
+    if (!/^##\s/m.test(F.bio || "")) return `<div class="bio">${md(F.bio)}</div>`; // plain note, old style
+    return `<div class="segs">${segs.map((x, i) => {
+      const [h, ...rest] = x.split("\n"), used = [];
+      const body = md(rest.join("\n").replace(/\[\[(\w+)\]\]/g, "\n\n[[$1]]\n\n")).replace(/<p>\[\[(\w+)\]\]<\/p>/g, (m, k) => { const out = props[k] ? props[k]() : ""; if (out) used.push(k); return out; });
+      return `<section class="seg s${i + 1}${used.length ? " has-" + used.join(" has-") : ""}"><p class="seg-n">${pad(i + 1)}</p><h3>${esc(h.trim())}</h3>${body}</section>`;
+    }).join("")}</div>`;
+  })()}
+  ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
   ${F.versions?.length ? `<div class="colophon">
     <p class="colo-h">Production record</p>
     ${F.versions.map(v => `<div class="ver-e${v.current ? " cur" : ""}"><p class="ver-l"><span>Version ${esc(v.v)}</span><b>${esc(v.name)}</b>${v.current ? `<em>Status: current edition</em>` : ""}</p><div class="ver-t">${md(v.text)}</div></div>`).join("")}
