@@ -282,3 +282,23 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 .clog li{display:grid;grid-template-columns:2.4em 1fr;gap:var(--s2)}
 .clog li span{font:500 12px/1.45 var(--f-mono)}
 @media (max-width:767px){.mag .colophon{padding:var(--s4)}.ver-l,.ver-t{grid-column:1/-1}.ver-l{flex-direction:row;flex-wrap:wrap;align-items:center;margin-bottom:var(--s3)}.ver-t{columns:1}}
+
+/* Back Issues — the phone-era archive: one contained, plain block */
+.backs{background:var(--blk);padding:var(--s8) var(--wrap);border-bottom:4px solid var(--blk)}
+.backs-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:var(--s5);background:var(--pap);border:2px dashed rgba(17,17,17,.55);outline:3px solid var(--pap);outline-offset:6px;padding:var(--s6)}
+.backs-head{grid-column:1/5;display:flex;flex-direction:column;gap:var(--s3)}
+.backs-k{font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase}
+.backs h2{font:400 clamp(40px,4.4vw,64px)/.9 var(--f-hero);text-transform:uppercase;letter-spacing:-.01em;border-bottom:3px solid var(--blk);padding-bottom:var(--s3)}
+.backs-note{font:400 14px/1.55 var(--f-mono);max-width:38ch}
+.backs-note b{font-weight:500;background:var(--acid);padding:0 3px}
+.shelf{grid-column:5/-1;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s4);align-content:start}
+.shelf a,.shelf .b-empty{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--blk)}
+.b-ph{display:block;aspect-ratio:1;overflow:hidden;border:2px solid var(--blk);background:#ddd}
+.b-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.shelf a:hover .b-ph{outline:3px solid var(--acid);outline-offset:-5px}
+.b-no{align-self:flex-start;background:var(--blk);color:var(--pap);font:500 11px/1 var(--f-mono);letter-spacing:.1em;padding:4px 6px}
+.shelf b{font:600 18px/1.05 var(--f-head);text-transform:uppercase}
+.shelf small{font:400 11px/1.35 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.b-empty{border:2px dashed rgba(17,17,17,.45);padding:var(--s3);min-height:150px;justify-content:flex-end}
+@media (max-width:1199px){.backs-head{grid-column:1/-1}.shelf{grid-column:1/-1}.backs-in{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:767px){.backs-in{grid-template-columns:1fr;padding:var(--s4);outline-offset:4px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}}

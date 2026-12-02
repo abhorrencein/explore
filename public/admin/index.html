@@ -24,6 +24,8 @@
         <select id="country"></select>
       </label>
       <label class="newc" hidden>Name <input id="newName" placeholder="Japan"></label>
+      <label class="newc" hidden>Shelf <select id="newSeries"><option value="">Issue — shot on the Nikon</option><option value="back">Back Issue — phone-era trip</option></select></label>
+      <label class="newc" hidden>Month of travel (Back Issues) <input id="newMonth" type="month"></label>
       <label class="newc grow" hidden>Intro <input id="newIntro" placeholder="A line or two about the trip (optional)"></label>
     </div>
     <label class="drop" id="drop">
@@ -44,7 +46,9 @@
     <div class="row">
       <label>Issue <select id="mCountry"></select></label>
       <label>Name <input id="mName"></label>
-      <label style="min-width:6rem;max-width:7rem">No. <input id="mIssue" type="number" min="1"></label>
+      <label style="min-width:6rem;max-width:7rem">No. (1 = Vol. A) <input id="mIssue" type="number" min="1"></label>
+      <label>Shelf <select id="mSeries"><option value="">Issue</option><option value="back">Back Issue</option></select></label>
+      <label>Month (Back Issue) <input id="mMonth" type="month"></label>
       <label>Colour <input type="color" id="mColor"></label>
       <a id="mView" class="ghost linkbtn" target="_blank">View live ↗</a>
     </div>
@@ -83,6 +87,8 @@
         <button id="hPicRetry" type="button" class="go" hidden>Retry upload</button>
         <pre id="hPicLog" class="log" hidden></pre>
       </div>
+      <label>Back Issues note — the cheeky line beside the phone-era shelf
+        <textarea id="hBack" rows="3"></textarea></label>
       <label>Spotify — paste a song / album / playlist link (shown as “Travel soundtrack”)
         <input id="hSpot" placeholder="https://open.spotify.com/track/…"></label>
       <label>YouTube — a video to embed on the homepage <input id="hYt" placeholder="https://youtu.be/…"></label>
@@ -117,6 +123,6 @@
 </main>
 
 <script src="/assets/vendor/exifr.js"></script>
-<script src="/assets/admin.js?v=7" type="module"></script>
+<script src="/assets/admin.js?v=9" type="module"></script>
 </body>
 </html>

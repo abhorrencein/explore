@@ -7,6 +7,15 @@ import { cfg, loadCountries, esc, pad, ORIG, vivid, md, spotifyEmbed, youtubeEmb
 
 const dev = process.argv.includes("--dev");
 const countries = (await loadCountries()).filter(c => c.photos.length);
+// two shelves: numbered Issues (the Nikon) and Back Issues (phone-era trips)
+const isBack = c => c.series === "back";
+// Nikon volumes are lettered (1 → A); back issues go by the month of the trip ("2023-03" → Mar 2023)
+const vol = n => { let s = ""; for (n = Math.max(1, n); n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const monthOf = c => { const m = /^(\d{4})-(\d{2})/.exec(c.month || ""); return m ? `${MON[+m[2] - 1]} ${m[1]}` : ""; };
+const short = c => isBack(c) ? (monthOf(c) || `B${pad(c.issue)}`) : `Vol. ${vol(c.issue)}`;
+const label = c => isBack(c) ? `Back Issue · ${monthOf(c) || `B${pad(c.issue)}`}` : `Volume ${vol(c.issue)}`;
+const mainIssues = countries.filter(c => !isBack(c)), backIssues = countries.filter(isBack).sort((a, b) => (a.month || "").localeCompare(b.month || "") || a.issue - b.issue);
 
 // ---------- static assets from node_modules ----------
 const FONTS = {
@@ -158,7 +167,7 @@ for (const [ci, c] of countries.entries()) {
   const [cover, ...rest] = ordered;
   const teaser = rest.slice(0, 6);
   const feat = (p) => { // V2.0 feature treatments: a = field report, b = flipped halftone, c = colour block + settings strip
-    const n = numOf.get(p.id), fol = `Issue ${pad(c.issue)} · Frame ${pad(n)}/${pad(ordered.length)}`, t = tech(p);
+    const n = numOf.get(p.id), fol = `${short(c)} · Frame ${pad(n)}/${pad(ordered.length)}`, t = tech(p);
     return `<figure class="tile feature f-${p.feature}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${band(p, n)}">
   <div class="fph">${pic(c, p, "(min-width:768px) 67vw, 100vw")}<i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></div>
   <figcaption>
@@ -178,14 +187,14 @@ for (const [ci, c] of countries.entries()) {
   ${pic(c, p, "100vw")}
   <figcaption><h3>${esc(p.title)}</h3>${p.caption ? `<p class="sub">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${devTag(p)}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></figcaption>
 </figure>`).join("\n");
-  const next = countries[(ci + 1) % countries.length];
+  const shelf = isBack(c) ? backIssues : mainIssues, next = shelf[(shelf.indexOf(c) + 1) % shelf.length];
   const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, tech: [isPhone(p) && p.camera && `Phone · ${p.camera}`, tech(p)].filter(Boolean).join("  ·  "),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
 
   const og = await ogCard(c, cover, c.slug);
   const html = `${head({ title: `${c.name} — ${cfg.siteName}`, desc: c.intro || `Photographs from ${c.name}`, og })}
 <body>
-${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
+${topbar(`${label(c)} &nbsp;·&nbsp; ${esc(c.name)}`)}
 
 <header class="cover" style="--bg:${band(cover, 0)};--car:${ar(cover).toFixed(4)}">
   <div class="cv-main">
@@ -193,11 +202,11 @@ ${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
     <div class="cv-cap"><h3>${esc(cover.title)}</h3>${cover.caption ? `<p class="sub">${esc(cover.caption)}</p>` : ""}${cover.location ? `<p class="meta"><span class="loc">${esc(cover.location)}</span></p>` : ""}</div>
   </div>
   <div class="cv-side">
-    <p class="issue">Issue ${pad(c.issue)}</p>
+    <p class="issue">${label(c)}${isBack(c) ? ` <span class="era">Phone era</span>` : ""}</p>
     <h1 class="cname">${esc(c.name)}</h1>
     ${c.intro ? `<p class="dek">${esc(c.intro)}</p>` : ""}
     <p class="by">Photographs by ${esc(cfg.author || "")} &nbsp;·&nbsp; ${ordered.length} frames${KIT.camera ? `<br>Shot on ${esc([KIT.camera, KIT.lens].filter(Boolean).join(", "))}` : ""}${nPhone && phones.length && !phones.includes(KIT.camera) ? `<br>+ ${nPhone} on ${esc(phones.join(" & "))}` : ""}</p>
-    ${spotifyEmbed(c.spotify) ? `<div class="sound"><p class="sound-lbl">♫ Soundtrack for this issue</p><iframe src="${spotifyEmbed(c.spotify)}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Issue soundtrack"></iframe></div>` : ""}
+    ${spotifyEmbed(c.spotify) ? `<div class="sound"><p class="sound-lbl">♫ Soundtrack for this ${isBack(c) ? "back issue" : "volume"}</p><iframe src="${spotifyEmbed(c.spotify)}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Issue soundtrack"></iframe></div>` : ""}
     <div class="inside">${teaser.map(p => `<a href="#${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[0])}" alt="" loading="lazy"><span>${esc(p.title)}</span></a>`).join("")}</div>
   </div>
 </header>
@@ -206,7 +215,7 @@ ${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
 ${story}
 </main>
 
-<a class="next" href="${countries.length > 1 ? `/${next.slug}` : "/"}">${LOGO}<span><small>${countries.length > 1 ? `Next — Issue ${pad(next.issue)}` : "Back to all issues"}</small><b>${esc(countries.length > 1 ? next.name : cfg.siteName)}</b></span></a>
+<a class="next" href="${shelf.length > 1 ? `/${next.slug}` : "/"}">${LOGO}<span><small>${shelf.length > 1 ? `Next — ${label(next)}` : "Back to all issues"}</small><b>${esc(shelf.length > 1 ? next.name : cfg.siteName)}</b></span></a>
 ${foot}
 ${lightbox}
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
@@ -219,7 +228,7 @@ ${lightbox}
 // ---------- home: 1994 maximalist travel-magazine cover ----------
 const total = countries.reduce((s, c) => s + c.photos.length, 0);
 const F = cfg;
-const latest = countries.at(-1);
+const latest = mainIssues.at(-1) || countries.at(-1);
 const homeOg = latest ? await ogCard(latest, latest.photos.find(p => p.cover && p.w / p.h >= 1.2) || latest.photos.find(p => p.w / p.h >= 1.25) || latest.photos[0], "home") : "";
 const homeHead = `<!doctype html>
 <html lang="en"><head>
@@ -252,7 +261,7 @@ function coverStory(c, k = 0) {
   return `
 <section class="cov way${k % 2}" id="issue-${pad(c.issue)}">
   <a class="cov-photo" href="/${c.slug}">${hp(c, bg, "(min-width: 900px) 70vw, 100vw", "big")}</a>
-  <span class="tag-issue">Issue No.${pad(c.issue)}</span>
+  <span class="tag-issue">Volume ${vol(c.issue)}</span>
   <h2 class="cov-title"><a href="/${c.slug}">${esc(c.name)}</a></h2>
   ${deck ? `<p class="cov-deck"><span>${esc(deck)}</span></p>` : ""}
   <div class="burst"><span>${ps.length}<br>Frames</span></div>
@@ -272,7 +281,7 @@ function coverStory(c, k = 0) {
   <div class="index">
     <h3>In this issue</h3>
     <ol>${heroes.map(({ p, n }) => `<li><a href="/${c.slug}#${esc(p.id)}"><span>P.${pad(n * 2 + 2)}</span>${esc(p.title)}</a></li>`).join("")}</ol>
-    <a class="read" href="/${c.slug}">Read Issue No.${pad(c.issue)} →</a>
+    <a class="read" href="/${c.slug}">Read Volume ${vol(c.issue)} →</a>
   </div>
 </section>`;
 }
@@ -282,7 +291,7 @@ const home = `${homeHead}
 <body class="mag">
 <header class="mast">
   <a class="logo" href="/"><svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg><span><b>${esc(F.siteName)}</b><small>by ${esc(F.author || "")} — ${esc(F.tagline)}</small></span></a>
-  <nav><a href="#issues">Issues</a><i>/</i><a href="#places">Places</a><i>/</i><a href="#about">About</a></nav>
+  <nav><a href="#issues">Volumes</a><i>/</i><a href="#back-issues">Back</a><i>/</i><a href="#places">Places</a><i>/</i><a href="#about">About</a></nav>
 </header>
 <main>
 <h1 class="vh">${esc(F.siteName)} — a visual diary by ${esc(F.author || "")}</h1>
@@ -302,7 +311,7 @@ ${F.intro ? `<section class="what" id="what">
     ${F.editorPic ? (() => { const e = F.editorPic, big = e.src.replace("{w}", e.widths.at(-1)); return `<figure class="pinned"><a href="${big}" target="_blank" rel="noopener"><span class="tape"></span><span class="ybox"><img src="${e.src.replace("{w}", e.widths[0])}" srcset="${e.widths.map(w => `${e.src.replace("{w}", w)} ${w}w`).join(", ")}" sizes="(max-width:640px) 80vw, 30vw" width="${e.w}" height="${e.h}" alt="${esc(e.caption || "From the editor's shelf")}" loading="lazy" style="background:${e.color} url(${e.lqip}) center/cover"></span></a><span class="stamp-s">Where it started</span>${e.caption ? `<figcaption>${md(e.caption).replace(/<\/?p>/g, "")}</figcaption>` : ""}</figure>`; })() : ""}
     ${youtubeEmbed(F.youtube) ? `<div class="sound tv"><p class="sound-lbl">▶ ${esc(F.youtubeLabel || "Watch")}</p><div class="vid"><iframe src="${youtubeEmbed(F.youtube)}" title="${esc(F.youtubeLabel || "Video")}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div></div>` : ""}
     ${spotifyEmbed(F.spotify) ? `<div class="sound"><p class="sound-lbl">♫ ${esc(F.spotifyLabel || "Travel soundtrack")}</p><iframe src="${spotifyEmbed(F.spotify)}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Travel soundtrack"></iframe></div>` : ""}
-    <p class="stat"><b>${countries.length}</b>${countries.length === 1 ? "issue" : "issues"} · <b>${total}</b>frames</p>
+    <p class="stat"><b>${mainIssues.length}</b>${mainIssues.length === 1 ? "volume" : "volumes"}${backIssues.length ? ` · <b>${backIssues.length}</b>back` : ""} · <b>${total}</b>frames</p>
     ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
   </div>
   ${F.versions?.length ? `<div class="colophon">
@@ -313,9 +322,20 @@ ${F.intro ? `<section class="what" id="what">
 </section>
 
 <div id="issues">
-${countries.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Nothing developed yet.</p>`}
+${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Nothing developed yet.</p>`}
 </div>
-<section class="issues next-up"><div class="iss next"><span class="no">No.${pad((countries.at(-1)?.issue || 0) + 1)}</span><b>In the darkroom</b><small>Next issue developing</small></div></section>
+<section class="issues next-up"><div class="iss next"><span class="no">Vol. ${vol((mainIssues.at(-1)?.issue || 0) + 1)}</span><b>In the darkroom</b><small>Next volume developing</small></div></section>
+
+<section class="backs" id="back-issues">
+  <div class="backs-in">
+    <div class="backs-head">
+      <p class="backs-k">The archive · Phone era</p>
+      <h2>Back Issues</h2>
+      ${F.backNote ? `<div class="backs-note">${md(F.backNote)}</div>` : ""}
+    </div>
+    <ul class="shelf">${backIssues.map(c => { const cv = c.photos.find(p => p.cover) || c.photos[0]; return `<li><a href="/${c.slug}"><span class="b-ph"><img src="${src(c, cv, cv.widths[0])}" alt="${esc(cv.title)}" loading="lazy" width="${cv.w}" height="${cv.h}"></span><span class="b-no">${esc(short(c))}</span><b>${esc(c.name)}</b><small>${c.photos.length} frames${(() => { const ph = [...new Set(c.photos.filter(isPhone).map(p => p.camera))]; return ph.length ? ` · ${esc(ph.join(" & "))}` : ""; })()}</small></a></li>`; }).join("") || `<li class="b-empty"><span class="b-no">Undated</span><b>Being dug out of the camera roll</b><small>Filing shortly</small></li>`}</ul>
+  </div>
+</section>
 
 <section class="places" id="places">
   <h2 class="sec">Places<span>.</span></h2>

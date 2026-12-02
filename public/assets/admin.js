@@ -81,7 +81,7 @@ async function loadCountries() {
   if (!S.repo || !S.token) return;
   const list = (await ghJSON(`/contents/content?ref=${S.branch}`, { allow404: true })) || [];
   countries = (await Promise.all(list.filter(f => f.name.endsWith(".json")).map(async f => JSON.parse(await readFile(f.path))))).sort((a, b) => a.issue - b.issue);
-  const opts = countries.map(c => `<option value="${c.slug}">${esc(c.name)}</option>`).join("");
+  const opts = countries.map(c => `<option value="${c.slug}">${esc(c.name)}${c.series === "back" ? " (Back Issue)" : ""}</option>`).join("");
   $("#country").innerHTML = opts + `<option value="__new">+ New country…</option>`;
   $("#mCountry").innerHTML = opts;
   if (!countries.length) $("#country").value = "__new";
@@ -325,7 +325,8 @@ $("#publish").onclick = async () => {
     if (isNew) {
       const name = $("#newName").value.trim(); if (!name) throw new Error("Give the new country a name.");
       const s = slug(name);
-      c = countries.find(x => x.slug === s) || { name, folder: name, slug: s, issue: Math.max(0, ...countries.map(x => x.issue)) + 1, intro: $("#newIntro").value.trim(), photos: [] };
+      const series = $("#newSeries").value, shelf = countries.filter(x => (x.series || "") === series);
+      c = countries.find(x => x.slug === s) || { name, folder: name, slug: s, issue: Math.max(0, ...shelf.map(x => x.issue)) + 1, ...(series ? { series } : {}), ...(series && $("#newMonth").value ? { month: $("#newMonth").value } : {}), intro: $("#newIntro").value.trim(), photos: [] };
       c.color ||= PALETTE[(c.issue - 1) % PALETTE.length];
     } else {
       if (!countries.length) { await loadCountries(); throw new Error("Issues weren't loaded on this device yet — they are now. Pick the country at the top, then hit Retry."); }
@@ -380,7 +381,7 @@ function renderManage() {
   $("#mCountry").value = c0.slug;
   M = structuredClone(c0); deleted = new Set(); dirty = false;
   $("#mIntro").value = M.intro || ""; $("#mColor").value = M.color || "#D9381E";
-  $("#mSpot").value = M.spotify || ""; $("#mName").value = M.name; $("#mIssue").value = M.issue; $("#mView").href = `/${M.slug}`;
+  $("#mSpot").value = M.spotify || ""; $("#mName").value = M.name; $("#mIssue").value = M.issue; $("#mSeries").value = M.series || ""; $("#mMonth").value = M.month || ""; $("#mView").href = `/${M.slug}`;
   $("#mCount").textContent = `${M.photos.length} photos · ${M.photos.filter(p => p.hero).length} heroes · ${M.photos.filter(p => !p.caption || !p.location).length} missing subtitle/place`;
   const ext = p => p.ext || "webp";
   $("#mList").innerHTML = M.photos.map(p => `<div class="mrow" draggable="true" data-id="${esc(p.id)}">
@@ -419,6 +420,8 @@ $("#mIntro").oninput = e => { if (M) { M.intro = e.target.value; markDirty(); } 
 $("#mColor").oninput = e => { if (M) { M.color = e.target.value; markDirty(); } };
 $("#mSpot").oninput = e => { if (M) { M.spotify = e.target.value.trim(); markDirty(); } };
 $("#mName").oninput = e => { if (M) { M.name = e.target.value; markDirty(); } };
+$("#mSeries").onchange = e => { if (M) { e.target.value ? M.series = e.target.value : delete M.series; markDirty(); } };
+$("#mMonth").oninput = e => { if (M) { e.target.value ? M.month = e.target.value : delete M.month; markDirty(); } };
 $("#mIssue").oninput = e => { if (M) { M.issue = Math.max(1, +e.target.value || 1); markDirty(); } };
 $("#mCountry").onchange = () => { if (dirty && !confirm("Discard unsaved changes to this issue?")) { $("#mCountry").value = M.slug; return; } renderManage(); };
 $("#mDelIssue").onclick = async () => {
@@ -449,6 +452,8 @@ $("#mSave").onclick = async () => {
     const added = F.photos.filter(q => !mine.has(q.id) && !deleted.has(q.id));
     if (added.length) log(`  kept ${added.length} photo(s) published meanwhile`);
     const out = { ...F, name: M.name, intro: M.intro, color: M.color, issue: M.issue, spotify: M.spotify, photos: [...merged, ...added] };
+    if (M.series) out.series = M.series; else delete out.series;
+    if (M.month) out.month = M.month; else delete out.month;
     if (!out.spotify) delete out.spotify;
     const files = [{ path: `content/${M.slug}.json`, blob: jsonBlob(out) }];
     log("committing…");
@@ -473,7 +478,7 @@ async function loadSite() {
   CFG = JSON.parse(await readFile("site.config.json") || "{}");
   $("#hName").value = CFG.siteName || ""; $("#hAuthor").value = CFG.author || ""; $("#hTag").value = CFG.tagline || "";
   $("#hIntroT").value = CFG.introTitle || ""; $("#hIntro").value = CFG.intro || ""; $("#hSideT").value = CFG.sidebarTitle || ""; $("#hSide").value = CFG.sidebar || "";
-  $("#hBio").value = CFG.bio || ""; $("#hSpot").value = CFG.spotify || ""; $("#hYt").value = CFG.youtube || ""; $("#hSpotL").value = CFG.spotifyLabel || ""; $("#hYtL").value = CFG.youtubeLabel || ""; $("#hLinks").value = (CFG.links || []).map(l => `${l.label} | ${l.url}`).join("\n");
+  $("#hBio").value = CFG.bio || ""; $("#hBack").value = CFG.backNote || ""; $("#hSpot").value = CFG.spotify || ""; $("#hYt").value = CFG.youtube || ""; $("#hSpotL").value = CFG.spotifyLabel || ""; $("#hYtL").value = CFG.youtubeLabel || ""; $("#hLinks").value = (CFG.links || []).map(l => `${l.label} | ${l.url}`).join("\n");
   $("#hPrev").innerHTML = md(CFG.bio);
   PIC = { file: null, remove: false }; $("#hPic").value = ""; $("#hPicCap").value = CFG.editorPic?.caption || ""; showPic();
 }
@@ -523,12 +528,12 @@ async function savePic() {
 }
 $("#hPicCap").addEventListener("input", markDirty);
 $("#hPicRetry").onclick = () => savePic();
-["hName", "hAuthor", "hTag", "hBio", "hLinks", "hSpot", "hYt", "hSpotL", "hYtL", "hIntroT", "hIntro", "hSideT", "hSide"].forEach(id => $("#" + id).addEventListener("input", () => { markDirty(); if (id === "hBio") $("#hPrev").innerHTML = md($("#hBio").value); }));
+["hName", "hAuthor", "hTag", "hBio", "hBack", "hLinks", "hSpot", "hYt", "hSpotL", "hYtL", "hIntroT", "hIntro", "hSideT", "hSide"].forEach(id => $("#" + id).addEventListener("input", () => { markDirty(); if (id === "hBio") $("#hPrev").innerHTML = md($("#hBio").value); }));
 $("#hSave").onclick = async () => {
   const logEl = $("#hLog"); logEl.hidden = false; logEl.innerHTML = ""; const log = m => { logEl.innerHTML += m + "\n"; };
   try {
     const fresh = JSON.parse(await readFile("site.config.json") || "{}"); // keep keys this form doesn't touch
-    Object.assign(fresh, { siteName: $("#hName").value.trim() || fresh.siteName, author: $("#hAuthor").value.trim(), tagline: $("#hTag").value.trim(), bio: $("#hBio").value.trim(), introTitle: $("#hIntroT").value.trim(), intro: $("#hIntro").value.trim(), sidebarTitle: $("#hSideT").value.trim(), sidebar: $("#hSide").value.trim(), spotify: $("#hSpot").value.trim(), youtube: $("#hYt").value.trim(), spotifyLabel: $("#hSpotL").value.trim(), youtubeLabel: $("#hYtL").value.trim(),
+    Object.assign(fresh, { siteName: $("#hName").value.trim() || fresh.siteName, author: $("#hAuthor").value.trim(), tagline: $("#hTag").value.trim(), bio: $("#hBio").value.trim(), backNote: $("#hBack").value.trim(), introTitle: $("#hIntroT").value.trim(), intro: $("#hIntro").value.trim(), sidebarTitle: $("#hSideT").value.trim(), sidebar: $("#hSide").value.trim(), spotify: $("#hSpot").value.trim(), youtube: $("#hYt").value.trim(), spotifyLabel: $("#hSpotL").value.trim(), youtubeLabel: $("#hYtL").value.trim(),
       links: $("#hLinks").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(([a, b]) => a && /^https?:\/\//.test(b || "")).map(([label, url]) => ({ label, url })) });
     const { files, dels } = await picChanges(fresh, log);
     files.push({ path: "site.config.json", blob: new Blob([JSON.stringify(fresh, null, 2) + "\n"]) });
