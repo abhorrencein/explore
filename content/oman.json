@@ -473,5 +473,31 @@
       "reviewed": true
     }
   ],
-  "color": "#1E3FA6"
+  "color": "#1E3FA6",
+  "map": {
+    "Muscat": [
+      23.61,
+      58.54
+    ],
+    "Nizwa Souq": [
+      22.933,
+      57.533
+    ],
+    "Nizwa Fort": [
+      22.933,
+      57.53
+    ],
+    "Jebel Shams": [
+      23.237,
+      57.263
+    ],
+    "Road to Wadi Bani Khalid": [
+      22.61,
+      59.09
+    ],
+    "Wahiba Sands": [
+      22.1,
+      58.75
+    ]
+  }
 }

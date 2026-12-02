@@ -68,6 +68,10 @@
       "generated magazine covers: yellow border, masthead, Volume sticker, title in Anton."
     ],
     [
+      "Maps",
+      "a cartoon map of everywhere so far on the home page, and a fold-out map in every Volume with numbered stickers for each place."
+    ],
+    [
       "About",
       "a table of contents that unfolds straight to any part, and a full, faintly unhinged list of every technology involved."
     ],
@@ -102,7 +106,7 @@
     ],
     [
       "Build",
-      "One Node.js script (scripts/build.mjs), no framework. It reads content/*.json and writes plain HTML. sharp resizes photos to WebP and draws the link-preview covers; opentype.js turns the bundled Anton font (SIL OFL) into vector paths for them. serve for local previews."
+      "One Node.js script (scripts/build.mjs), no framework. It reads content/*.json and writes plain HTML. sharp resizes photos to WebP and draws the link-preview covers; opentype.js turns the bundled Anton font (SIL OFL) into vector paths for them. serve for local previews. world-atlas (Natural Earth outlines) and topojson-client draw the cartoon maps as plain SVG at build time."
     ],
     [
       "Hosting",

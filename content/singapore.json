@@ -690,5 +690,51 @@
       "side": "a"
     }
   ],
-  "color": "#D9381E"
+  "color": "#D9381E",
+  "map": {
+    "Balestier": [
+      1.325,
+      103.85
+    ],
+    "Gardens by the Bay": [
+      1.2816,
+      103.8636
+    ],
+    "Little India": [
+      1.3066,
+      103.8518
+    ],
+    "Mandai": [
+      1.404,
+      103.79
+    ],
+    "Chinatown": [
+      1.2836,
+      103.8443
+    ],
+    "Marina Bay": [
+      1.2834,
+      103.8607
+    ],
+    "Marina Bay Sands": [
+      1.2838,
+      103.8591
+    ],
+    "Singapore River": [
+      1.2895,
+      103.8485
+    ],
+    "Clarke Quay": [
+      1.2906,
+      103.8465
+    ],
+    "Kampong Glam": [
+      1.3022,
+      103.859
+    ],
+    "Singapore Botanic Gardens": [
+      1.3138,
+      103.8159
+    ]
+  }
 }

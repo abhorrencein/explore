@@ -4,6 +4,7 @@ import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import sharp from "sharp";
 import opentype from "opentype.js";
+import { volumeMap, regionMap } from "./map.mjs";
 import { cfg, HI, loadCountries, esc, pad, ORIG, vivid, md, spotifyEmbed, youtubeEmbed } from "./lib.mjs";
 
 const dev = process.argv.includes("--dev");
@@ -141,7 +142,7 @@ const MASCOT = `<svg class="masc" viewBox="0 0 120 104" aria-hidden="true">
 </svg>`;
 const toggle = `<button type="button" class="lang-t" aria-label="हिंदी / English">${MASCOT}<span class="bub"><span class="l-en" lang="hi">${esc(HI.ui.toggle_to_hi || "हिंदी")}</span><span class="l-hi" lang="en">${esc(HI.ui.toggle_to_en || "English")}</span></span></button>`;
 const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${LOGO}<span>${esc(cfg.siteName)}</span></a><span class="right">${right}</span></nav>`;
-const foot = `<footer class="foot"><span>${U("foot_by", `${esc(cfg.siteName)} by ${esc(cfg.author || "")}`)}</span><span>${L(esc(cfg.tagline), SITE("tagline"))}</span><a class="ver" href="/#ab-record">${U("version", "Version")} ${esc(String(cfg.version || "1.0"))} — ${U("foot_ver", "officially official")} ▸</a><span class="best">${U("best_viewed", "Best viewed on iPhone (390 × 844 and up), iPad (768–1024 px) and high-res laptop panels (1440 × 900 and up, Retina / 2×). Like it's 1998 and we said Netscape at 800 × 600.")}</span></footer>${toggle}`;
+const foot = `<footer class="foot"><span>${U("foot_by", `${esc(cfg.siteName)} by ${esc(cfg.author || "")}`)}</span><span>${L(esc(cfg.tagline), SITE("tagline"))}</span><span class="copy">© 2023–${new Date().getFullYear()} ${esc(cfg.author || "")} · ${U("copy", "Every photograph here was shot by R., on purpose. All rights reserved. Ask before you lift one.")}</span><a class="ver" href="/#ab-record">${U("version", "Version")} ${esc(String(cfg.version || "1.0"))} — ${U("foot_ver", "officially official")} ▸</a><span class="best">${U("best_viewed", "Best viewed on iPhone (390 × 844 and up), iPad (768–1024 px) and high-res laptop panels (1440 × 900 and up, Retina / 2×). Like it's 1998 and we said Netscape at 800 × 600.")}</span></footer>${toggle}`;
 const lightbox = () => `<div class="lb" hidden>
   <div class="lb-top"><span class="lb-n"></span><div class="lb-btns">
     <button data-a="full">${U("lb_full", "Full resolution")}</button><button data-a="prev" aria-label="Previous">←</button><button data-a="next" aria-label="Next">→</button><button data-a="close" aria-label="Close">✕</button>
@@ -209,6 +210,11 @@ ${topbar(`${label(c)} &nbsp;·&nbsp; ${CT(c, "name")}`)}
     ${jcard(c, ordered, "")}
   </div>
 </header>
+${(() => { // the fold-out map: every place in this Volume, numbered in running order
+  const pl = uniq(ordered.map(area)).filter(a => a && c.map?.[a]).map(a => ({ a, p: ordered.find(q => area(q) === a && sideOf(q) !== "hidden") || ordered.find(q => area(q) === a) }));
+  const svg = volumeMap(c, pl); if (!svg) return "";
+  return `<details class="foldout"><summary><b>${U("map_open", "Unfold the map")}</b><span class="fo-m">${pl.length} ${U("places_n", "places")} · ${U("map_scale", "not to scale, barely to anything")}</span></summary><div class="fo-in">${svg}<ol class="fo-key">${pl.map((x, i) => `<li><a href="#${esc(x.p.id)}"><span class="fk-n">${i + 1}</span>${L(esc(x.a), esc(areaHi(c, x.a)))}</a></li>`).join("")}</ol></div></details>`;
+})()}
 
 <main class="essay">
 ${story}
@@ -352,6 +358,7 @@ const home0 = `${homeHead}
 <div id="issues">
 ${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Nothing developed yet.</p>`}
 </div>
+${(() => { const svg = regionMap(mainIssues, backIssues); return svg ? `<section class="mapsec" id="map"><h2 class="sec">${U("map_h", "The map")}<span>.</span></h2><p class="map-s">${U("map_s", "Everywhere so far, roughly. Yellow: the Volumes, click to go. Pencil hatching: been there before the Nikon. Not to scale, barely to anything.")}</p>${svg}</section>` : ""; })()}
 <section class="issues next-up"><div class="iss next"><span class="no">${U("vol", "Vol.")} ${vol((mainIssues.at(-1)?.issue || 0) + 1)}</span><b>${U("darkroom", "In the darkroom")}</b><small>${U("next_volume", "Next volume developing")}</small></div></section>
 
 <div class="unravel" id="intro">

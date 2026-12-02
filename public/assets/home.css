@@ -375,3 +375,7 @@ html.js .unravel:not(.open) .what-body{display:none}
 .st-l small{font:600 13px/1 var(--f-head);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
 @media (max-width:1199px){.sides{flex-direction:row}.side-t{flex:1}}
 @media (max-width:767px){.st-l{flex-direction:column;gap:2px}.st-l b{font-size:22px}}
+.mapsec{padding:var(--s8) var(--wrap);background:var(--lime);border-bottom:4px solid var(--blk)}
+.map-s{font:italic 400 clamp(17px,1.4vw,21px)/1.35 var(--f-ed);max-width:60ch;margin:var(--s3) 0 var(--s5)}
+.mapsec .mp{border:var(--rule);box-shadow:12px 12px 0 var(--blk);max-width:1300px}
+@media (max-width:767px){.mapsec .mp{box-shadow:6px 6px 0 var(--blk)}}
