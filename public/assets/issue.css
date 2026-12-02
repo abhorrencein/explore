@@ -1,8 +1,8 @@
 /* Issue pages in the homepage's 1994 type system: Anton / Oswald / Newsreader / IBM Plex Mono / Libre Franklin */
 :root{
   --y:#F4EF32; --accent:#F4EF32; --on:#FFF8EC;
-  --display:"Anton",Impact,sans-serif; --serif:"Newsreader",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
-  --head:"Oswald","Arial Narrow",sans-serif; --body:"Libre Franklin",Arial,sans-serif;
+  --display:"Anton","Teko",Impact,sans-serif; --serif:"Newsreader","Tiro Devanagari Hindi",Georgia,serif; --mono:"IBM Plex Mono","Hind",ui-monospace,monospace;
+  --head:"Oswald","Teko","Arial Narrow",sans-serif; --body:"Libre Franklin","Hind",Arial,sans-serif;
 }
 html{font-family:var(--body)}
 .issue,.by,.top .right,.where,.folio,.foot,.next small,.go,.lb-top{font-family:var(--mono);font-weight:500;letter-spacing:.1em}
@@ -201,3 +201,5 @@ html{font-family:var(--body)}
 .arch li span{grid-column:1;font:600 15px/1.2 var(--head);text-transform:uppercase}
 .arch li small{grid-row:1;grid-column:2;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;align-self:center}
 .arch li a:hover b{color:#F5228D}
+@media (max-width:1023px){.bm-cover{grid-template-columns:1fr}.bm-frame{width:min(100%,calc((100svh - 110px) * .77))}.bm-note{transform:none;max-width:none}}
+html[data-lang=hi] .cname [lang=hi]{font-size:1.18em}

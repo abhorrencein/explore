@@ -4,7 +4,7 @@
   --paper:#FBF8F1; --paper-2:#ECE6DA; --ink:#141414; --soft:#6E6A62; --cream:#FBF8F1;
   --y:#FFC800; --accent:#FFC800; --theme:#141414; --on:#FFF8EC;
   --gut:clamp(1rem,3.5vw,3.5rem); --gap:clamp(8px,1vw,14px);
-  --display:"Anton",Impact,sans-serif; --serif:"Newsreader",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --display:"Anton","Teko",Impact,sans-serif; --serif:"Newsreader","Tiro Devanagari Hindi",Georgia,serif; --mono:"IBM Plex Mono","Hind",ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--paper);color:var(--ink);font:400 18px/1.45 var(--serif);-webkit-font-smoothing:antialiased}
@@ -181,3 +181,18 @@ figure{min-width:0}
 .cv-side .sound-lbl{font:500 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:.4rem}
 .cv-side .sound iframe{display:block;border-radius:12px}
 .foot{flex-wrap:wrap}.foot .ver{color:#F4EF32;font-weight:700}
+
+/* ===== English ⇄ हिंदी ===== */
+html:not([data-lang=hi]) .l-hi,html[data-lang=hi] .l-en{display:none !important}
+/* Devanagari partners for the house fonts: Teko under Anton/Oswald, Hind under the sans and mono, Tiro under Newsreader */
+[lang=hi]{font-synthesis:none}
+.lang-t{position:relative;z-index:30;flex:none;align-self:center;font:600 15px/1 "Hind","Oswald",sans-serif;letter-spacing:.02em;background:#F5228D;color:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:9px 14px 7px;transform:rotate(-3deg);cursor:pointer;white-space:nowrap}
+.lang-t:hover{transform:rotate(2deg) scale(1.06);background:#F4EF32;color:#111}
+.lang-t:active{transform:translate(3px,3px) rotate(-3deg);box-shadow:1px 1px 0 #111}
+.lang-t .l-hi{font-family:"Oswald",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:767px){.lang-t{font-size:13px;padding:7px 10px 5px}}
+/* Devanagari needs room: no tracking (it breaks conjuncts), a little more leading */
+[lang=hi]{letter-spacing:0 !important;text-transform:none}
+html[data-lang=hi] .cov-deck span,html[data-lang=hi] .sub,html[data-lang=hi] .dek,html[data-lang=hi] .cn-c{line-height:1.55}
+html[data-lang=hi] h1 [lang=hi],html[data-lang=hi] h2 [lang=hi],html[data-lang=hi] h3 [lang=hi]{line-height:1.12}
+.lang-t .l-en{font-family:"Hind",sans-serif}

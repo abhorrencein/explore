@@ -127,14 +127,16 @@ if (lb && D.length) {
   function show(i) {
     cur = (i + D.length) % D.length; token++; hasFull = false;
     const p = D[cur];
-    $(".lb-n").textContent = `${pad(p.n)} / ${pad(D.length)} · scroll, pinch or click to zoom — drag to move`;
-    $(".lb-cap").innerHTML = `<span class="t">${esc(p.title)}</span>${p.caption ? `<span class="c">${esc(p.caption)}</span>` : ""}<span class="tech">${esc([p.location, p.tech].filter(Boolean).join("  —  "))}</span>`;
+    const hi = document.documentElement.dataset.lang === "hi", h = (hi && p.hi) || {}, T = k => h[k] || p[k];
+    $(".lb-n").textContent = `${pad(p.n)} / ${pad(D.length)} · ${hi ? "स्क्रॉल, चुटकी या क्लिक से ज़ूम — फिर खींचकर घुमाइए" : "scroll, pinch or click to zoom — drag to move"}`;
+    $(".lb-cap").innerHTML = `<span class="t">${esc(T("title"))}</span>${p.caption ? `<span class="c">${esc(T("caption"))}</span>` : ""}<span class="tech">${esc([T("location"), p.tech].filter(Boolean).join("  —  "))}</span>`;
     img.alt = p.title; img.src = p.src; load.textContent = "";
     fullBtn.hidden = !p.full; fullBtn.textContent = `1:1 original${p.mb ? ` · ${p.mb} MB` : ""}`;
     s = 1; apply(false);
     lb.hidden = false; document.body.style.overflow = "hidden";
   }
   const close = () => { token++; lb.hidden = true; document.body.style.overflow = ""; };
+  document.addEventListener("langchange", () => { if (!lb.hidden) show(cur); });
 
   function oneToOne() {
     const p = D[cur], b = box();
@@ -216,7 +218,7 @@ if (lb && D.length) {
     if (later) later.classList.toggle("on", steps.some((s, i) => i < n && later.contains(s)));
     root.classList.toggle("open", n > 0);
     next.hidden = n >= steps.length; all.hidden = n >= steps.length; fold.hidden = n === 0;
-    next.textContent = n === 0 ? "Unravel it ▸" : "Read on ▸";
+    next.querySelector(".u-first").hidden = n > 0; next.querySelector(".u-more").hidden = n === 0;
     count.textContent = n ? `${n} / ${steps.length}` : "";
     if (scrollTo) scrollTo.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -226,3 +228,13 @@ if (lb && D.length) {
   document.querySelectorAll(".ur-open").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (!n) n = 1; render(root); }));
   if (location.hash === "#intro" || location.hash === "#about") { n = 1; render(root); } else render();
 })();
+
+// ---------- English ⇄ हिंदी: both languages are in the page; this just flips which one shows ----------
+document.querySelectorAll(".lang-t").forEach(b => b.addEventListener("click", () => {
+  const root = document.documentElement, hi = root.dataset.lang !== "hi";
+  if (hi) root.dataset.lang = "hi"; else delete root.dataset.lang;
+  root.lang = hi ? "hi" : "en";
+  try { localStorage.setItem("ig-lang", hi ? "hi" : "en"); } catch {}
+  document.dispatchEvent(new Event("langchange"));
+}));
+if (document.documentElement.dataset.lang === "hi") document.documentElement.lang = "hi";

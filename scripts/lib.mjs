@@ -5,6 +5,7 @@ import { existsSync } from "node:fs";
 export const ORIG = "originals";
 
 export const cfg = JSON.parse(await fs.readFile("site.config.json", "utf8"));
+export const HI = existsSync("i18n/hi.json") ? JSON.parse(await fs.readFile("i18n/hi.json", "utf8")) : { ui: {}, site: {}, countries: {}, photos: {} };
 
 export async function loadCountries() {
   if (!existsSync("content")) return [];

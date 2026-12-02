@@ -1,8 +1,8 @@
 /* Individual Geographic — homepage: a 1994 maximalist travel-magazine cover, on the web */
 :root{
   --blue:#164BFF; --pink:#F5228D; --verm:#F04424; --acid:#F4EF32; --turq:#20C9C3; --lime:#A5D928; --blk:#111111; --pap:#F7F3E9;
-  --f-hero:"Anton",Impact,sans-serif; --f-head:"Oswald","Arial Narrow",sans-serif; --f-body:"Libre Franklin",Arial,sans-serif;
-  --f-ed:"Newsreader",Georgia,serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --f-hero:"Anton","Teko",Impact,sans-serif; --f-head:"Oswald","Teko","Arial Narrow",sans-serif; --f-body:"Libre Franklin","Hind",Arial,sans-serif;
+  --f-ed:"Newsreader","Tiro Devanagari Hindi",Georgia,serif; --f-mono:"IBM Plex Mono","Hind",ui-monospace,monospace;
   --m:32px; --g:24px; --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
   --rule:3px solid var(--blk);
   --speck:radial-gradient(var(--blk) 1.1px,transparent 1.7px) 0 0/15px 15px,radial-gradient(var(--blk) .8px,transparent 1.3px) 7px 9px/19px 19px;
