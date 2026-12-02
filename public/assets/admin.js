@@ -30,14 +30,18 @@ async function readFile(path) {
 
 $("#sSave").onclick = async () => {
   S.repo = $("#sRepo").value.trim().replace(/^https?:\/\/github.com\//, "").replace(/\.git$/, "");
-  S.branch = $("#sBranch").value.trim() || "main"; S.token = $("#sToken").value.trim();
+  S.branch = $("#sBranch").value.trim() || "main"; S.token = $("#sToken").value.replace(/\s+/g, "");
+  if (!/^(github_pat_|ghp_)/.test(S.token)) { $("#sMsg").textContent = "✗ That doesn’t look like a token — it should start with github_pat_"; return; }
   localStorage.setItem("darkroom", JSON.stringify(S));
   $("#sMsg").textContent = "Testing…";
   try {
     const j = await ghJSON("");
     $("#sMsg").textContent = j.permissions?.push === false ? "✗ This token can read but not write to the repo." : `✓ Connected to ${j.full_name}`;
     await loadCountries();
-  } catch (e) { $("#sMsg").textContent = "✗ " + e.message; }
+  } catch (e) {
+    $("#sMsg").textContent = /401/.test(e.message) ? "✗ GitHub rejected the token (expired, revoked, or not fully copied). Generate a new one and paste it again."
+      : /404|403/.test(e.message) ? "✗ Token works but can’t see this repo — give it access to “explore” with Contents: Read and write." : "✗ " + e.message;
+  }
 };
 
 // ---------------- tabs ----------------
