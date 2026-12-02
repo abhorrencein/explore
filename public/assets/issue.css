@@ -190,3 +190,14 @@ html{font-family:var(--body)}
 .bm-price{top:14px;bottom:auto;right:14px;text-align:right;max-width:8em}
 .tg .dev,.cliff .dev{align-self:flex-start;display:inline-block;margin-top:6px}
 .tg figcaption .dev{display:inline-block}
+/* archive index */
+.arch{max-width:820px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,3vw,32px);color:#111}
+.arch .ak{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.arch h1{font:400 clamp(44px,6vw,72px)/.9 var(--display);text-transform:uppercase;margin:.3em 0 .2em}
+.arch .ad{font:italic 400 19px/1.35 var(--serif);margin-bottom:24px}
+.arch ul{list-style:none;padding:0;border-top:3px solid #111;margin-bottom:24px}
+.arch li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:2px solid #111;color:#111;text-decoration:none}
+.arch li b{font:400 28px/1 var(--display);text-transform:uppercase}
+.arch li span{grid-column:1;font:600 15px/1.2 var(--head);text-transform:uppercase}
+.arch li small{grid-row:1;grid-column:2;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;align-self:center}
+.arch li a:hover b{color:#F5228D}

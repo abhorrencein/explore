@@ -167,7 +167,7 @@ for (const [ci, c] of countries.entries()) {
     await fs.writeFile(`public/${c.slug}/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/back/${key}#${c.slug}"><link rel="canonical" href="/back/${key}#${c.slug}"><a href="/back/${key}#${c.slug}">${esc(c.name)}</a>`);
     continue;
   }
-  const camFrames = c.photos.filter(p => !isPhone(p)), notes = camFrames.length ? c.photos.filter(isPhone) : [];
+  const camFrames = c.photos.filter(p => !isPhone(p)), notes = []; // phone frames stay in the data but never show in a Volume
   const ordered = [...(camFrames.length ? camFrames : c.photos)];
   const kitPool = ordered.filter(p => !isPhone(p)).length ? ordered.filter(p => !isPhone(p)) : ordered;
   KIT = { camera: mostCommon(kitPool.map(p => p.camera)), lens: mostCommon(kitPool.map(p => p.lens)) };
@@ -288,7 +288,7 @@ ${m.stories.map(({ c, ps }, k) => `<section class="toast t${k % 3}" id="${esc(c.
   <div class="toast-g">${ps.map(p => `<figure class="tg ${ar(p) >= 1.25 ? "wide" : ar(p) < 0.85 ? "tall" : ""}">${bpic(c, p, "(min-width:768px) 30vw, 50vw")}<figcaption><b>${esc(p.title)}</b>${p.caption ? ` ${esc(p.caption)}` : ""}${p.location ? `<span>${esc(p.location)}</span>` : ""}${devTag(p)}</figcaption></figure>`).join("")}</div>
 </section>`).join("\n")}
 </main>
-<a class="next" href="${backMags.length > 1 ? `/back/${next.key}` : "/#back-issues"}">${LOGO}<span><small>${backMags.length > 1 ? `Next — Back Issue · ${monthLong(next.key)}` : "Back to the archive"}</small><b>${esc(backMags.length > 1 ? next.stories.map(s => s.c.name).join(" · ") : cfg.siteName)}</b></span></a>
+<a class="next" href="${backMags.length > 1 ? `/back/${next.key}` : "/back"}">${LOGO}<span><small>${backMags.length > 1 ? `Next — Back Issue · ${monthLong(next.key)}` : "Back to the archive"}</small><b>${esc(backMags.length > 1 ? next.stories.map(s => s.c.name).join(" · ") : cfg.siteName)}</b></span></a>
 ${foot}
 ${lightbox}
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
@@ -298,8 +298,17 @@ ${lightbox}
   await fs.writeFile(`public/back/${m.key}/index.html`, html);
 }
 
+{ // the archive: a plain list of back issues, linked only from the bottom of About
+  const list = backMags.map(m => `<li><a href="/back/${m.key}"><b>${esc(monthLong(m.key))}</b><span>${m.stories.map(s => esc(s.c.name)).join(" · ")}</span><small>${digest(m.stories.length)} · ${m.frames} frames</small></a></li>`).join("");
+  await fs.mkdir("public/back", { recursive: true });
+  await fs.writeFile("public/back/index.html", `${head({ title: `The archive — ${cfg.siteName}`, desc: "Phone-era back issues", og: "" })}
+<body class="backmag">${topbar("The archive")}
+<main class="arch"><p class="ak">Phone era · untouched, straight off the camera roll</p><h1>The archive</h1><p class="ad">Trips from before the Nikon. Filed by month, kept small, not the point.</p><ul>${list}</ul><p><a href="/">← Back to the Volumes</a></p></main>
+${foot}</body></html>`);
+}
+
 // ---------- home: 1994 maximalist travel-magazine cover ----------
-const total = countries.reduce((s, c) => s + c.photos.length, 0);
+const total = mainIssues.reduce((s, c) => s + c.photos.filter(p => !isPhone(p)).length, 0); // Nikon frames only
 const F = cfg;
 const latest = mainIssues.at(-1) || countries.at(-1);
 const homeOg = latest ? await ogCard(latest, latest.photos.find(p => p.cover && p.w / p.h >= 1.2) || latest.photos.find(p => p.w / p.h >= 1.25) || latest.photos[0], "home") : "";
@@ -364,7 +373,7 @@ const home = `${homeHead}
 <body class="mag">
 <header class="mast">
   <a class="logo" href="/"><svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg><span><b>${esc(F.siteName)}</b><small>by ${esc(F.author || "")} — ${esc(F.tagline)}</small></span></a>
-  <nav><a href="#issues">Volumes</a><i>/</i><a href="#intro" class="ur-open">About</a><i>/</i><a href="#back-issues">Back</a><i>/</i><a href="#places">Places</a></nav>
+  <nav><a href="#issues">Volumes</a><i>/</i><a href="#intro" class="ur-open">About</a><i>/</i><a href="#places">Places</a></nav>
 </header>
 <div class="teaser"><p><b>${esc(F.siteName)}</b> is a photo journal by ${esc(F.author || "")}, one country at a time.</p><a href="#intro" class="ur-open">What on earth is this? ▸</a></div>
 <main>
@@ -388,7 +397,7 @@ ${F.intro ? `<section class="what" id="what">
 </section>` : ""}
 <section class="about" id="about" data-later>
   <h2 class="sec">Hello<span>.</span></h2>
-  <p class="hello-stat"><b>${mainIssues.length}</b> ${mainIssues.length === 1 ? "volume" : "volumes"}${backMags.length ? ` · <b>${backMags.length}</b> back` : ""} · <b>${total}</b> frames</p>
+  <p class="hello-stat"><b>${mainIssues.length}</b> ${mainIssues.length === 1 ? "volume" : "volumes"} · <b>${total}</b> frames</p>
   ${(() => { // editor's note in segments: "## Heading" starts one; [[picture]] [[youtube]] [[spotify]] [[gear]] [[shelves]] drop the props in place
     const props = {
       picture: () => { const e = F.editorPic; if (!e) return ""; const big = e.src.replace("{w}", e.widths.at(-1)); return `<figure class="pinned"><a href="${big}" target="_blank" rel="noopener"><span class="tape"></span><span class="ybox"><img src="${e.src.replace("{w}", e.widths[0])}" srcset="${e.widths.map(w => `${e.src.replace("{w}", w)} ${w}w`).join(", ")}" sizes="(max-width:767px) 80vw, 30vw" width="${e.w}" height="${e.h}" alt="${esc(e.caption || "From the editor's shelf")}" loading="lazy" style="background:${e.color} url(${e.lqip}) center/cover"></span></a><span class="stamp-s">Where it started</span>${e.caption ? `<figcaption>${md(e.caption).replace(/<\/?p>/g, "")}</figcaption>` : ""}</figure>`; },
@@ -412,19 +421,11 @@ ${F.intro ? `<section class="what" id="what">
     ${F.changelog?.length ? `<details class="clog"><summary>View change log</summary><ol>${F.changelog.map(([a, b], i) => `<li><span>${pad(i + 1)}</span><p><b>${esc(a)}:</b> ${esc(b)}</p></li>`).join("")}</ol></details>` : ""}
   </div>` : ""}
 </section>
+${backMags.length ? `<section class="archive" data-step><p class="ak">The very bottom drawer</p><p>Before the Nikon there was a phone and a few trips. They're filed, untouched, in <a href="/back">the archive</a>. Not the point of this place. Just kept.</p></section>` : ""}
 <div class="unravel-ctl"><button type="button" class="ur-next">Unravel it ▸</button><button type="button" class="ur-all">Show everything</button><button type="button" class="ur-fold" hidden>Fold it back up</button><span class="ur-n"></span></div>
 </div>
 
-<section class="backs" id="back-issues">
-  <div class="backs-in">
-    <div class="backs-head">
-      <p class="backs-k">The archive · Phone era</p>
-      <h2>Back Issues</h2>
-      ${F.backNote ? `<div class="backs-note">${md(F.backNote)}</div>` : ""}
-    </div>
-    <ul class="shelf">${backMags.map(m => { const { c, p } = m.cover; return `<li><a href="/back/${m.key}"><span class="b-ph"><img src="${src(c, p, p.widths[0])}" alt="${esc(p.title)}" loading="lazy" width="${p.w}" height="${p.h}"><i class="b-mast">${esc(F.siteName)}</i></span><span class="b-no">${esc(monthLong(m.key))}</span><b>${m.stories.map(s => esc(s.c.name)).join(" · ")}</b><small>${digest(m.stories.length)} · ${m.frames} frames</small></a></li>`; }).join("") || `<li class="b-empty"><span class="b-no">Undated</span><b>Being dug out of the camera roll</b><small>Filing shortly</small></li>`}</ul>
-  </div>
-</section>
+
 
 <section class="places" id="places">
   <h2 class="sec">Places<span>.</span></h2>
@@ -444,5 +445,5 @@ await fs.writeFile("public/404.html", `${homeHead}
 </body></html>`);
 const base = (cfg.siteUrl || "").replace(/\/$/, "");
 await fs.writeFile("public/robots.txt", `User-agent: *\nDisallow: /admin\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ""}`);
-if (base) await fs.writeFile("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", ...mainIssues.map(c => "/" + c.slug), ...backMags.map(m => "/back/" + m.key)].map(u => `  <url><loc>${base}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+if (base) await fs.writeFile("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", ...mainIssues.map(c => "/" + c.slug)].map(u => `  <url><loc>${base}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`built ${countries.length} countr${countries.length === 1 ? "y" : "ies"}, ${total} photos${dev ? " (dev)" : ""}`);
