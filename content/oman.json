@@ -28,7 +28,8 @@
       "color": "#262936",
       "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYABgAPsVQo0unpKMhsAwA8BiJZwDJECHftOiKMUqLJnNkAAD+4t+58wnguRMZ8udw5IhwK67WIy681KoB/TJGgPj3SxGzpF+e0rdeQF8t651PYAA=",
       "bytes": 19229270,
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "fishermen-ghubhrah-beach",
@@ -52,7 +53,8 @@
       "color": "#172831",
       "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoYABIAPtFgqU+oJaOjKAgBABoJZwDOOBZmGzt174AA/vACz6+dNgXfGLuT5E1yO1B4IlzpaC7vWKF66SZzGoyAAAA=",
       "bytes": 15264023,
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "woman-opp-muttrah-souq",
@@ -76,7 +78,8 @@
       "color": "#6a736f",
       "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADwBACdASoYABIAPtFgqE+oJSOiKAgBABoJZQDFCt85ToJyCXCdYcUn1NlIjjCZpPAAyguMSWrnQy2Qge0PeMPsKAGW8gt1soAiGpGXjdSgQ7MIZ15X/Zkw3OQjAfbqmOuGCUIwkcfJK/AmPDXH5saqA/GUyiPj9X2qWg3j3tp5tF0Hjpmraz12YXc6ffWInD3ZnX6SIL6x2WfoViU4RscuKdc2CWzvE6IZAw9BJEKxPeWOZejPlraschmp5IAA",
       "bytes": 21450143,
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "confrontation-in-souq-alley",
@@ -101,7 +104,8 @@
       "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBACdASoYABgAPtFcpEyoJSOiMBgIAQAaCWUArAALA09GpUYP2CBjYCG1omSgAP6jcN9sWdfq9DAdeWrx9lt8CsBih/3ndjJokz5w3X7qGLNc+RkMjIh14L5k+Z8xW7MBibSwjXz7ntHwRIHujA9tV7tQJFOX1VjEVq9Z4abHSfcoAAA=",
       "bytes": 17673600,
       "reviewed": true,
-      "hero": true
+      "hero": true,
+      "side": "a"
     },
     {
       "id": "tele-souq-alleys",
@@ -125,7 +129,8 @@
       "color": "#5f615d",
       "lqip": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAADwBQCdASoYABgAPtFgqE+oJSOiKAgBABoJQBdkIPB3NqePU3k0AuA6BH7YqjlH6WSNP6wNdRpQAAD+8zLpHwVUhrphREFRD5+SUFkN6hlZMXku66WMW56YhBfKX0eTurkaXhUtnBm+/dLmJ75ELI78OwIBVVzcL66znrw2rHM6HlruOq7wBtpj4Dx9qAg/jbHO4kqZPLUjy1PPYFL/cACeE4JQsteb1o+HHt7M0kLo4wWtksLPsfrnOdjikJZHPIHEyAKTqGgZWmdx76trdiKUBhy3qxGn33IG9j5Gx4AGhXmbkoCKPfb/IAA=",
       "bytes": 13990451,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "muttrah-souq-market-view",
@@ -149,7 +154,8 @@
       "color": "#333b3b",
       "lqip": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAADwBgCdASoYACQAPtFWo00oJKMiMBVaqQAaCWMAwN8zk6YP7x5AHR++U3PSPb73Os5ZHK4mI6XyeJvfhFohpBrgAP73lKenJJWADIdE+8ovy0b2m1E4KHoazNutETduG2ARQjac9pjUk3pnHB+4IHTbW88t3FDZyiFdjR1IeW8fSPWUMwjFhXhUHYVaVgRiGAdQo/BWbbvx9vmIKr5wwv/EXnR3Vh0FUAAMqT42ezOcg+tjzetfdG2tcevsNBv15/ADsJjhVh0TqNgmbsit1dVqNvx2SZfuWHjLnYrT2SnJIhBxGV7itX9LbjdAsQAyXZJmPXS4OhJ7zi//31lK0sCup35+tSU0Q0h0TVoMKBSO2NA3gisAAA==",
       "bytes": 20161680,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "oman-photo-book-nizwa-souq",
@@ -173,7 +179,8 @@
       "color": "#575350",
       "lqip": "data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAAAwBgCdASoYABIAPtFepE6oJSMiKAqpABoJQBOmZJZTggxl5JqzsDp+J98DZrs3zdNvPI1Do0W6uUnIAP7Qzc2RPIWXKK8Ae4x2QqFvzK6qMtwRt9drxwuXi02RvQRlM1gnKpHwe5QacM7MXFQbWsenRe+UvQbZG806JdTzfMdSoc8KZFxNyR1SmBo8tuE6Ig1je+cBH+AXT81BoIZvxhRTi68ReLJuIFSaRunJoeVTbGheRZODrIAbBiojsTsBDMbCS7L9mrDr2a3yn1mfY2/6/xqR0NOL4SobOLx1TyYYbBT18EUb6Py08vngB1x82oD8NQAA",
       "bytes": 20087514,
-      "reviewed": true
+      "reviewed": true,
+      "side": "hidden"
     },
     {
       "id": "nizwa-souq-artsy-door",
@@ -198,7 +205,8 @@
       "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASoYABIAPtFgqk+oJaOiKAgBABoJZQCdMwnBgCWnOKq4XhQBTaUgVg+UdKwAAP6Eoym24mABhkXYceZ6+IwMCgyyqiKYwhNpuRs+sF0Type5vMnB7m6t/eiUuiHPqGDtnhSXfeQL7VNU5gEYsZxmhx2VhwRBZA5tDrhOq4vHXwEqR3SrxgnaI2sN8AAAAA==",
       "bytes": 22615877,
       "reviewed": true,
-      "hero": true
+      "hero": true,
+      "side": "b"
     },
     {
       "id": "nizwa-fort-inside-lines-door",
@@ -222,7 +230,8 @@
       "color": "#a78866",
       "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoYAA0APtFUo0uoJKMhsAgBABoJZACw7Bh2WHXe/4ntmwAA/skXSQr5plZflkVukhRWywiU72SqcnVA9RwDYJTZbj9Et+UVCz9tj1fAE8YTVxCUQKSu8/h8W96C//p0tDUHWAHThaY7w/oYoYdYCFcfLOWgAA==",
       "bytes": 17871238,
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "nizwa-souq-vessels",
@@ -246,7 +255,8 @@
       "color": "#44392f",
       "lqip": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAABQBQCdASoYABIAPtFgqE+oJSOiKAgBABoJQBadZYJzwL/X9ujtlw2rHoqV0gSXeV+hG2AA/vVv1Cj19pXyzHaBAdMjASubonmOI/KGX3sq7z+hnm58VFHn6OtoNdUwtpHm4EIEsx41YG02CksQ+w2CHMoZdUu3ZgvYtAJI708I4OnL8w7zBvnepGNfd/GtrF8RsWK8EY1jNgtDKJQcLWKJi4CQ7I39d/fxdFDZ3ENhNgTrU1HkRSBIpoffWRZz3ebVER+EcahLqU4kAK1AV5gjAAAAAA==",
       "bytes": 16390193,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "cups-dahleez-nizwa-souq",
@@ -270,7 +280,8 @@
       "color": "#795843",
       "lqip": "data:image/webp;base64,UklGRkoBAABXRUJQVlA4ID4BAAAwBwCdASoYACQAPtFcoU2oJSKiKqoBABoJQBZ2dmd8molnbcIw7pOWvEd76srocv3R0mW/WgrQiZJU+oDFG1/UMAAA/AUcWHODKpg64qnqsEEiDRa7+VXdX+WCgrlQ/6d3ZBJXCtGPBMai81p254dxFHAPmu4KsTsnW7fLFynkmVn/Enl8Fk6GtFYfdsrASt7MW+lFzh6ZZ7kdivfetCVReCgenA5/ZZ9K5UxeFqP5NKUrowRNjwLDaFHX3aTOqv4liIvZJsfX0EvqgKG/ULwdnj1wvk/DgtvTVx9z4kNzTA8X/5sT7MFF0us65q5tRQOboY8Z13HT2QF4Z4v9faXxcZ/P0p6Edv2P/bVM5fRGRTtvSz18TE8XM9/neErhNdA7i+2CeIIYTDOoVMFAGKUP1FdYdpa/uP9IMAAAAAA=",
       "bytes": 22945250,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "js-man-landscape",
@@ -295,7 +306,8 @@
       "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBACdASoYABIAPtFapU0oJSOiMBgIAQAaCWcAuKgOEZqIszQIMarFite9uAD9+ZyGv5FieGWzLscSndKIYZzdFLZ4Rtg85oA/rhQjMIqGoDwznFkKCeFKB15fQKjMMK6GbhbbOZru//+kCHAAAA==",
       "bytes": 18878373,
       "reviewed": true,
-      "hero": true
+      "hero": true,
+      "side": "b"
     },
     {
       "id": "t-rebels",
@@ -321,7 +333,8 @@
       "bytes": 21643967,
       "reviewed": true,
       "hero": true,
-      "feature": "a"
+      "feature": "a",
+      "side": "a"
     },
     {
       "id": "wahiba-encounter",
@@ -347,7 +360,8 @@
       "bytes": 16338399,
       "reviewed": true,
       "hero": true,
-      "cover": true
+      "cover": true,
+      "side": "a"
     },
     {
       "id": "wahiba-speeding-toyota",
@@ -371,7 +385,8 @@
       "color": "#424140",
       "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwBACdASoYABIAPtFcpk4oJSOiKAqpABoJaQAAMXm8ZCLj86tpQlShWnY3HytgAP7jUPA/ZkbV5xD9F0j9s9aipHTDYmkgmV4Z6uBvx3siRtjP6AyrRxPHKX05j3O+7AAAAA==",
       "bytes": 15758690,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     }
   ],
   "color": "#1E3FA6"

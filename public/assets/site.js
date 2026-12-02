@@ -9,7 +9,7 @@ document.querySelectorAll(".ph img").forEach(i => {
 // the full width and fills the height. Heroes get a row (the whole screen) to themselves.
 (function essay() {
   const root = document.querySelector(".essay"); if (!root) return;
-  const tiles = [...root.querySelectorAll(".tile")];
+  const items = [...root.children]; // tiles plus the tape's side breaks, in order
   const RULE = 6;
   let lastW = 0, lastH = 0;
   const arOf = t => +t.dataset.ar;
@@ -22,7 +22,8 @@ document.querySelectorAll(".ph img").forEach(i => {
     const avail = H - capH - RULE, target = W / avail;
     // greedy packing toward the screen's own aspect ratio
     const rows = []; let cur = [];
-    for (const t of tiles) {
+    for (const t of items) {
+      if (!t.classList.contains("tile")) { if (cur.length) rows.push(cur); rows.push(t); cur = []; continue; }
       t.classList.remove("sideways", "flip"); t.style.width = ""; t.style.removeProperty("--pw"); t.querySelector(".ph").style.removeProperty("height"); t.querySelector(".ph").style.removeProperty("aspect-ratio");
       if (t.classList.contains("feature") || t.classList.contains("hero")) { if (cur.length) rows.push(cur); rows.push([t]); cur = []; continue; }
       cur.push(t);
@@ -33,6 +34,7 @@ document.querySelectorAll(".ph img").forEach(i => {
     root.replaceChildren();
     let heroN = 0;
     rows.forEach(r => {
+      if (!Array.isArray(r)) { root.append(r); return; }
       const row = document.createElement("div"); row.className = "erow";
       row.style.setProperty("--bg", (r.find(t => t.classList.contains("hero")) || r[0]).dataset.bg);
       row.style.setProperty("--caph", capH + "px");
@@ -238,3 +240,6 @@ document.querySelectorAll(".lang-t").forEach(b => b.addEventListener("click", ()
   document.dispatchEvent(new Event("langchange"));
 }));
 if (document.documentElement.dataset.lang === "hi") document.documentElement.lang = "hi";
+
+// the J-card folds its tracklist away on phones
+if (matchMedia("(max-width:767px)").matches) document.querySelectorAll(".jcard details").forEach(d => d.open = false);

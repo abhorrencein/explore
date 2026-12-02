@@ -27,7 +27,8 @@
       "color": "#a46a5b",
       "lqip": "data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAAAQBgCdASoYABgAPtFgqE+oJSOiKAgBABoJbACdMyX9BvViwABT/DmvS/BKWU6vUhAigmyaFygvcKAA/sKRX7ZAVR6sAthDD7ZoxMdxExRlz576kuvFYRJmwjBcBfzL/2zEbAU0AoP50zNZ+VXcwuD4AJZEL4IPNveoBJ5mS6MbgM2M67nSXk61lh6aLHknSnYHn/EFzJBa1/CJlaUMC/RvzimPcwK576qXyMMrePS1RhQA1/NvwHlXUNoxtHWokMWhZwF3bZlND387vXOklLH1f5WRuUP2GwLI49xUHqd5mxOJ4xDDuzO1UoP5wE31siT1u8RFJ5DnPE+O/odcTAY5R68R/IUZAOngAAAA",
       "bytes": 19493148,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "sg-botanic-scene-way",
@@ -52,7 +53,8 @@
       "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoYABAAPtFcpkyoJSOiMAgBABoJaACdABeeFiB2jlNWRpKAAPzGZyOMlXM0I8B37nhB8QqLVtBT9HNfvlKz87Madla9kKZouTU+AQw97CTqzesG+CDESmwIYjzQWbMtDF7Ua/+EFQ/H+qtZIlj7xPJiRyPFO8Baw5K+2ywwySf4U4y41IAAAA==",
       "bytes": 21446797,
       "reviewed": true,
-      "feature": "c"
+      "feature": "c",
+      "side": "b"
     },
     {
       "id": "little-india-deepavali",
@@ -77,7 +79,8 @@
       "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBQCdASoYABIAPtFQokwoJCMiMBgMAQAaCWUAwoGMsmSv4HD8a4z18vQpSiP1umjBSAAA/vMADnlrwjQDdg7/ZTTHlpShQheKyHDZAN7UVUOyFbD5MNrT2HPd6YecKjzIryCoT0j1cz+txh9m2cGLi7gfR7+1BEDZMYPXW4Cxh6VFrXSG36VfFIMTDL4uOCvvJyAZczCM9UHUif10xyfHIhSAAA==",
       "bytes": 18619756,
       "hero": true,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "snooze",
@@ -103,7 +106,8 @@
       "bytes": 18034076,
       "hero": true,
       "reviewed": true,
-      "feature": "b"
+      "feature": "b",
+      "side": "b"
     },
     {
       "id": "oj-zoo",
@@ -129,7 +133,8 @@
       "lqip": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAADwBACdASoYABgAPtFepE6oJSMiKAqpABoJZQDM0AgsST47p4YczDkNMK738yr80gAA/u6vvt+RW+9pCu1g/1iN870JhsDrJw+w8uRSGIfp7Op2DIg1Qm6hXh/oHsaIXax8hgoscBIc+97FdugUCz046cwuQsmCteOoqTbF0NQWSYmjMWcFJFimfYFslbsufS3ea7Qzx53ylClD+smpOhYtN+4h/GzieiP7NVoMN8IzXGeVVLl1dsKo+N2VoE5titBtgdeCZmO4mzgch7t9YoWObwAAAA==",
       "bytes": 13648761,
       "alt": "Orangutan chewing bamboo among rocks",
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "baby-in-the-world",
@@ -153,7 +158,8 @@
       "color": "#656868",
       "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBQCdASoYABIAPtFgqE+oJSOiKAgBABoJZwDE2BEz2YKrZmarPL5tG+dtkWjcPYsxWz8AAP7yo8+2r4d0f8fOTbpPaOcPfF/6ejrnc/LsCsRnV8s9awu/o50m1P0nksKrCgkEjHGY5Nqy5P3PbrPjRs73gtQXgZqqQi2KcaTCWT9+7BGNQi4PVWtUA1o/36gte7Sjmr8pBOES6LQQa7eBtRWKv6UAAAA=",
       "bytes": 16100503,
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "komodo",
@@ -177,7 +183,8 @@
       "color": "#3c3b3a",
       "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwBACdASoYABIAPtFcpU0oJSOiMBgIAQAaCWcAuwARAUHNWe83RNWc5YiG6rxLk4AA/vFriiWG4JyxaluQ7m10Yp/bTeaJVVjK0//ECLjUwfXwhuQ99kOU2AfaP8hGd8E1t3DAKbtFs/hocyfASJGbgzjQ7pqBEAZLejzAhba30IkcnR2sGVcAAAA=",
       "bytes": 26807287,
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "sleeping-tiger",
@@ -201,7 +208,8 @@
       "color": "#4f5648",
       "lqip": "data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAAAQBgCdASoYABgAPtFgqk+oJaOiKAgBABoJQBfPUGYx9OTZgEHKWXTuEqzR5be3VZFE+fFNq8/wlgAA/vDsyuUTpEXOeDszEGH4d7nUgE/LsUasMSaf2udsot3dXA/ETS1tAf1uMbKfZDxi6HIl5H6nmSLFjtGZaAySw09+Jgr6OJMUe6AC/NX+6cr2Kz/JhxDDOYtRUlp7CA1e4Tvk113G5mFEG9dEqnSX+Ri/YKWLt4QAZpoR3oTPSksGoPQn7YMQ5JXmsswfjGXCRnT77Q1vOpQR8jwsvaOZ+7qf1Sn/4DI0Dor4eoRSZW5Rwedn8/63V2MVdYS1K2jq6m44Qr/x/7ve9IZznGzyU/cSEwk8YAAA",
       "bytes": 12406088,
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "hawker-stand",
@@ -226,7 +234,8 @@
       "lqip": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAACQBACdASoYABAAPtFUo0uoJKMhsAgBABoJbACdAYv+yZP2uGkgqEdNHZO3v0AA/lXSyB9uNO5bkoZunfHMhO9EoX+SxyYJFuqBmg4KMlDL+s1+lHlUv0SfYE+ekHMmxepuKF8QvxfhhztuMoh4Y9logXm3Wfst0SmTwXlxYNi+SGWCoedpNywV//zGw9XXzhdre43zyQAG7/TF09NY3Dp2XdIHNSJXZyKPr2LhL8dgT00XgsoCVoJpdl4GMYSfZQoZ1r5tbvwutrcnp97JhRqAAAA=",
       "bytes": 22773122,
       "hero": true,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "warrior-in-china-town",
@@ -250,7 +259,8 @@
       "color": "#5e5e60",
       "lqip": "data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAAAwBgCdASoYAB4APtFWpU2oJCMiMBgIAQAaCUAYbmXNdGJUpyDIE7H09/OhxQ084emZulAFeY2uB3ewAP73fRBoiFtD+9/+fnvtlu5DKr6M8iZEj5LJLB9wJFupgitW2TQAxDllQQ5DUbl0t6IVtQUr9W6JKLpfGXkEUWA/lLpdu+nnUevg5qytQp78/s2KsxH1Tbww4Ktt7qgVfJZ44k9774i5pYW3FjtT3hR8KnUU8U4i+zOWQKOcTjpCfkjnyuYoKpoLkDNSPVO2AW6dcsbd22hpVNvH8h42oLIZPaWAvh0X946pOv5fghTvjd3ZTp8yrMq0Du/kdkgPpl0dnsEaipnFTpcBvVAAAA==",
       "bytes": 16549685,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "hawker-stall-customers",
@@ -274,7 +284,8 @@
       "color": "#958b84",
       "lqip": "data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAACQBQCdASoYABMAPtFepU6oJSMiKAqpABoJYwC7ITvDgbO8er969V+jmGkplXGhFXvBW3EZUAD+AEFkVpb9da2BDlM3mYbnJRdj6WG5xTkPxyeyhI0P2cq2PIEUCOXRiRyL+W3WHD47l9ZiERuCVtKVJdwOX+xzCZnGUPE8TIEU+fINUN4k0S5qXTcHAlDMs0Tbveq9vazHLRD8x9qfS8gTInJjV3A6bKxd46SQUtMWOhErbm84GC7IS+Es0WsXHvJwkgiMMw07s3WTje90s6GhfSUk8zThXlcezAdBeghQ0xjW4peov3BPHuz8oC/SNVUHuawhFfqcoBXjUL+2AAAA",
       "bytes": 26946152,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "bacha",
@@ -302,7 +313,8 @@
       "lqip": "data:image/webp;base64,UklGRjQBAABXRUJQVlA4ICgBAADwBgCdASoYABsAPtFcpE6oJSMiKAqpABoJZgCdMoSCvzSo1z0BeIPzKqBKe1dzbr76rWQ/7Q5l4gmgbl6jCv+YAP5I7sgAicjLizmteWjJAuKRqvLbrGoC5wEtsedr7Q3IqFOpoA/sZ6LUjBwjCH25bF4iJm5O9QO7695qKa5Dx/bd/IActBBa9MbfYy8kgsN8IrEh9cc5c/UMeL9ZPxZNrhS3tfAUP/KqQpPg2FoUiSFcLxgnVa9cDJgPDdfnkv4UTC/RRV+zbUuD4Bxq1s1DhU4d1ZbkRAnNtNoXypr4QQLq9pBq5MnbRUh6mLl9g3ik2TNJFs3nsSDAdRnZx2WbWpr2sHhGi+h+cXi3eti9IjBK1erFHJovkuj5y/RhvVdTBvso3LAAAA==",
       "bytes": 16181243,
       "alt": "bacha coffee tins on red shelves",
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "20261125-171533",
@@ -353,7 +365,8 @@
       "color": "#4f5854",
       "lqip": "data:image/webp;base64,UklGRiYBAABXRUJQVlA4IBoBAAAQBwCdASoYAB4APtFUokuoJKMhsAgBABoJYgC1GuovtqXlUpOsyW60w80nJZ2oCe1NTjn5bACjk92G8XzjrPFVAAD+5jmFHzTHd8j7cKaFBGLJ7XHKdwHe9r6X9xacqow9jNkwajG06EG3+uwryVhFqfjnPItVedhzGVlI36qc1bipCIuPGk7zzqsuasDqCKWYlmaO+QQqVmFJZArrDBuFkL5NHKS/Hz1m5FMLk1iGVXV9yXDrTkoiMcMw6YXJnxgC7pDMJe+HXx2XFkpfi5v/cKuCRomfGSPATPtCWuRzSd0wuP/fyb1dwH4wvBFxCQ+xWWCjIMtEed1ibgiq9BmR9Y8e4xkYbjuSbiBsLuD7QVYXO8SX4W8AAAA=",
       "bytes": 13967119,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "urban-smartphone-uncle",
@@ -381,7 +394,8 @@
       "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAwBQCdASoYABMAPtFUpk2oJCOiMBgIAQAaCWQAygAM+Bhng9ujagvbLpShE9Q4ONIMQAD9pAvynPcykqOrPT5qCr5zu9yl3TFveZIv3ngcqTHcq0nD3OGhrcesKFcZX/wPkShMJSMdlAYzGCymBnuwRGsvTFofnL9SYWi7yKULSL9defV9n9PWVPIjmCcr4WbA8g7l8YhgS5dRQWDkHtjIG1zXwKs3O+Oxg1CqsrPNPeQh2vO+HaFBTCRmMMURsmUjgAAA",
       "bytes": 11274836,
       "alt": "man in an orange t-shirt reading his phone on a bench",
-      "reviewed": true
+      "reviewed": true,
+      "side": "hidden"
     },
     {
       "id": "different-realties",
@@ -406,7 +420,8 @@
       "lqip": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAABwBQCdASoYABgAPtFeqE+oJKOiKAgBABoJZQC90Yzkd5InwlNAqQi4Gp0YPwBPpNC+I4oAAP6tOr2KD4rxzi7KNoch+HTZfKL+m6vi6Fb9XLTT5Tg4I8We77IvGvhEWpG9X0/upDJaGIWV7S5xwPdIvsnkgqAVwP1t+J5i7clRmO7hcbsOfxQQwV/A6YD+Ytzp2bFG4u7wc0rJFbKTSP14n3E2hu0/eHr+kXfuM9Wd7xTACYHPmS8MK6LURugrSMtMtjZ3A+l8FD6V5BYAAA==",
       "bytes": 13063814,
       "hero": true,
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "gr-bs-pic",
@@ -434,7 +449,8 @@
       "lqip": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABwBQCdASoYABgAPtFao00oJSMiKA1RABoJQBOkJAVIAW6BwVL7xVigxCZjY/6u+4s3geyQAP0sNoEvhopVFYbNsOaejg19XFHATNjvR/6H2AuWV3Bpbsy+6yaMtCU6kkUUZV9AAEJOMMFbNGDHBzvrM87BX8xuUu9yXtC//ZQr7+JMJbQB0DlrfTOh30F0iSmDB4/mlsZEP8yknYEqqADORMeTv2mET4X033EhkqhTOWmZ8x0g0UKOPDTgoSj0tpeVnOVPvWraBPku1GD8qoiwEAA=",
       "bytes": 13406054,
       "alt": "poster of Gordon Ramsay outside Bread Street Kitchen",
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "qua-chay-bay-singapore-sling-spot",
@@ -458,7 +474,8 @@
       "color": "#15344a",
       "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASoYABMAPtFUpk2oJCOiMBgIAQAaCUAToAIGiA9zegsJNasRZi08HRHfrduAAP7xEnQj9oytz98HS5VxO9PwnzwlaGtqvifYtROX/twuEIDeP2ccz8at2oepxEHs/RCi1++nmPBb0SPPNzVGHR45klh7raIA9oD9G48yrmXxm9fMgfHVpDlT0icWMdDZh1EltRcrEzMxzpzUwxTIlxacXR6cAAA=",
       "bytes": 12841283,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "empty-restaurant-near-slingshot",
@@ -486,7 +503,8 @@
       "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoYAA0APtFWo0uoJKMhsAgBABoJZgCo9BuOLK9w9AZxVcvoAAD+8ya/vOX23POW2xktGEH3Hc7KrrxFtGG7Eup8Fks/afpnsjyqCFjqCfRG0YD0pMS9QRlKr5ZbqRb4OeBH/jVuJhx8SWOEV9cytyDh1Hk7oAAA",
       "bytes": 16888209,
       "alt": "empty bar under red light",
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "butterfly",
@@ -510,7 +528,8 @@
       "color": "#608963",
       "lqip": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAAAQBgCdASoYACIAPr1Qn0unJSKhtUgA4BeJZACzoTV/+KlmMLfsX/fY3Lo2wqFPipdSurAairHtSegA/cb9dbPqbAXuBV/VSIKoft7joxcL1tOjSDtarPW64uZ/NUKsCKv+vXVWSFsyfYaZscD1HB7LtciuMCyWDsvMciosHB5vtLFDGTgwAb6VfUwtVGMbfTCoDB1eS8JwEaige+rIqhOVsUwrBo7DMYkRKxrhmf5BUTgsIfS9/MgaGA++lewU1/sACStLPkL+pf/dFQh37QwM+O8kwDu7lA8Hxfw/wT74dAn4gsSAAA==",
       "bytes": 11550563,
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "consumption",
@@ -534,7 +553,8 @@
       "color": "#74715e",
       "lqip": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAABwBQCdASoYABMAPtFgqU+oJSOiKAgBABoJQBadMYJOgxVQyAPoQ42zL4SRzouZqppUzOgAAP71em7+zwDhwUccFm0+OryMFUYRes0S3eki5d/PqiS5iUAmlf3kmB3pbizr7AjYl9ROVOC8+sk/dm8xshcDqlTmkf2NI1atEKySLRcWOq5fg1F6AZ9ztm/LZ+hHoSBoNfLa2C6uJz5Y/bK6myhEQd3b2LWtwQ6uSYA7JKbj8lr8+AvAQbVUsXnFIBxapCrMasgx9082RBvWMY0fFA0fZYW1hH1bQuDJ3O0CdEurzGCh85vfxy3jTyvwJsECjh9dAmwAAA==",
       "bytes": 5106574,
-      "reviewed": true
+      "reviewed": true,
+      "side": "b"
     },
     {
       "id": "amys-words",
@@ -558,7 +578,8 @@
       "color": "#4d3c3c",
       "lqip": "data:image/webp;base64,UklGRioBAABXRUJQVlA4IB4BAAAQBgCdASoYABgAPtFcpU6oJKMiKAqpABoJZgCxHuI1O+gaxYhPt6nXPO2qWFseYM83Ersp9Bfj3EAA/vGUvCFRLUueMV+hxHHvh4ZJXYC6gtPNRLatEHsXsIJImIQpQbielTeo80cQ/WYGNVyD+ovY/AL2ZXYtWUcDsoGSaD4i8mliYEKIMhMz53CYfyQMsUVAyEl/VB2k4NC3mi8Gxt6ZSZ7Xx0MowCtSgzz46FUDJ1DOHnmxSd38rD3bexFneQp9ZG7F/hKam0LDBjVubRlc9ls20PnU3La2gvN8Gk/L7/cXjnvYlAQK/vULTsO078zgiza9N7rVFKPatPe74foodz2y0xg9GjLTegPKDFQTZGliuSoA1M1TrFigAAAA",
       "bytes": 15324198,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "pretty-women",
@@ -583,7 +604,8 @@
       "lqip": "data:image/webp;base64,UklGRmgBAABXRUJQVlA4IFwBAACQBwCdASoYACgAPtFYpE4oJKMiKrgMAQAaCWMAxPlXXEE7BIbrHAuYX1BH60YmYN7F69JKkjLYWIlUCmnp+9WXIFIZQoAA/trPjqpK/34n6u6fBduw76fWwHoJ/OIG+i+zf2ZgcLqRget1hyk6GE+I7IBNUX0pGLXq5agmxQlZ8NuPa7FQQkjRJ4Q8APhXelWIdFkv8UQSkbILJTfQbYpcF7kimbAvDSVlLoMpfJpMdIuEH5z/1cXwn4hflexlNboD+dY2W5N/JwqWSZwIdRMvyzzalPi9vpAKFgAXPNgrPEo3D2CFEm/FpYsfkOCWydFkgqBCtOagf1MM/bUA4GOzbslE/9U5vNepzSajhC11wNQjk5QJngj2drIqxdmfmml0pglBkyaXeKd96pYUa7b93cN5tibYVZ0hwZwnMkPPNU/iJyUdwdZrXICQHVK8pS9ZwrTOGjCfYj1WAAA=",
       "bytes": 10147582,
       "hero": true,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "motorcycle-riders",
@@ -607,7 +629,8 @@
       "color": "#7e837f",
       "lqip": "data:image/webp;base64,UklGRl4BAABXRUJQVlA4IFIBAACQBwCdASoYACQAPtFepE2oJSMiKrgMAQAaCUAVJQFPUBpYmghgJX+lD0e6G7kpRXjBAmwSCZB+OMByz8NiBg6C/zFabBAA/hnr66jNgexm+rguEFZJdJ0zfp5e2ImcQ2VdPG9EbnkP/wsoYdbwGHnAxt5MiU5QB+BopV/E6ZlRaq8A263xfK3nFhtV6zzHNFywetTx4a1KzNVJYcNuUfNifp+XC99QavGba1gg9TINgLsmhvje3tYmXU/CB8k0d+C1quJ6Kb3pOBLtuWgr4dXSxCJU04LtwMIr4vfLUu66VDOqQsdgMH8hIfJNSvr38seRYNZjRvV5hQVNmClv2pjHT3OTE7Vp5nML7npbXwzvWLZMHRFgGQSKOLCpblfKYGX3JC3tKpz4HgtjPfBlEz+2gOPe2GhF45safmTVyp/vd52FoxZd5ew3ofaCxwBI7AAAAA==",
       "bytes": 19989765,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "reach-out",
@@ -631,7 +654,8 @@
       "color": "#787d68",
       "lqip": "data:image/webp;base64,UklGRlABAABXRUJQVlA4IEQBAACQBgCdASoYACAAPtFQokwoJCMiMBgMAQAaCWwAnTKAhvfuDGOc82lO/sc6Dvdi7CZHIAseIx/IENUExpxAAP5V2IPZu1EfRwlEXE3YOx6JmTUowplkOWPG1qVwVInYsQcMNDBHIpU5DfL8q/OGjaYm80zPoivj10gLdklcnlIB8tC9qx2bc10/MUIDYVPdRl+Kkwuv3Az0lelK+Yc+dWrPZ7KsaMqQcAnuXI5QA7rp25UEmIZzMbcI8nQy5QMfKT1jxwrN0zilfV2Nuug6FQqdT8V+SOCFSsrbgz1cXIheXXjkFGmtXVu8tfdcx364NYPIDV6MxN6EeNfg4y/xYmGic81OT6+tKijFPHH3DGKLs9EdkdWyuj+UtkaL+IeOID6vinGPGYpuC8LTXGlmFS0E0GjJ/nkD8FYo3tH2Q9Mw884ogAA=",
       "bytes": 11483920,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     },
     {
       "id": "orchids-ochard-park",
@@ -657,7 +681,8 @@
       "color": "#866974",
       "lqip": "data:image/webp;base64,UklGRqQBAABXRUJQVlA4IJgBAAAwCQCdASoYACQAPtFYokyoJSMiKqwBABoJbACdMoQQFnlA3fX2jfQjhOOmqtd30CtBlgaWtoQNxf3LBG4f3EblC2nPEjGJmtr6Q9HbEkkBizMcAP5xoDh3YLL6QRkmpI0p2P7ffrOD1sCl6cw6eIhm0/qxY7kkatK4vmhamIbJfkHC+ADHyt/m3g64sSeG1Gb2/Cktr97hrmudqVWxhKk1MZSqqBuKheRvYNNKaUqXktZZdDLHemcvvp5MtpiUh5SbzHIoqxCOI9A7hO4VkKbM+0SK1rvIwLuUSwuV6unZfUBFtQKtE8aVQdJeeoQ2kDIm+Q5+Bjf5BfLQ8Wyi0hTYMEWIJbSEoVvFTLAu66SHVZ4zkCtt6UqEuhUQmP+1EpWWF02BU+uvz+KQ+n4h0sbuiKLDSpv8LFwmqVNAACcmkV5k+M7qbgzU0LRvCS7aFqdt54yAdsL2NpMzOob/IoNpr8yWLAEQojCJ4q8wHhnNCIpnlpOZ5ahsed/tnT4Cw3zSfRLfmO2T/AKxg2PBP4cTIo4CBgNYAAA=",
       "bytes": 17577106,
-      "reviewed": true
+      "reviewed": true,
+      "side": "a"
     }
   ],
   "color": "#D9381E"

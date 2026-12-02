@@ -59,7 +59,27 @@ async function ogCard(c, p, name) { // JPEG works everywhere link previews do (W
 // 90s colour: every band takes a saturated colour pulled from its photo; greys fall back to a bold palette
 const BOLD = ["#C8102E", "#0047AB", "#00875A", "#E2561B", "#6B1FA8", "#C2185B", "#00798C"];
 const sat = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx ? (mx - mn) / mx : 0; };
-const band = (p, i) => p.color && sat(p.color) > 0.22 ? vivid(p.color, 0.37, 0.8) : BOLD[i % BOLD.length];
+// ---------- the tape: every Volume plays like a 90s mixtape ----------
+const SIDES = [["a", "Side A", "Bangers", "धमाकेदार"], ["b", "Side B", "Slow Jams", "धीमी धुन"], ["hidden", "Hidden Track", "", "छुपा गाना"]];
+const sideOf = p => SIDES.some(([k]) => k === p.side) ? p.side : "a";
+const runtime = id => { let h = 7; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `${2 + h % 4}:${String((h >>> 5) % 60).padStart(2, "0")}`; };
+const sideName = k => { const [, en, nick, hi] = SIDES.find(x => x[0] === k); return k === "hidden" ? L(en, hi) : `${L(en, en.replace("Side", "साइड"))} <em>${L(nick, hi)}</em>`; };
+const sideBand = (k, c, n) => k === "a" ? `<div class="side-h s-a"><p><b>${sideName("a")}</b><span>${n} ${U("tracks", "tracks")} · ${U("press_play", "press play")} ▸</span></p></div>`
+  : k === "b" ? `<div class="side-h s-b"><p class="flip">⏏ ${U("flip", "Flip the tape")}</p><p><b>${sideName("b")}</b><span>${n} ${U("tracks", "tracks")}</span></p></div>`
+  : `<div class="side-h s-x"><p class="hush">· · · ${U("silence", "silence")} · · ·</p><p><b>${sideName("hidden")}</b><span>${U("hidden_s", "you stayed till the end. respect.")}</span></p></div>`;
+// the J-card: a cassette insert listing every frame by side. base = "" on the Volume itself, "/slug" from the homepage
+const jcard = (c, ps, base) => {
+  let n = 0;
+  const list = SIDES.filter(([k]) => k !== "hidden").map(([k]) => { const xs = ps.filter(p => sideOf(p) === k); return xs.length ? `<div class="jc-side"><h3>${sideName(k)}</h3><ol>${xs.map(p => `<li><a href="${base}#${esc(p.id)}"><span>${pad(++n)}</span><b>${PT(c, p, "title")}</b><i>${runtime(p.id)}</i></a></li>`).join("")}</ol></div>` : ""; }).join("");
+  const hid = ps.some(p => sideOf(p) === "hidden");
+  return `<div class="jcard"><p class="jc-h"><span>${label(c)} · ${CT(c, "name")}</span><span>${ps.length} ${U("tracks", "tracks")}</span></p><details open><summary>${U("tracklist", "Tracklist")}</summary>${list}</details>${hid ? `<p class="jc-x">+ ${L("a hidden track", "एक छुपा गाना")} · ${L("no spoilers", "राज़ है")}</p>` : ""}</div>`;
+};
+// a Volume's running order: cover first, then Side A, Side B, hidden track. Phone frames never play in a Volume.
+const tapeOrder = c => {
+  const cam = c.photos.filter(p => !isPhone(p)), ps = cam.length ? cam : c.photos, cover = ps.find(p => p.cover) || ps[0];
+  return [cover, ...SIDES.flatMap(([k]) => ps.filter(p => p !== cover && sideOf(p) === k))];
+};
+const bgOf = (p, i) => p.color && sat(p.color) > 0.22 ? vivid(p.color, 0.37, 0.8) : BOLD[i % BOLD.length];
 
 function pic(c, p, sizes, eager = false) {
   return `<div class="ph" data-id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)};--lq:url(${p.lqip})">
@@ -113,19 +133,15 @@ for (const [ci, c] of countries.entries()) {
     await fs.writeFile(`public/${c.slug}/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/back/${key}#${c.slug}"><link rel="canonical" href="/back/${key}#${c.slug}"><a href="/back/${key}#${c.slug}">${esc(c.name)}</a>`);
     continue;
   }
-  const camFrames = c.photos.filter(p => !isPhone(p)); // phone frames stay in the data but never show in a Volume
-  const ordered = [...(camFrames.length ? camFrames : c.photos)];
+  const ordered = tapeOrder(c);
   KIT = { camera: mostCommon(ordered.map(p => p.camera)), lens: mostCommon(ordered.map(p => p.lens)) };
-  const ci0 = ordered.findIndex(p => p.cover);
-  if (ci0 > 0) ordered.unshift(...ordered.splice(ci0, 1));
   const [cover, ...rest] = ordered;
   const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
   const frames = ordered.length;
 
-  const teaser = rest.slice(0, 6);
   const feat = (p) => { // V2.0 feature treatments: a = field report, b = flipped halftone, c = colour block + settings strip
     const n = numOf.get(p.id), fol = `${short(c)} · ${U("frame", "Frame")} ${pad(n)}/${pad(frames)}`, t = tech(p);
-    return `<figure class="tile feature f-${p.feature}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${band(p, n)}">
+    return `<figure class="tile feature f-${p.feature}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${bgOf(p, n)}">
   <div class="fph">${pic(c, p, "(min-width:768px) 67vw, 100vw")}<i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></div>
   <figcaption>
     <span class="ftab">${fol}</span>
@@ -140,10 +156,11 @@ for (const [ci, c] of countries.entries()) {
     <span class="folio">P.${pad(n * 2 + 2)}</span>
   </figcaption>
 </figure>`; };
-  const story = rest.map((p, k) => p.feature ? feat(p) : `<figure class="tile${p.hero ? " hero" : ""}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${band(p, k + 1)}">
+  const tileOf = (p, k) => p.feature ? feat(p) : `<figure class="tile${p.hero ? " hero" : ""}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${bgOf(p, k + 1)}">
   ${pic(c, p, "100vw")}
   <figcaption><h3>${PT(c, p, "title")}</h3>${p.caption ? `<p class="sub">${PT(c, p, "caption")}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${PT(c, p, "location")}</span>` : ""}${devTag(p)}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></figcaption>
-</figure>`).join("\n");
+</figure>`;
+  const story = SIDES.map(([k]) => { const ps = rest.map((p, i) => [p, i]).filter(([p]) => sideOf(p) === k); return ps.length ? sideBand(k, c, ps.length + (k === sideOf(cover) ? 1 : 0)) + ps.map(([p, i]) => tileOf(p, i)).join("\n") : ""; }).join("\n");
   const shelf = isBack(c) ? backIssues : mainIssues, next = shelf[(shelf.indexOf(c) + 1) % shelf.length];
   const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, hi: hp_(c, p), tech: [phoneLine(p), tech(p)].filter(Boolean).join("  ·  "),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
@@ -153,7 +170,7 @@ for (const [ci, c] of countries.entries()) {
 <body>
 ${topbar(`${label(c)} &nbsp;·&nbsp; ${CT(c, "name")}`)}
 
-<header class="cover" style="--bg:${band(cover, 0)};--car:${ar(cover).toFixed(4)}">
+<header class="cover" id="${esc(cover.id)}" style="--bg:${bgOf(cover, 0)};--car:${ar(cover).toFixed(4)}">
   <div class="cv-main">
     <div class="frame" style="--ar:${ar(cover).toFixed(4)}">${pic(c, cover, "(min-width: 900px) 55vw, 100vw", true)}</div>
     <div class="cv-cap"><h3>${PT(c, cover, "title")}</h3>${cover.caption ? `<p class="sub">${PT(c, cover, "caption")}</p>` : ""}${cover.location ? `<p class="meta"><span class="loc">${PT(c, cover, "location")}</span></p>` : ""}</div>
@@ -164,7 +181,7 @@ ${topbar(`${label(c)} &nbsp;·&nbsp; ${CT(c, "name")}`)}
     ${c.intro ? `<p class="dek">${CT(c, "intro")}</p>` : ""}
     <p class="by">${U("photos_by", `Photographs by ${esc(cfg.author || "")}`)} &nbsp;·&nbsp; ${frames} ${U("frames", "frames")}${KIT.camera ? `<br>${U("shot_on", "Shot on")} ${esc([KIT.camera, KIT.lens].filter(Boolean).join(", "))}` : ""}</p>
     ${spotifyEmbed(c.spotify) ? `<div class="sound"><p class="sound-lbl">♫ Soundtrack for this ${isBack(c) ? "back issue" : "volume"}</p><iframe src="${spotifyEmbed(c.spotify)}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Issue soundtrack"></iframe></div>` : ""}
-    <div class="inside">${teaser.map(p => `<a href="#${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[0])}" alt="" loading="lazy"><span>${PT(c, p, "title")}</span></a>`).join("")}</div>
+    ${jcard(c, ordered, "")}
   </div>
 </header>
 
@@ -269,42 +286,26 @@ const hp = (c, p, sizes, cls = "") => `<div class="hph ${cls}" style="--ar:${ar(
 const settings = p => [p.focal, p.aperture, p.shutter, p.iso && `ISO${p.iso}`].filter(Boolean).join(" &nbsp;");
 
 function coverStory(c, k = 0) {
-  const ps = c.photos.filter(p => !isPhone(p)).length ? c.photos.filter(p => !isPhone(p)) : c.photos, used = new Set();
-  const take = (...tests) => { for (const t of tests) { const p = ps.find(q => !used.has(q.id) && t(q)); if (p) { used.add(p.id); return p; } } return null; };
-  const bg = take(p => p.cover && ar(p) >= 1.2, p => p.hero && ar(p) >= 1.25, p => ar(p) >= 1.25, () => true);
-  const feature = take(p => p.hero && ar(p) >= 0.9, p => p.hero, () => true);
-  const film = [take(p => p.hero && ar(p) < 0.95, p => ar(p) < 0.95, () => true), take(p => ar(p) < 1.05 && ar(p) >= 0.95, p => ar(p) < 1.3, () => true)].filter(Boolean);
-  const essay = ps.filter(p => !used.has(p.id)).slice(0, 4);
-  const areas = uniq(ps.map(area)).slice(0, 5);
-  const heroes = ps.map((p, i) => ({ p, n: i + 1 })).filter(x => x.p.hero).slice(0, 5);
-  const deck = c.intro ? CT(c, "intro") : esc(areas.slice(0, 3).join(" · "));
+  // one Volume = one cover photo + its J-card. Photo, title and Play all open the Volume; each track opens that frame.
+  const ps0 = c.photos.filter(p => !isPhone(p)).length ? c.photos.filter(p => !isPhone(p)) : c.photos;
+  const bg = ps0.find(p => p.cover && ar(p) >= 1.2) || ps0.find(p => p.hero && ar(p) >= 1.25) || ps0.find(p => ar(p) >= 1.25) || ps0[0];
+  const ps = tapeOrder(c);
   return `
 <section class="cov way${k % 2}" id="issue-${pad(c.issue)}">
-  <a class="cov-photo" href="/${c.slug}#${esc(bg.id)}">${hp(c, bg, "(min-width: 900px) 70vw, 100vw", "big")}<span class="cov-cap"><b>${PT(c, bg, "title")}</b>${bg.location ? `<span>◉ ${PT(c, bg, "location")}</span>` : ""}<span class="cs">${settings(bg)}</span></span></a>
-  <span class="tag-issue">${U("volume", "Volume")} ${vol(c.issue)}</span>
-  <h2 class="cov-title"><a href="/${c.slug}">${CT(c, "name")}</a></h2>
-  ${deck ? `<p class="cov-deck"><span>${deck}</span></p>` : ""}
-  <div class="burst"><span>${ps.length}<br>${U("frames", "Frames")}</span></div>
-  ${feature ? `<a class="feature" href="/${c.slug}#${esc(feature.id)}">
-    <span class="f-ph">${hp(c, feature, "(min-width: 900px) 16vw, 40vw")}</span>
-    <span class="f-tx"><span class="lbl">${U("feature", "Feature")}</span><b>${PT(c, feature, "title")}</b>${feature.caption ? `<i>${PT(c, feature, "caption")}</i>` : ""}</span>
-  </a>` : ""}
-  <span class="stamp">${U("field_report", "Field<br>Report")}</span>
-  <div class="film">${film.map(p => `<a href="/${c.slug}#${esc(p.id)}">${hp(c, p, "18vw")}</a>`).join("")}</div>
-  ${areas.length ? `<ul class="checks">${areas.map(a => `<li>${L(esc(a), esc(areaHi(c, a)))}</li>`).join("")}</ul>` : ""}
-</section>
-<section class="essay-strip way${k % 2}">
-  <p class="lbl-big">${U("photo_essay", "The Photo Essay")} <span class="arrow">⟶</span></p>
-  <div class="prints">${essay.map((p, i) => `<a href="/${c.slug}#${esc(p.id)}" style="--r:${[-3, 2, -1.5, 3][i % 4]}deg">${hp(c, p, "22vw")}<span>${PT(c, p, "title")}</span></a>`).join("")}</div>
-  <div class="index">
-    <h3>${U("in_this_issue", "In this issue")}</h3>
-    <ol>${heroes.map(({ p, n }) => `<li><a href="/${c.slug}#${esc(p.id)}"><span>P.${pad(n * 2 + 2)}</span>${PT(c, p, "title")}</a></li>`).join("")}</ol>
-    <a class="read" href="/${c.slug}">${U("read", "Read")} ${U("volume", "Volume")} ${vol(c.issue)} →</a>
+  <div class="cov-art">
+    <span class="tag-issue">${U("volume", "Volume")} ${vol(c.issue)}</span>
+    <h2 class="cov-title"><a href="/${c.slug}">${CT(c, "name")}</a></h2>
+    <a class="cov-photo" href="/${c.slug}" aria-label="${esc(c.name)}">${hp(c, bg, "(min-width: 900px) 64vw, 100vw", "big")}<span class="cov-cap"><b>${PT(c, bg, "title")}</b>${bg.location ? `<span>◉ ${PT(c, bg, "location")}</span>` : ""}<span class="cs">${settings(bg)}</span></span></a>
+    ${c.intro ? `<p class="cov-deck"><span>${CT(c, "intro")}</span></p>` : ""}
+  </div>
+  <div class="cov-tape">
+    ${jcard(c, ps, `/${c.slug}`)}
+    <a class="play" href="/${c.slug}">▶ ${U("play", "Play")} ${U("volume", "Volume")} ${vol(c.issue)}</a>
   </div>
 </section>`;
 }
 
-const places = mainIssues.flatMap(c => uniq(c.photos.map(area)).map(a => ({ a, c, p: c.photos.find(p => area(p) === a) })));
+const places = mainIssues.flatMap(c => uniq(c.photos.map(area)).map(a => ({ a, c, p: c.photos.find(p => area(p) === a && sideOf(p) !== "hidden") || c.photos.find(p => area(p) === a) }))); // never spoil the hidden track
 const home = `${homeHead}
 <body class="mag">
 <header class="mast">

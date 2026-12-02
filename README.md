@@ -10,7 +10,7 @@ R.'s photo journal, built as a 1990s National Geographic homage. It's a static s
      - reads the camera settings from EXIF;
      - strips metadata (GPS, dates) from the original;
      - commits everything to GitHub.
-2. Tell Claude in chat. Claude reviews the photos without `"reviewed": true`, writes titles, captions and places, and commits them.
+2. Tell Claude in chat. Claude reviews the photos without `"reviewed": true`, writes titles, captions and places, puts each on a side of the tape, and commits them.
 3. For edits, use the Darkroom's **Issues** tab (reorder, ★ cover, ◆ hero, delete) and **Homepage** tab (intro, editor's note, embeds).
 
 ## Structure
@@ -18,6 +18,7 @@ R.'s photo journal, built as a 1990s National Geographic homage. It's a static s
   - Nikon trips are **Volumes** (issue 1 = Vol. A).
   - Phone-era trips are archived **Back Issues** (`"series": "back"`, `"month": "YYYY-MM"`), reachable only from the bottom of About at `/back`.
   - Phone frames (`"device": "phone"`) never appear in Volumes.
+  - Each Volume plays like a mixtape: `"side": "a"` (Bangers: loud, busy, colour), `"b"` (Slow Jams: quiet, empty, wide) or `"hidden"` (one oddball, played after the silence). No side = Side A. The cover photo opens the tape; the J-card tracklist on the home page and the Volume lists every frame.
 - `site.config.json`: name, intro, editor's note (`## Heading` segments, `[[youtube]]`-style props), embeds, gear, version history.
 - `originals/`: full-res files. They're not deployed (Vercel's 100 MB limit); the lightbox's 1:1 button loads them from raw.githubusercontent.com, so the repo must stay public.
 - `public/img/<slug>/`: web copies. `public/assets/`: CSS/JS. `public/admin/`: the Darkroom.
