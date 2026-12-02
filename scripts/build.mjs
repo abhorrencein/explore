@@ -48,7 +48,9 @@ const fullUrl = (c, p) => dev ? `/_originals/${encodeURIComponent(c.folder)}/${e
 let KIT = { camera: "", lens: "" };
 const mostCommon = a => { const m = new Map(); a.filter(Boolean).forEach(v => m.set(v, (m.get(v) || 0) + 1)); return [...m].sort((x, y) => y[1] - x[1])[0]?.[0] || ""; };
 const isPhone = p => p.device === "phone";
-const devTag = p => isPhone(p) && p.camera ? `<span class="dev">Phone · ${esc(p.camera)}</span>` : "";
+const RAW = "Untouched · straight off the camera roll";
+const devTag = p => isPhone(p) ? `<span class="dev">${p.camera ? `${esc(p.camera)} · ` : "Phone · "}untouched · camera roll</span>` : "";
+const phoneLine = p => isPhone(p) ? `${p.camera || "Phone"} · ${RAW}` : "";
 const tech = p => [!isPhone(p) && p.camera !== KIT.camera && p.camera, !isPhone(p) && p.lens !== KIT.lens && p.lens, p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join("  ·  ");
 const ar = p => p.w / p.h;
 const abs = u => (cfg.siteUrl || "").replace(/\/$/, "") + u;
@@ -177,8 +179,8 @@ for (const [ci, c] of countries.entries()) {
   const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
   const frames = ordered.length - notes.length;
   const cliff = notes.length ? `<section class="cliff" id="cliff-notes">
-  <div class="cliff-h"><p class="ck">Cliff Notes</p><h2>Off the phone</h2><p class="cd">Marginalia to the main frames: ${notes.length} shot on ${esc([...new Set(notes.map(p => p.camera).filter(Boolean))].join(" & ") || "a phone")}, kept small on purpose.</p></div>
-  <ol>${notes.map((p, i) => `<li id="${esc(p.id)}">${pic(c, p, "(min-width:768px) 20vw, 45vw")}<p class="cn-n">CN.${pad(i + 1)}</p><h3>${esc(p.title)}</h3>${p.caption ? `<p class="cn-c">${esc(p.caption)}</p>` : ""}${p.location ? `<p class="cn-w">${esc(p.location)}</p>` : ""}</li>`).join("")}</ol>
+  <div class="cliff-h"><p class="ck">Cliff Notes</p><h2>Off the phone</h2><p class="cd">Marginalia to the main frames: ${notes.length} shot on ${esc([...new Set(notes.map(p => p.camera).filter(Boolean))].join(" & ") || "a phone")}, untouched, straight off the camera roll, kept small on purpose.</p></div>
+  <ol>${notes.map((p, i) => `<li id="${esc(p.id)}">${pic(c, p, "(min-width:768px) 20vw, 45vw")}<p class="cn-n">CN.${pad(i + 1)}</p><h3>${esc(p.title)}</h3>${devTag(p)}${p.caption ? `<p class="cn-c">${esc(p.caption)}</p>` : ""}${p.location ? `<p class="cn-w">${esc(p.location)}</p>` : ""}</li>`).join("")}</ol>
 </section>` : "";
   const teaser = rest.slice(0, 6);
   const feat = (p) => { // V2.0 feature treatments: a = field report, b = flipped halftone, c = colour block + settings strip
@@ -203,7 +205,7 @@ for (const [ci, c] of countries.entries()) {
   <figcaption><h3>${esc(p.title)}</h3>${p.caption ? `<p class="sub">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${devTag(p)}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></figcaption>
 </figure>`).join("\n");
   const shelf = isBack(c) ? backIssues : mainIssues, next = shelf[(shelf.indexOf(c) + 1) % shelf.length];
-  const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, tech: [isPhone(p) && p.camera && `Phone · ${p.camera}`, tech(p)].filter(Boolean).join("  ·  "),
+  const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, tech: [phoneLine(p), tech(p)].filter(Boolean).join("  ·  "),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
 
   const og = await ogCard(c, cover, c.slug);
@@ -258,7 +260,7 @@ for (const [mi, m] of backMags.entries()) {
   const numOf = new Map(all.map((x, i) => [x.p.id + "@" + x.c.slug, i + 1]));
   const phonesUsed = [...new Set(all.map(x => x.p.camera).filter(Boolean))];
   const data = all.map(({ c, p }, i) => ({ id: `${c.slug}--${p.id}`, n: i + 1, title: p.title, caption: p.caption, location: [p.location, c.name].filter(Boolean).join(", "),
-    tech: [isPhone(p) && p.camera && `Phone · ${p.camera}`, [p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join("  ·  ")].filter(Boolean).join("  ·  "),
+    tech: [phoneLine(p), [p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join("  ·  ")].filter(Boolean).join("  ·  "),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
   const bpic = (c, p, sizes, eager) => pic(c, p, sizes, eager).replace(`data-id="${esc(p.id)}"`, `data-id="${esc(c.slug)}--${esc(p.id)}"`);
   const next = backMags[(mi + 1) % backMags.length];
@@ -274,14 +276,14 @@ ${topbar(`Back Issue &nbsp;·&nbsp; ${monthLong(m.key)}`)}
       <p class="bm-in">In this issue we go to</p>
       <ul>${m.stories.map(s => `<li><a href="#${esc(s.c.slug)}"><b>${esc(s.c.name)}</b>${s.c.intro ? `<span>${esc(s.c.intro)}</span>` : ""}</a></li>`).join("")}</ul>
     </div>
-    <span class="bm-price">${m.frames} frames · phone era</span>
+    <span class="bm-price">${m.frames} frames · raw from the roll</span>
   </div>
-  <aside class="bm-note">${cfg.backNote ? md(cfg.backNote) : ""}<p class="bm-kit">Shot on ${esc(phonesUsed.join(" & ") || "a phone")}</p></aside>
+  <aside class="bm-note">${cfg.backNote ? md(cfg.backNote) : ""}<p class="bm-kit">Shot on ${esc(phonesUsed.join(" & ") || "a phone")} · every frame untouched, straight off the camera roll</p></aside>
 </header>
 <main class="toasts">
 ${m.stories.map(({ c, ps }, k) => `<section class="toast t${k % 3}" id="${esc(c.slug)}">
   <div class="toast-h"><p class="tk">${pad(k + 1)} / ${pad(m.stories.length)}</p><h2>${esc(c.name)}</h2>${c.intro ? `<p class="td">${esc(c.intro)}</p>` : ""}<p class="tf">${ps.length} frame${ps.length > 1 ? "s" : ""}</p></div>
-  <div class="toast-g">${ps.map(p => `<figure class="tg ${ar(p) >= 1.25 ? "wide" : ar(p) < 0.85 ? "tall" : ""}">${bpic(c, p, "(min-width:768px) 30vw, 50vw")}<figcaption><b>${esc(p.title)}</b>${p.caption ? ` ${esc(p.caption)}` : ""}${p.location ? `<span>${esc(p.location)}</span>` : ""}</figcaption></figure>`).join("")}</div>
+  <div class="toast-g">${ps.map(p => `<figure class="tg ${ar(p) >= 1.25 ? "wide" : ar(p) < 0.85 ? "tall" : ""}">${bpic(c, p, "(min-width:768px) 30vw, 50vw")}<figcaption><b>${esc(p.title)}</b>${p.caption ? ` ${esc(p.caption)}` : ""}${p.location ? `<span>${esc(p.location)}</span>` : ""}${devTag(p)}</figcaption></figure>`).join("")}</div>
 </section>`).join("\n")}
 </main>
 <a class="next" href="${backMags.length > 1 ? `/back/${next.key}` : "/#back-issues"}">${LOGO}<span><small>${backMags.length > 1 ? `Next — Back Issue · ${monthLong(next.key)}` : "Back to the archive"}</small><b>${esc(backMags.length > 1 ? next.stories.map(s => s.c.name).join(" · ") : cfg.siteName)}</b></span></a>

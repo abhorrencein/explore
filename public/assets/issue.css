@@ -188,3 +188,5 @@ html{font-family:var(--body)}
   .cliff ol{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .bm-price{top:14px;bottom:auto;right:14px;text-align:right;max-width:8em}
+.tg .dev,.cliff .dev{align-self:flex-start;display:inline-block;margin-top:6px}
+.tg figcaption .dev{display:inline-block}
