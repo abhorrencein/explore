@@ -352,6 +352,7 @@ $("#publish").onclick = async () => {
     else if ((x = /uploading .*\((\d+)\/(\d+)\)/.exec(m))) prog(58 + 22 * x[1] / x[2], `Uploading ${x[1]} of ${x[2]} files…`, 1);
     else if (/^committing/.test(m)) prog(57, "Uploading to GitHub…", 1);
     else if (/^✓ committed/.test(m)) prog(82, "Committed. Building the site…", 3);
+    else if (/^✓ staged/.test(m)) { prog(100, "Staged ✓ · over to Claude", 4); P.classList.add("ok"); }
     else if (/deploying…/.test(m)) { clearInterval(creep); creep = setInterval(() => prog(pct + (97 - pct) * .04, null), 1000); }
     else if (/^✓ Live/.test(m)) { clearInterval(creep); prog(100, "Live ✓", 5); P.classList.add("ok"); }
     else if (/still deploying/.test(m)) { clearInterval(creep); prog(97, "Committed ✓. Still deploying: check back in a minute.", 4); }
@@ -418,13 +419,13 @@ $("#publish").onclick = async () => {
     for (const g of touched) { g.c.photos.push(...g.fresh); files.push({ path: `content/${g.c.slug}.json`, blob: jsonBlob(g.c) }); }
     const total = touched.reduce((n, g) => n + g.fresh.length, 0);
     log(`committing ${total} photo${total > 1 ? "s" : ""} to ${S.repo}…`);
-    const sha = await commit(files, [], `${touched.map(g => g.c.name).join(", ")}: add ${touched.flatMap(g => g.fresh.map(p => p.title)).join(", ")}`.slice(0, 200), log);
-    log("✓ committed — tell Claude in chat and it'll review these");
+    const sha = await commit(files, [], `${touched.map(g => g.c.name).join(", ")}: add ${touched.flatMap(g => g.fresh.map(p => p.title)).join(", ")}`.slice(0, 180) + " [staged]", log);
+    log("✓ staged — not deployed yet. Tell Claude \"new maal\": it identifies them, asks you on the Proof Desk, then deploys.");
     items.forEach(i => i.el.classList.add("done"));
     await loadCountries(); $("#country").value = touched[0].c.slug; toggleNew(); syncCtry();
-    await waitLive(back ? `/back/${c.month}` : food ? "/food" : `/${c.slug}`, sha, log);
+    // uploads are staged: Vercel skips "[staged]" commits, Claude deploys after review
     items.forEach(i => { URL.revokeObjectURL(i.url); i.el.remove(); }); items = []; updateBar();
-    $("#again").hidden = false; btn.textContent = "Add & deploy →";
+    $("#again").hidden = false; btn.textContent = "Upload for review →";
   } catch (e) {
     log("✗ " + e.message + " — nothing was saved. Your photos are still here: hit Retry.");
     items.forEach(i => !i.skip && status(i, "not saved — retry", "err"));
