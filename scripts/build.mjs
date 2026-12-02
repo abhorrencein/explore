@@ -277,21 +277,18 @@ function coverStory(c, k = 0) {
   const essay = ps.filter(p => !used.has(p.id)).slice(0, 4);
   const areas = uniq(ps.map(area)).slice(0, 5);
   const heroes = ps.map((p, i) => ({ p, n: i + 1 })).filter(x => x.p.hero).slice(0, 5);
-  const cam = mostCommon(ps.map(p => p.camera));
   const deck = c.intro ? CT(c, "intro") : esc(areas.slice(0, 3).join(" · "));
   return `
 <section class="cov way${k % 2}" id="issue-${pad(c.issue)}">
-  <a class="cov-photo" href="/${c.slug}">${hp(c, bg, "(min-width: 900px) 70vw, 100vw", "big")}</a>
+  <a class="cov-photo" href="/${c.slug}#${esc(bg.id)}">${hp(c, bg, "(min-width: 900px) 70vw, 100vw", "big")}<span class="cov-cap"><b>${PT(c, bg, "title")}</b>${bg.location ? `<span>◉ ${PT(c, bg, "location")}</span>` : ""}<span class="cs">${settings(bg)}</span></span></a>
   <span class="tag-issue">${U("volume", "Volume")} ${vol(c.issue)}</span>
   <h2 class="cov-title"><a href="/${c.slug}">${CT(c, "name")}</a></h2>
   ${deck ? `<p class="cov-deck"><span>${deck}</span></p>` : ""}
   <div class="burst"><span>${ps.length}<br>${U("frames", "Frames")}</span></div>
   ${feature ? `<a class="feature" href="/${c.slug}#${esc(feature.id)}">
-    <span class="lbl">${U("feature", "Feature")}</span>
-    <b>${PT(c, feature, "title")}</b>
-    ${feature.caption ? `<i>${PT(c, feature, "caption")}</i>` : ""}
+    <span class="f-ph">${hp(c, feature, "(min-width: 900px) 16vw, 40vw")}</span>
+    <span class="f-tx"><span class="lbl">${U("feature", "Feature")}</span><b>${PT(c, feature, "title")}</b>${feature.caption ? `<i>${PT(c, feature, "caption")}</i>` : ""}</span>
   </a>` : ""}
-  <p class="exifbar"><span>◉ ${bg.location ? PT(c, bg, "location") : CT(c, "name")}</span><span>${PT(c, bg, "title")}</span>${cam ? `<span>${esc(cam)}</span>` : ""}<span>${settings(bg)}</span></p>
   <span class="stamp">${U("field_report", "Field<br>Report")}</span>
   <div class="film">${film.map(p => `<a href="/${c.slug}#${esc(p.id)}">${hp(c, p, "18vw")}</a>`).join("")}</div>
   ${areas.length ? `<ul class="checks">${areas.map(a => `<li>${L(esc(a), esc(areaHi(c, a)))}</li>`).join("")}</ul>` : ""}

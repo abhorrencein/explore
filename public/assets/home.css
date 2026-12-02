@@ -357,3 +357,24 @@ html.js .unravel:not(.open) .what-body{display:none}
 .unravel .archive{padding:var(--s6) var(--wrap);background:var(--blk);color:var(--pap);font:400 15px/1.55 var(--f-mono);border-bottom:4px solid var(--blk)}
 .unravel .archive .ak{font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acid);margin-bottom:var(--s2)}
 .unravel .archive a{color:var(--acid)}
+
+/* ===== cover story polish: the cover photo carries its own caption; the feature card shows its photo ===== */
+.cov-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:28px 16px 10px;
+  background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font:500 11px/1.35 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.cov-cap b{font:600 15px/1.1 var(--f-head);letter-spacing:.04em}
+.cov-cap .cs{margin-left:auto;opacity:.85}
+.feature{display:grid !important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;padding:0 !important;overflow:hidden}
+.feature .f-ph{display:block;border-right:var(--rule);min-height:100%}
+.feature .f-ph .hph{aspect-ratio:auto !important;height:100%}
+.feature .f-tx{display:flex;flex-direction:column;justify-content:center;padding:var(--s4)}
+.feature b{font-size:clamp(30px,3vw,52px) !important;line-height:.92}
+.feature i{font-size:clamp(15px,1.2vw,18px) !important}
+@media (max-width:767px){
+  .cov-cap{position:static;background:var(--blk);padding:10px 12px}
+  .cov-cap .cs{margin-left:0}
+  .feature{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .feature .f-tx{padding:var(--s3)}
+  .feature b{font-size:clamp(26px,8vw,36px) !important}
+}
+@media (min-width:768px){.cov-cap{padding-left:58%;justify-content:flex-end;text-align:right}.cov-cap b{width:100%}}
+@media (min-width:768px) and (max-width:1199px){.cov-cap{padding-left:66%}}
