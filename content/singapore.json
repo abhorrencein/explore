@@ -54,7 +54,8 @@
       "bytes": 21446797,
       "reviewed": true,
       "feature": "c",
-      "side": "b"
+      "side": "b",
+      "pick": true
     },
     {
       "id": "little-india-deepavali",
@@ -80,7 +81,8 @@
       "bytes": 18619756,
       "hero": true,
       "reviewed": true,
-      "side": "a"
+      "side": "a",
+      "pick": true
     },
     {
       "id": "snooze",
@@ -235,7 +237,8 @@
       "bytes": 22773122,
       "hero": true,
       "reviewed": true,
-      "side": "a"
+      "side": "a",
+      "pick": true
     },
     {
       "id": "warrior-in-china-town",
@@ -475,7 +478,8 @@
       "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASoYABMAPtFUpk2oJCOiMBgIAQAaCUAToAIGiA9zegsJNasRZi08HRHfrduAAP7xEnQj9oytz98HS5VxO9PwnzwlaGtqvifYtROX/twuEIDeP2ccz8at2oepxEHs/RCi1++nmPBb0SPPNzVGHR45klh7raIA9oD9G48yrmXxm9fMgfHVpDlT0icWMdDZh1EltRcrEzMxzpzUwxTIlxacXR6cAAA=",
       "bytes": 12841283,
       "reviewed": true,
-      "side": "a"
+      "side": "a",
+      "pick": true
     },
     {
       "id": "empty-restaurant-near-slingshot",
@@ -504,7 +508,8 @@
       "bytes": 16888209,
       "alt": "empty bar under red light",
       "reviewed": true,
-      "side": "b"
+      "side": "b",
+      "pick": true
     },
     {
       "id": "butterfly",

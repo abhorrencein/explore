@@ -54,7 +54,8 @@
       "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoYABIAPtFgqU+oJaOjKAgBABoJZwDOOBZmGzt174AA/vACz6+dNgXfGLuT5E1yO1B4IlzpaC7vWKF66SZzGoyAAAA=",
       "bytes": 15264023,
       "reviewed": true,
-      "side": "b"
+      "side": "b",
+      "pick": true
     },
     {
       "id": "woman-opp-muttrah-souq",
@@ -206,7 +207,8 @@
       "bytes": 22615877,
       "reviewed": true,
       "hero": true,
-      "side": "b"
+      "side": "b",
+      "pick": true
     },
     {
       "id": "nizwa-fort-inside-lines-door",
@@ -231,7 +233,8 @@
       "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoYAA0APtFUo0uoJKMhsAgBABoJZACw7Bh2WHXe/4ntmwAA/skXSQr5plZflkVukhRWywiU72SqcnVA9RwDYJTZbj9Et+UVCz9tj1fAE8YTVxCUQKSu8/h8W96C//p0tDUHWAHThaY7w/oYoYdYCFcfLOWgAA==",
       "bytes": 17871238,
       "reviewed": true,
-      "side": "b"
+      "side": "b",
+      "pick": true
     },
     {
       "id": "nizwa-souq-vessels",
@@ -307,7 +310,8 @@
       "bytes": 18878373,
       "reviewed": true,
       "hero": true,
-      "side": "b"
+      "side": "b",
+      "pick": true
     },
     {
       "id": "t-rebels",
@@ -361,7 +365,8 @@
       "reviewed": true,
       "hero": true,
       "cover": true,
-      "side": "a"
+      "side": "a",
+      "pick": true
     },
     {
       "id": "wahiba-speeding-toyota",

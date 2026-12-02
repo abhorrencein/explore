@@ -85,8 +85,8 @@ const sat = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, 
 const SIDES = [["a", "Side A", "Bangers", "धमाकेदार"], ["b", "Side B", "Slow Jams", "धीमी धुन"], ["hidden", "Hidden Frame", "", "छुपा फ़्रेम"]];
 const sideOf = p => SIDES.some(([k]) => k === p.side) ? p.side : "a";
 const sideName = k => { const [, en, nick, hi] = SIDES.find(x => x[0] === k); return k === "hidden" ? L(en, hi) : `${L(en, en.replace("Side", "साइड"))} <em>${L(nick, hi)}</em>`; };
-const sideBand = (k, c, n) => k === "a" ? `<div class="side-h s-a"><p><b>${sideName("a")}</b><span>${n} ${U("frames", "frames")}</span></p></div>`
-  : k === "b" ? `<div class="side-h s-b"><p class="flip">⏏ ${U("flip", "Flip the tape")}</p><p><b>${sideName("b")}</b><span>${n} ${U("frames", "frames")}</span></p></div>`
+const sideBand = (k, c, n) => k === "a" ? `<div class="side-h s-a" id="side-a"><p><b>${sideName("a")}</b><span>${n} ${U("frames", "frames")}</span></p></div>`
+  : k === "b" ? `<div class="side-h s-b" id="side-b"><p class="flip">⏏ ${U("flip", "Flip the tape")}</p><p><b>${sideName("b")}</b><span>${n} ${U("frames", "frames")}</span></p></div>`
   : `<div class="side-h s-x"><p class="hush">· · · ${U("silence", "silence")} · · ·</p><p><b>${sideName("hidden")}</b><span>${U("hidden_s", "you stayed till the end. respect.")}</span></p></div>`;
 // the contact sheet: every frame in the Volume, by side. base = "" on the Volume itself, "/slug" from the homepage
 const jcard = (c, ps, base) => {
@@ -308,24 +308,30 @@ ${homeOg ? `<meta property="og:image" content="${abs(homeOg)}"><meta name="twitt
 <link rel="stylesheet" href="/assets/site.css?v=${V}"><link rel="stylesheet" href="/assets/home.css?v=${V}">
 </head>`;
 
-const hp = (c, p, sizes, cls = "") => `<div class="hph ${cls}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[Math.min(1, p.widths.length - 1)])}" srcset="${srcset(c, p)}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.title)}" loading="lazy" decoding="async"></div>`;
+const hp = (c, p, sizes, cls = "", eager = false) => `<div class="hph ${cls}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[Math.min(1, p.widths.length - 1)])}" srcset="${srcset(c, p)}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.title)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 const settings = p => [p.focal, p.aperture, p.shutter, p.iso && `ISO${p.iso}`].filter(Boolean).join(" &nbsp;");
 
 function coverStory(c, k = 0) {
-  // one Volume = one cover photo + its J-card. Photo, title and Open all open the Volume; each line of the contact sheet opens that frame.
-  const ps0 = c.photos.filter(p => !isPhone(p)).length ? c.photos.filter(p => !isPhone(p)) : c.photos;
-  const bg = ps0.find(p => p.cover && ar(p) >= 1.2) || ps0.find(p => p.hero && ar(p) >= 1.25) || ps0.find(p => ar(p) >= 1.25) || ps0[0];
-  const ps = tapeOrder(c);
+  // one Volume = a cover photo (shuffled on every visit from its five "pick" frames) + one photo per side + Open.
+  const ps = tapeOrder(c), cover0 = ps[0];
+  const picks = ps.filter(p => p.pick).length ? ps.filter(p => p.pick) : [cover0];
+  const variant = p => `${hp(c, p, "(min-width: 900px) 64vw, 100vw", "big", k === 0)}<span class="cov-cap"><b>${PT(c, p, "title")}</b>${p.location ? `<span>◉ ${PT(c, p, "location")}</span>` : ""}<span class="cs">${settings(p)}</span></span>`;
+  const sideTile = key => {
+    const xs = ps.filter(p => sideOf(p) === key); if (!xs.length) return "";
+    const p = xs.find(q => q.hero && !q.pick) || xs.find(q => !q.pick) || xs[0];
+    return `<a class="side-t s-${key}" href="/${c.slug}#side-${key}">${hp(c, p, "(min-width: 900px) 28vw, 50vw")}<span class="st-l"><b>${sideName(key)}</b><small>${xs.length} ${U("frames", "frames")}</small></span></a>`;
+  };
   return `
 <section class="cov way${k % 2}" id="issue-${pad(c.issue)}">
   <div class="cov-art">
     <span class="tag-issue">${U("volume", "Volume")} ${vol(c.issue)}</span>
     <h2 class="cov-title" style="view-transition-name:vt-t-${c.slug}"><a href="/${c.slug}">${CT(c, "name")}</a></h2>
-    <a class="cov-photo" href="/${c.slug}" aria-label="${esc(c.name)}"${bg === ps[0] ? ` style="view-transition-name:vt-ph-${c.slug}"` : ""}>${hp(c, bg, "(min-width: 900px) 64vw, 100vw", "big")}<span class="cov-cap"><b>${PT(c, bg, "title")}</b>${bg.location ? `<span>◉ ${PT(c, bg, "location")}</span>` : ""}<span class="cs">${settings(bg)}</span></span></a>
+    <a class="cov-photo" href="/${c.slug}" aria-label="${esc(c.name)}">${picks.map(p => `<template${p === cover0 ? ` data-vt="vt-ph-${c.slug}"` : ""}>${variant(p)}</template>`).join("")}<noscript>${variant(picks[0])}</noscript></a>
+    <script>(function(a){var t=a.querySelectorAll("template"),x=t[Math.random()*t.length|0];a.prepend(x.content.cloneNode(true));if(x.dataset.vt)a.style.viewTransitionName=x.dataset.vt})(document.currentScript.previousElementSibling)</script>
     ${c.intro ? `<p class="cov-deck"><span>${CT(c, "intro")}</span></p>` : ""}
   </div>
   <div class="cov-tape">
-    ${jcard(c, ps, `/${c.slug}`)}
+    <div class="sides">${sideTile("a")}${sideTile("b")}</div>
     <a class="play" href="/${c.slug}">${U("open", "Open")} ${U("volume", "Volume")} ${vol(c.issue)} ▸</a>
   </div>
 </section>`;

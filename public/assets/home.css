@@ -362,3 +362,16 @@ html.js .unravel:not(.open) .what-body{display:none}
 .to-toc{display:inline-block;margin-top:var(--s3);font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:inherit;opacity:.65;padding:4px 0}
 .to-toc:hover{opacity:1;text-decoration:underline}
 [data-step]:focus{outline:none}
+/* one photo per side instead of a list */
+.sides{display:flex;flex-direction:column;gap:var(--s4)}
+.side-t{position:relative;display:block;border:var(--rule);box-shadow:8px 8px 0 var(--blk);text-decoration:none;transition:transform .15s,box-shadow .15s;overflow:hidden}
+.side-t:nth-child(1){transform:rotate(1.2deg)}.side-t:nth-child(2){transform:rotate(-1deg)}
+.side-t:hover{transform:translate(-3px,-3px) rotate(0);box-shadow:11px 11px 0 var(--blk)}
+.side-t .hph{aspect-ratio:4/3 !important}
+.st-l{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);padding:var(--s2) var(--s3);background:var(--acid);border-top:var(--rule);color:var(--blk)}
+.side-t.s-b .st-l{background:var(--pink)}
+.st-l b{font:400 clamp(24px,2.2vw,34px)/1 var(--f-hero);text-transform:uppercase}
+.st-l b em{font:italic 500 .6em/1 var(--f-ed);text-transform:none;margin-left:.3em}
+.st-l small{font:600 13px/1 var(--f-head);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+@media (max-width:1199px){.sides{flex-direction:row}.side-t{flex:1}}
+@media (max-width:767px){.st-l{flex-direction:column;gap:2px}.st-l b{font-size:22px}}
