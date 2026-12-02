@@ -331,6 +331,7 @@ function syncCtry() { // back issues are months: each photo can belong to a diff
   const food = isFoodTarget(), on = isBackTarget() || food, v = $("#country").value, base = v === "__new" ? countries.find(() => false) : countries.find(c => c.slug === v);
   const month = v === "__new" ? $("#newMonth").value : base?.month;
   $("#ctryList").innerHTML = [...new Set(countries.filter(c => food ? c.series !== "food" : c.series === "back" && c.month === month).map(c => c.name))].map(n => `<option value="${esc(n)}">`).join("");
+  document.querySelectorAll('.card [data-k="location"]').forEach(i => i.placeholder = food ? "Where you ate it: restaurant, city" : "");
   document.querySelectorAll(".card .ctry").forEach(l => { l.hidden = !on; l.querySelector("input").placeholder = food ? "Country of the dish" : v === "__new" ? ($("#newName").value || "Country") : (base?.name || "Country"); });
 }
 ["#country", "#newSeries", "#newMonth", "#newName"].forEach(id => $(id).addEventListener("input", syncCtry));
