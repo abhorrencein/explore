@@ -245,3 +245,15 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 .resume p:first-child{font:italic 400 clamp(20px,1.8vw,24px)/1.3 var(--f-ed)}
 .what-body p:first-child{font:italic 400 clamp(22px,2vw,26px)/1.3 var(--f-ed)}
 @media (max-width:1100px){.what-body{grid-column:1/-1}.what-body .artdept{margin:var(--s5) calc(-1 * var(--s4))}}
+
+/* editor's picture — pinned, yellow-border homage */
+.mag .pinned{position:relative;margin:var(--s3) 0 var(--s2);transform:rotate(-2deg);color:var(--blk)}
+.mag .pinned a{display:block;background:var(--pap);border:3px solid var(--blk);box-shadow:8px 8px 0 var(--blk);padding:10px}
+.mag .pinned .ybox{display:block;border:14px solid #FFCE00;outline:2px solid var(--blk)}
+.mag .pinned img{display:block;width:100%;height:auto}
+.mag .pinned .tape{position:absolute;top:-14px;left:50%;width:96px;height:28px;transform:translateX(-50%) rotate(3deg);background:rgba(247,243,233,.7);border:1px solid rgba(17,17,17,.15);z-index:2}
+.mag .pinned .stamp-s{position:absolute;top:18px;right:-12px;background:var(--verm);color:var(--pap);font:700 12px/1 var(--f-head);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border:2px solid var(--blk);transform:rotate(6deg)}
+.mag .pinned figcaption{margin-top:var(--s3);font:italic 400 17px/1.3 var(--f-ed);color:var(--pap)}
+@media (max-width:1100px){.mag .pinned{flex:0 1 300px}}
+@media (max-width:640px){.mag .pinned{flex-basis:100%;max-width:340px;margin-inline:auto}}
+@media (max-width:640px){.mag .about .side{flex-direction:column;flex-wrap:nowrap}.mag .pinned{width:88%;flex:none}}

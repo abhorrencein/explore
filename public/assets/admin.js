@@ -402,7 +402,23 @@ async function loadSite() {
   $("#hIntroT").value = CFG.introTitle || ""; $("#hIntro").value = CFG.intro || ""; $("#hSideT").value = CFG.sidebarTitle || ""; $("#hSide").value = CFG.sidebar || "";
   $("#hBio").value = CFG.bio || ""; $("#hSpot").value = CFG.spotify || ""; $("#hYt").value = CFG.youtube || ""; $("#hSpotL").value = CFG.spotifyLabel || ""; $("#hYtL").value = CFG.youtubeLabel || ""; $("#hLinks").value = (CFG.links || []).map(l => `${l.label} | ${l.url}`).join("\n");
   $("#hPrev").innerHTML = md(CFG.bio);
+  PIC = { file: null, remove: false }; $("#hPic").value = ""; $("#hPicCap").value = CFG.editorPic?.caption || ""; showPic();
 }
+let PIC = { file: null, remove: false };
+function showPic() {
+  const im = $("#hPicPrev"), ep = CFG?.editorPic;
+  if (PIC.file) { im.src = URL.createObjectURL(PIC.file); im.hidden = false; }
+  else if (ep && !PIC.remove) { im.src = ep.src.replace("{w}", ep.widths[0]); im.hidden = false; }
+  else im.hidden = true;
+  $("#hPicDel").hidden = im.hidden;
+}
+$("#hPic").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (/heic|heif/i.test(f.type + f.name)) { alert("HEIC can't be read in the browser — export as JPEG first."); e.target.value = ""; return; }
+  PIC = { file: f, remove: false }; markDirty(); showPic();
+});
+$("#hPicDel").onclick = () => { PIC = { file: null, remove: true }; $("#hPic").value = ""; markDirty(); showPic(); };
+$("#hPicCap").addEventListener("input", markDirty);
 ["hName", "hAuthor", "hTag", "hBio", "hLinks", "hSpot", "hYt", "hSpotL", "hYtL", "hIntroT", "hIntro", "hSideT", "hSide"].forEach(id => $("#" + id).addEventListener("input", () => { markDirty(); if (id === "hBio") $("#hPrev").innerHTML = md($("#hBio").value); }));
 $("#hSave").onclick = async () => {
   const logEl = $("#hLog"); logEl.hidden = false; logEl.innerHTML = ""; const log = m => { logEl.innerHTML += m + "\n"; };
@@ -410,7 +426,20 @@ $("#hSave").onclick = async () => {
     const fresh = JSON.parse(await readFile("site.config.json") || "{}"); // keep keys this form doesn't touch
     Object.assign(fresh, { siteName: $("#hName").value.trim() || fresh.siteName, author: $("#hAuthor").value.trim(), tagline: $("#hTag").value.trim(), bio: $("#hBio").value.trim(), introTitle: $("#hIntroT").value.trim(), intro: $("#hIntro").value.trim(), sidebarTitle: $("#hSideT").value.trim(), sidebar: $("#hSide").value.trim(), spotify: $("#hSpot").value.trim(), youtube: $("#hYt").value.trim(), spotifyLabel: $("#hSpotL").value.trim(), youtubeLabel: $("#hYtL").value.trim(),
       links: $("#hLinks").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(([a, b]) => a && /^https?:\/\//.test(b || "")).map(([label, url]) => ({ label, url })) });
-    const sha = await commit([{ path: "site.config.json", blob: new Blob([JSON.stringify(fresh, null, 2) + "\n"]) }], [], "Homepage: update bio & details", log);
+    const files = [], dels = [], old = fresh.editorPic;
+    const oldPaths = old ? old.widths.map(w => "public" + old.src.replace("{w}", w)) : [];
+    if (PIC.file) {
+      log("  developing editor's picture…");
+      const im = await processImage(PIC.file), v = Date.now().toString(36);
+      const src = `/img/home/editor-${v}-{w}.${im.ext}`;
+      im.outs.forEach(o => files.push({ path: "public" + src.replace("{w}", o.w), blob: o.blob }));
+      fresh.editorPic = { src, widths: im.widths, w: im.w, h: im.h, color: im.color, lqip: im.lqip };
+      dels.push(...oldPaths);
+    } else if (PIC.remove) { delete fresh.editorPic; dels.push(...oldPaths); }
+    if (fresh.editorPic) fresh.editorPic.caption = $("#hPicCap").value.trim();
+    files.push({ path: "site.config.json", blob: new Blob([JSON.stringify(fresh, null, 2) + "\n"]) });
+    const sha = await commit(files, dels, "Homepage: update bio & details", log);
+    CFG = fresh; PIC = { file: null, remove: false }; $("#hPic").value = ""; showPic();
     dirty = false; log("✓ saved"); await waitLive("/", sha, log);
   } catch (e) { log("✗ " + e.message); }
 };

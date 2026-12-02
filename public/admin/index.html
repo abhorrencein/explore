@@ -74,6 +74,13 @@
         <textarea id="hSide" rows="8"></textarea></label>
       <label>Editor's note (bio) — blank line = new paragraph · *italic* · **bold** · [link](https://…)
         <textarea id="hBio" rows="9" placeholder="Who you are, why you shoot, what this diary is."></textarea></label>
+      <div class="picbox">
+        <span class="note">Editor's picture — pinned beside the note in a yellow-border frame (an old issue, you as a kid with one, anything)</span>
+        <img id="hPicPrev" alt="" hidden>
+        <label>Image <input id="hPic" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label>Caption <input id="hPicCap" placeholder="Where it started."></label>
+        <button id="hPicDel" type="button" class="ghost" hidden>Remove picture</button>
+      </div>
       <label>Spotify — paste a song / album / playlist link (shown as “Travel soundtrack”)
         <input id="hSpot" placeholder="https://open.spotify.com/track/…"></label>
       <label>YouTube — a video to embed on the homepage <input id="hYt" placeholder="https://youtu.be/…"></label>
