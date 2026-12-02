@@ -1,7 +1,7 @@
 // Generates public/index.html and public/<country>/index.html from content/*.json
 import fs from "node:fs/promises";
 import path from "node:path";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import sharp from "sharp";
 import { cfg, HI, loadCountries, esc, pad, ORIG, vivid, md, spotifyEmbed, youtubeEmbed } from "./lib.mjs";
 
@@ -356,6 +356,33 @@ ${F.intro ? `<section class="what" id="what">
       }).join("");
       return `<section data-step class="seg s${i + 1}${used.length ? " has-" + used.join(" has-") : ""}"><p class="seg-n">${pad(i + 1)}</p><h3>${L(esc(h.trim()), hh && esc(hh.trim()))}</h3>${body}</section>`;
     }).join("")}</div>`;
+  })()}
+  ${(() => { // "It took all this": stats.json (git history, refreshed by scripts/stats.mjs) + live counts from content and code
+    if (!existsSync("stats.json")) return "";
+    const st = JSON.parse(readFileSync("stats.json", "utf8")), n = x => Number(x).toLocaleString("en-IN");
+    const all = countries.flatMap(c => c.photos), nikon = all.filter(p => !isPhone(p)).length, phone = all.length - nikon;
+    const gb = all.reduce((a, p) => a + (p.bytes || 0), 0) / 1e9;
+    const code = ["scripts/build.mjs", "scripts/lib.mjs", "public/assets/site.js", "public/assets/admin.js", "public/assets/site.css", "public/assets/home.css", "public/assets/issue.css", "public/assets/admin.css", "public/admin/index.html"]
+      .filter(f => existsSync(f)).reduce((a, f) => a + readFileSync(f, "utf8").split("\n").length, 0);
+    const when = new Date(st.updated).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+    const tiles = [
+      [st.hours, "hours of work", "घंटे की मेहनत", st.days === 1 ? "in one very long day" : `across ${st.days} days`, st.days === 1 ? "एक बहुत लंबे दिन में" : `${st.days} दिनों में`],
+      [n(st.commits), "commits", "कमिट", `${st.byClaude} by Claude, ${st.byYou} by R.`, `${st.byClaude} Claude के, ${st.byYou} R. के`],
+      [n(st.deploys), "deployments", "डिप्लॉयमेंट", "every push went live", "हर पुश सीधा लाइव"],
+      [n(st.linesAdded), "lines written", "लाइनें लिखी गईं", `${n(st.linesDeleted)} deleted; the deleting was the good part`, `${n(st.linesDeleted)} मिटाई गईं; असली मज़ा मिटाने में था`],
+      [st.redesigns, "redesigns", "बार नया रूप", "beige was never one of them", "बेज रंग एक बार भी नहीं"],
+      [st.binned, "features built, then binned", "फ़ीचर बने, फिर कूड़ेदान", "RIP Cliff Notes", "क्लिफ़ नोट्स को श्रद्धांजलि"],
+      [nikon, "Nikon frames", "Nikon तस्वीरें", `+ ${phone} phone frames in the bottom drawer`, `+ ${phone} फ़ोन वाली, सबसे नीचे की दराज़ में`],
+      [gb.toFixed(2) + " GB", "of full-res originals", "असली साइज़ की तस्वीरें", "untouched, zoomable to 1:1", "बिना छेड़छाड़, 1:1 तक ज़ूम"],
+      [n(code), "lines of code today", "लाइनें कोड, आज की तारीख़ में", "after the janitor came through", "सफ़ाई वाले के आने के बाद"],
+      [2, "languages", "भाषाएँ", "+ 1 moustached mascot", "+ 1 मूँछों वाला शुभंकर"],
+    ];
+    return `<section class="tally" data-step>
+    <p class="tk">${U("tally_k", "The making of")}</p>
+    <h3>${U("tally_h", "It took all this")}</h3>
+    <ul>${tiles.map(([v, l, lh, s, sh]) => `<li><b>${esc(String(v))}</b><span>${L(esc(l), esc(lh))}</span><small>${L(esc(s), esc(sh))}</small></li>`).join("")}</ul>
+    <p class="tu">${U("tally_u", "Last updated")} ${esc(when)} IST</p>
+  </section>`;
   })()}
   ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
   ${F.versions?.length ? `<div class="colophon" data-step>
