@@ -58,22 +58,31 @@ const cap = p => `<figcaption>
 </figcaption>`;
 
 // Pack photos into rows of 2–3 (never 1), by aspect ratio
-function rows(photos, target = 2.6) {
+function rows(photos, target = 3.3) {
   const out = []; let row = [];
   for (const p of photos) {
     row.push(p);
     const sum = row.reduce((s, q) => s + ar(q), 0);
-    if ((sum >= target && row.length >= 2) || row.length === 3) { out.push(row); row = []; }
+    if ((sum >= target && row.length >= 2) || row.length === 4) { out.push(row); row = []; }
   }
   if (row.length) out.length && row.length === 1 ? out.at(-1).push(...row) : out.push(row);
   return out;
 }
 
-const renderRow = (c, row, i) => {
+const renderRow = (c, row, i, numOf) => {
   const sum = row.reduce((s, p) => s + ar(p), 0);
-  const lead = [...row].sort((a, b) => sat(b.color || "#000") - sat(a.color || "#000"))[0];
-  return `<div class="band" style="--bg:${band(lead, i)}"><section class="row r${i % 3}" style="--sum:${sum.toFixed(3)}">${row.map(p =>
-    `<figure id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}">${pic(c, p, `(min-width: 760px) ${Math.round(100 * ar(p) / sum)}vw, 100vw`)}${cap(p)}</figure>`).join("")}</section></div>`;
+  return `<section class="row r${i % 3}" style="--sum:${sum.toFixed(3)}">${row.map(p =>
+    `<figure id="${esc(p.id)}" class="${ar(p) > 1.25 ? "land" : ""}" style="--ar:${ar(p).toFixed(4)}"><span class="no">${pad(numOf.get(p.id))}</span>${pic(c, p, `(min-width: 760px) ${Math.round(100 * ar(p) / sum)}vw, 50vw`)}${cap(p)}</figure>`).join("")}</section>`;
+};
+// two rows per colour band
+const renderBands = (c, rs, numOf) => {
+  let out = "";
+  for (let i = 0; i < rs.length; i += 2) {
+    const pair = rs.slice(i, i + 2), all = pair.flat();
+    const lead = [...all].sort((a, b) => sat(b.color || "#000") - sat(a.color || "#000"))[0];
+    out += `<div class="band" style="--bg:${band(lead, i / 2 + 1)}">${pair.map((r, k) => renderRow(c, r, i + k, numOf)).join("")}</div>\n`;
+  }
+  return out;
 };
 
 const head = ({ title, desc, og }) => `<!doctype html>
@@ -93,7 +102,7 @@ const lightbox = `<div class="lb" hidden>
   <div class="lb-top"><span class="lb-n"></span><div class="lb-btns">
     <button data-a="full">Full resolution</button><button data-a="prev" aria-label="Previous">←</button><button data-a="next" aria-label="Next">→</button><button data-a="close" aria-label="Close">✕</button>
   </div></div>
-  <div class="lb-stage"><img alt=""><span class="lb-load"></span></div>
+  <div class="lb-stage"><img alt="" draggable="false"><span class="lb-load"></span></div>
   <div class="lb-cap"></div>
 </div>`;
 
@@ -105,8 +114,8 @@ for (const [ci, c] of countries.entries()) {
   if (ci0 > 0) ordered.unshift(...ordered.splice(ci0, 1));
   const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
   const [cover, ...rest] = ordered;
-  const teaser = rest.slice(0, 4);
-  const story = rows(rest).map((r, i) => renderRow(c, r, i)).join("\n");
+  const teaser = rest.slice(0, 6);
+  const story = renderBands(c, rows(rest), numOf);
   const next = countries[(ci + 1) % countries.length];
   const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, tech: tech(p),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
