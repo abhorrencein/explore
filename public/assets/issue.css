@@ -214,3 +214,6 @@ html[data-lang=hi] .cname [lang=hi]{font-size:1.18em}
 .s-x{background:#111;color:#F7F3E9;padding-top:min(40vh,22rem)}
 .s-x .hush{font:italic 400 clamp(1.1rem,2vw,1.6rem)/1 var(--serif);opacity:.5;margin-bottom:min(20vh,10rem)}
 .s-x b{color:#F4EF32}
+/* Field Report stamp: beat the generic "figcaption > *" rule so it sits on the seam on desktop and gets its own line on phones */
+.tile.feature.f-a figcaption .fstamp{position:absolute}
+@media (max-width:767px){.tile.feature.f-a figcaption .fstamp{position:static;left:auto;top:auto;margin:-4px 0 2px}}
