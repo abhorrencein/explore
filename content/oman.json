@@ -1,0 +1,63 @@
+{
+  "name": "Oman",
+  "folder": "Oman",
+  "slug": "oman",
+  "issue": 2,
+  "intro": "",
+  "photos": [
+    {
+      "id": "gb-swimmer-evening",
+      "file": "GB Swimmer evening.jpg",
+      "title": "GB Swimmer evening",
+      "caption": "",
+      "location": "",
+      "note": "",
+      "hero": true,
+      "camera": "NIKON Z5_2",
+      "lens": "NIKKOR Z 24-200mm f/4-6.3 VR",
+      "focal": "200mm",
+      "aperture": "ƒ/6.3",
+      "shutter": "1/160",
+      "iso": 8000,
+      "coords": null,
+      "w": 4032,
+      "h": 4032,
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
+      "ext": "webp",
+      "color": "#262936",
+      "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYABgAPsVQo0unpKMhsAwA8BiJZwDJECHftOiKMUqLJnNkAAD+4t+58wnguRMZ8udw5IhwK67WIy681KoB/TJGgPj3SxGzpF+e0rdeQF8t651PYAA=",
+      "bytes": 19229270
+    },
+    {
+      "id": "fishermen-ghubhrah-beach",
+      "file": "Fishermen Ghubhrah Beach.jpg",
+      "title": "Fishermen Ghubhrah Beach",
+      "caption": "",
+      "location": "",
+      "note": "",
+      "camera": "NIKON Z5_2",
+      "lens": "NIKKOR Z 24-200mm f/4-6.3 VR",
+      "focal": "92mm",
+      "aperture": "ƒ/6.3",
+      "shutter": "1/100",
+      "iso": 8000,
+      "coords": null,
+      "w": 5376,
+      "h": 4032,
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
+      "ext": "webp",
+      "color": "#172831",
+      "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoYABIAPtFgqU+oJaOjKAgBABoJZwDOOBZmGzt174AA/vACz6+dNgXfGLuT5E1yO1B4IlzpaC7vWKF66SZzGoyAAAA=",
+      "bytes": 15264023
+    }
+  ],
+  "color": "#1E3FA6"
+}
