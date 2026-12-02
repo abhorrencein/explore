@@ -72,8 +72,8 @@
       "a cartoon map of everywhere so far on the home page, and a fold-out map in every Volume with numbered stickers for each place."
     ],
     [
-      "Field Rations",
-      "a new culinary section: one national dish (or near enough) per country, phone-shot and untouched, at /food."
+      "Foods from Around the World",
+      "a new culinary section at /food: whatever we've eaten so far, phone-shot and untouched, filed by country."
     ],
     [
       "About",
@@ -153,5 +153,5 @@
       "No analytics, no cookies, no trackers, no database, no CMS, no login for visitors, no AI running on the site, no API keys."
     ]
   ],
-  "foodIntro": "Every country gets one plate: the national dish, or the nearest thing we could find, honestly ordered and mostly finished.\n\nThese are **phone photos**, shot at the table before the first bite (usually), untouched and straight off the camera roll. The lighting is whatever the restaurant had. The Nikon was not consulted; it was busy being precious.\n\nNo ratings, no stars, no \"hidden gem\". Just what a country is proud to put on a plate, and proof we ate it."
+  "foodIntro": "Not a food blog. Just whatever we've eaten around the world so far: street snacks, national dishes, the odd regret, filed by country.\n\nThese are **phone photos**, shot at the table before the first bite (usually), untouched and straight off the camera roll. The lighting is whatever the restaurant had. The Nikon was not consulted; it was busy being precious.\n\nNo ratings, no stars, no \"hidden gem\". Just what was on the plate, and proof we ate it."
 }

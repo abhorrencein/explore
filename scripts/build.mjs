@@ -18,7 +18,7 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 const monthOf = c => { const m = /^(\d{4})-(\d{2})/.exec(c.month || ""); return m ? `${MON[+m[2] - 1]} ${m[1]}` : ""; };
 const short = c => isBack(c) ? (monthOf(c) || `B${pad(c.issue)}`) : `${U("vol", "Vol.")} ${vol(c.issue)}`;
 const label = c => isBack(c) ? `Back Issue · ${monthOf(c) || `B${pad(c.issue)}`}` : `${U("volume", "Volume")} ${vol(c.issue)}`;
-const isFood = c => c.series === "food", food = countries.find(isFood) || { slug: "food", name: "Field Rations", folder: "Field Rations", photos: [] };
+const isFood = c => c.series === "food", food = countries.find(isFood) || { slug: "food", name: "Foods from Around the World", folder: "Foods from Around the World", photos: [] };
 const mainIssues = countries.filter(c => !isBack(c) && !isFood(c)), backIssues = countries.filter(isBack).sort((a, b) => (a.month || "").localeCompare(b.month || "") || a.issue - b.issue);
 
 // ---------- static assets ----------
@@ -297,19 +297,19 @@ ${lightbox()}
 ${foot}<script src="/assets/site.js?v=${V}" defer></script></body></html>`);
 }
 
-// ---------- Field Rations: the food shelf. One plate per country, all phone, untouched; grouped by country of the dish ----------
+// ---------- Foods from Around the World: the food shelf. Whatever we ate, all phone, untouched; grouped by country ----------
 {
   const order = [...mainIssues, ...backIssues].map(c => c.name);
   const byC = uniq(food.photos.map(p => p.country || "Somewhere")).sort((a, b) => ((order.indexOf(a) + 1) || 99) - ((order.indexOf(b) + 1) || 99));
   const flat = byC.flatMap(n => food.photos.filter(p => (p.country || "Somewhere") === n));
   const data = flat.map((p, i) => ({ id: p.id, n: i + 1, lq: p.lqip, title: p.title, caption: p.caption, location: [p.location, p.country].filter(Boolean).join(", "), hi: hp_(food, p), tech: [phoneLine(p), tech(p)].filter(Boolean).join("  ·  "), src: largest(food, p), full: fullUrl(food, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
   const ctryHi = n => { const c = countries.find(x => x.name === n && !isFood(x)); return c ? CT(c, "name") : esc(n); };
-  const html = `${head({ title: `Field Rations — ${cfg.siteName}`, desc: "A culinary journey: one national dish (or near enough) per country, shot on the phone.", og: "" })}
+  const html = `${head({ title: `Foods from Around the World — ${cfg.siteName}`, desc: "A culinary journey: whatever we have eaten around the world so far, shot on the phone.", og: "" })}
 <body class="foodpage">
-${topbar(U("food_h", "Field Rations"))}
+${topbar(U("food_h", "Foods from Around the World"))}
 <header class="fr-head">
   <p class="fr-k">${U("food_k", "New: a culinary journey")}</p>
-  <h1>${U("food_h", "Field Rations")}</h1>
+  <h1>${U("food_h", "Foods from Around the World")}</h1>
   <div class="fr-intro">${LB(md(cfg.foodIntro || ""), SITE("foodIntro") && md(SITE("foodIntro")))}</div>
 </header>
 <main class="fr-list">
@@ -391,7 +391,7 @@ const home0 = `${homeHead}
 ${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Nothing developed yet.</p>`}
 </div>
 ${(() => { const svg = regionMap(mainIssues, backIssues); return svg ? `<section class="mapsec" id="map"><h2 class="sec">${U("map_h", "The map")}<span>.</span></h2><p class="map-s">${U("map_s", "Everywhere so far, roughly. Yellow: the Volumes, click to go. Pencil hatching: been there before the Nikon. Not to scale, barely to anything.")}</p>${svg}</section>` : ""; })()}
-<section class="food-tease"><a href="/food"><span class="ft-k">${U("food_k", "New: a culinary journey")}</span><b>${U("food_h", "Field Rations")}</b><span class="ft-s">${food.photos.length ? `${uniq(food.photos.map(p => p.country)).length} ${U("food_n", "countries, one plate each, all shot on the phone")}` : U("food_soon", "One plate per country, shot on the phone. The kitchen's warming up.")} ▸</span></a>${food.photos.slice(0, 4).map(p => hp(food, p, "15vw")).join("")}</section>
+<section class="food-tease"><a href="/food"><span class="ft-k">${U("food_k", "New: a culinary journey")}</span><b>${U("food_h", "Foods from Around the World")}</b><span class="ft-s">${food.photos.length ? `${food.photos.length} ${U("food_n", "plates")} · ${uniq(food.photos.map(p => p.country)).length} ${U("food_c", "countries")} · ${U("food_ph", "all shot on the phone")}` : U("food_soon", "Whatever we ate, wherever we were, shot on the phone. The kitchen's warming up.")} ▸</span></a>${food.photos.slice(0, 4).map(p => hp(food, p, "15vw")).join("")}</section>
 <section class="issues next-up"><div class="iss next"><span class="no">${U("vol", "Vol.")} ${vol((mainIssues.at(-1)?.issue || 0) + 1)}</span><b>${U("darkroom", "In the darkroom")}</b><small>${U("next_volume", "Next volume developing")}</small></div></section>
 
 <div class="unravel" id="intro">
