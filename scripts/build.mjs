@@ -20,7 +20,7 @@ const monthOf = c => { const m = /^(\d{4})-(\d{2})/.exec(c.month || ""); return 
 const short = c => isBack(c) ? (monthOf(c) || `B${pad(c.issue)}`) : `${U("vol", "Vol.")} ${vol(c.issue)}`;
 const label = c => isBack(c) ? `Back Issue · ${monthOf(c) || `B${pad(c.issue)}`}` : `${U("volume", "Volume")} ${vol(c.issue)}`;
 const isFood = c => c.series === "food", food0 = countries.find(isFood) || { slug: "food", name: "Foods from Around the World", folder: "Foods from Around the World", photos: [] };
-const food = { ...food0, photos: food0.photos.filter(p => p.reviewed) }; // a dish appears once it's identified: never a filename as a title
+const food = { ...food0, photos: food0.photos.filter(p => p.reviewed && !p.dup) }; // a dish appears once it's identified: never a filename as a title
 const mainIssues = countries.filter(c => !isBack(c) && !isFood(c)), backIssues = countries.filter(isBack).sort((a, b) => (a.month || "").localeCompare(b.month || "") || a.issue - b.issue);
 
 // ---------- static assets ----------
@@ -306,6 +306,7 @@ ${foot}<script src="/assets/site.js?v=${V}" defer></script></body></html>`);
   const byC = uniq(flat.map(p => p.country || "Somewhere"));
   const data = flat.map((p, i) => ({ id: p.id, n: i + 1, lq: p.lqip, title: p.title, caption: p.caption, location: [p.origin && `Origin: ${p.origin}`, p.location ? `Had at ${[p.location, p.country].filter(Boolean).join(", ")}` : `Had somewhere in ${p.country || "the world"}`].filter(Boolean).join("  ·  "), hi: { ...hp_(food, p), location: [hp_(food, p).origin && `मूल: ${hp_(food, p).origin}`, `खाया: ${hp_(food, p).location || hiName(p.country) + " में कहीं"}`].filter(Boolean).join("  ·  ") }, tech: "", src: largest(food, p), full: fullUrl(food, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
   // "Had at Venue, City (Country)" or "Had somewhere in Country"
+  const COURSES = [["starter", "Starters & Snacks", "शुरुआत और चखना"], ["main", "Mains", "मुख्य पकवान"], ["sweet", "Sweets", "मिठाइयाँ"], ["drink", "Drinks", "पेय"]];
   const hadAt = p => p.location ? L(`at ${esc(p.location)}${p.country && !p.location.includes(p.country) ? `, ${esc(p.country)}` : ""}`, `${hp_(food, p).location ? esc(hp_(food, p).location) : esc(p.location)}${p.country && !p.location.includes(p.country) ? `, ${esc(hiName(p.country))}` : ""} में`)
     : L(`somewhere in ${esc(p.country || "the world")}`, `${esc(hiName(p.country) || "दुनिया")} में कहीं`);
   const ctryHi = n => { const c = countries.find(x => x.name === n && !isFood(x)); return c ? CT(c, "name") : L(esc(n), HI.ui?.[`fc_${n}`] && esc(HI.ui[`fc_${n}`])); };
@@ -318,8 +319,9 @@ ${topbar(U("food_h", "Foods from Around the World"))}
   <details class="fr-about"><summary>${U("food_what", "What is this?")}</summary>${LB(md(cfg.foodIntro || ""), SITE("foodIntro") && md(SITE("foodIntro")))}</details>
   ${byC.length > 1 ? `<nav class="fr-filter" aria-label="Filter by country"><button type="button" data-c="" aria-pressed="true">${U("food_all", "All")}</button>${byC.map(n => `<button type="button" data-c="${esc(n)}">${ctryHi(n)}</button>`).join("")}</nav>` : ""}
 </header>
-<main class="fr-wall">
-${flat.length ? flat.map(p => `<figure class="fr-d" data-c="${esc(p.country || "")}">${pic(food, p, "(min-width:1200px) 25vw, (min-width:768px) 33vw, 50vw")}<figcaption><b>${PT(food, p, "title")}</b>${p.origin ? `<small class="og">${U("origin", "Origin")}: ${PT(food, p, "origin")}</small>` : ""}<small>${U("had_in", "Had")} ${hadAt(p)}</small></figcaption></figure>`).join("\n")
+<main class="fr-menu">
+${flat.length ? COURSES.filter(([k]) => flat.some(p => (p.course || "main") === k)).map(([k, en, hi]) => `<section class="fr-course" id="${k}"><h2><span>${L(en, hi)}</span><i>${flat.filter(p => (p.course || "main") === k).length}</i></h2><div class="fr-wall">
+${flat.filter(p => (p.course || "main") === k).map(p => `<figure class="fr-d" data-c="${esc(p.country || "")}">${pic(food, p, "(min-width:1200px) 25vw, (min-width:768px) 33vw, 50vw")}<figcaption><b>${PT(food, p, "title")}</b>${p.origin ? `<small class="og">${U("origin", "Origin")}: ${PT(food, p, "origin")}</small>` : ""}<small>${U("had_in", "Had")} ${hadAt(p)}</small></figcaption></figure>`).join("\n")}</div></section>`).join("\n")
   : `<p class="fr-empty">${U("food_empty", "The kitchen's still warming up. First plates land soon.")}</p>`}
 </main>
 <a class="next" href="/">${LOGO}<span><small>${U("back_all", "Back to all issues")}</small><b>${esc(cfg.siteName)}</b></span></a>

@@ -315,3 +315,10 @@ main,.essay,.next{overflow-x:clip}
 .fr-d figcaption small{font:500 .62rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
 @media (max-width:767px){.fr-wall{columns:2;column-gap:4px;padding:4px}.fr-d{margin-bottom:4px}.fr-d figcaption{padding:1.2rem .5rem .4rem}}
 .fr-d figcaption small.og{opacity:1;color:#F4EF32}
+/* the menu: courses, diner-style */
+.fr-menu{background:#111}
+.fr-course[hidden]{display:none}
+.fr-course h2{display:flex;align-items:center;gap:1rem;padding:1.4rem var(--gut,1.4rem) .8rem;color:#F4EF32;font:400 clamp(2rem,5vw,3.6rem)/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.fr-course h2::before,.fr-course h2::after{content:"";flex:1;height:3px;background:repeating-linear-gradient(90deg,#F4EF32 0 10px,transparent 10px 16px)}
+.fr-course h2 i{font:500 .8rem/1 var(--mono);font-style:normal;color:#111;background:#F4EF32;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;order:2}
+.fr-course h2::after{order:3}

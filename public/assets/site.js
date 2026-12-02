@@ -308,4 +308,5 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
 document.querySelectorAll(".fr-filter button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".fr-filter button").forEach(x => x.setAttribute("aria-pressed", x === b));
   document.querySelectorAll(".fr-d").forEach(d => d.hidden = !!b.dataset.c && d.dataset.c !== b.dataset.c);
+  document.querySelectorAll(".fr-course").forEach(sec => sec.hidden = ![...sec.querySelectorAll(".fr-d")].some(d => !d.hidden));
 }));
