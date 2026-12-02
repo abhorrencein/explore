@@ -295,13 +295,14 @@ function renderManage() {
       <label>Where <input data-k="location" value="${esc(p.location)}"></label>
       <label class="wide">Caption <textarea data-k="caption">${esc(p.caption)}</textarea></label>
     </div>
-    <div class="acts"><button class="ghost star" aria-pressed="${!!p.cover}" title="Cover photo">★</button><button class="ghost delb" title="Delete">✕</button></div>
+    <div class="acts"><button class="ghost star" aria-pressed="${!!p.cover}" title="Cover photo">★</button><button class="ghost herob" aria-pressed="${!!p.hero}" title="Hero — gets its own spread">◆</button><button class="ghost delb" title="Delete">✕</button></div>
   </div>`).join("");
   const list = $("#mList");
   list.querySelectorAll(".mrow").forEach(row => {
     const p = () => M.photos.find(x => x.id === row.dataset.id);
     row.querySelectorAll("[data-k]").forEach(i => i.oninput = () => p()[i.dataset.k] = i.value);
     row.querySelector(".star").onclick = () => { M.photos.forEach(x => delete x.cover); p().cover = true; list.querySelectorAll(".star").forEach(s => s.setAttribute("aria-pressed", s.closest(".mrow") === row)); };
+    row.querySelector(".herob").onclick = e => { const x = p(); x.hero = !x.hero; e.currentTarget.setAttribute("aria-pressed", x.hero); };
     row.querySelector(".delb").onclick = () => { const id = row.dataset.id; deleted.has(id) ? deleted.delete(id) : deleted.add(id); row.classList.toggle("del"); };
     row.ondragstart = () => row.classList.add("dragging");
     row.ondragend = () => { row.classList.remove("dragging"); const order = [...list.children].map(r => r.dataset.id); M.photos.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); };

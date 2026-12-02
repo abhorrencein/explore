@@ -46,7 +46,7 @@
 .mrow .f{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .mrow .f .wide{grid-column:1/-1}
 .mrow .acts{display:flex;flex-direction:column;gap:.4rem}
-.mrow .star[aria-pressed=true]{background:var(--theme);color:var(--cream);border-color:var(--theme)}
+.mrow .herob[aria-pressed=true],.mrow .star[aria-pressed=true]{background:var(--theme);color:var(--cream);border-color:var(--theme)}
 .mrow.del{opacity:.35;text-decoration:line-through}
 
 @media (max-width:700px){

@@ -81,7 +81,8 @@
       "ext": "webp",
       "color": "#222d33",
       "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBQCdASoYABIAPtFQokwoJCMiMBgMAQAaCWUAwoGMsmSv4HD8a4z18vQpSiP1umjBSAAA/vMADnlrwjQDdg7/ZTTHlpShQheKyHDZAN7UVUOyFbD5MNrT2HPd6YecKjzIryCoT0j1cz+txh9m2cGLi7gfR7+1BEDZMYPXW4Cxh6VFrXSG36VfFIMTDL4uOCvvJyAZczCM9UHUif10xyfHIhSAAA==",
-      "bytes": 18619756
+      "bytes": 18619756,
+      "hero": true
     },
     {
       "id": "snooze",
@@ -107,7 +108,8 @@
       "ext": "webp",
       "color": "#39412d",
       "lqip": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAAAQBQCdASoYABQAPtFepU6oJSMiKAqpABoJQAECBc65LhX5UvSDWDxjimewH1vtSQCYAPvRwDNUv3GLRmgpkcIk/08UuEBsWegj9Hdsakc6CE/r7Dc+A8lYR2OPHgtWy5dMCEnXabbfIXDBCf24eACZB89J47wB5ZD9r/0YxSZ6wSY+fc/iwVJlAAUPci6pa23+N9NQlyNtJAjQiJSviK5mC15sa0duRozfat/22ULzn6BD4GQdrgaxQk1gyRrALosnBo2DRMcrm/blxX8bvCw9tl/VvXeaXtuuFH+LC2vvng3g7eWAE7mFEsFWPjtN3774zdMtsAA=",
-      "bytes": 18034076
+      "bytes": 18034076,
+      "hero": true
     },
     {
       "id": "baby-in-the-world",
@@ -185,7 +187,8 @@
       "ext": "webp",
       "color": "#5d543c",
       "lqip": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAACQBACdASoYABAAPtFUo0uoJKMhsAgBABoJbACdAYv+yZP2uGkgqEdNHZO3v0AA/lXSyB9uNO5bkoZunfHMhO9EoX+SxyYJFuqBmg4KMlDL+s1+lHlUv0SfYE+ekHMmxepuKF8QvxfhhztuMoh4Y9logXm3Wfst0SmTwXlxYNi+SGWCoedpNywV//zGw9XXzhdre43zyQAG7/TF09NY3Dp2XdIHNSJXZyKPr2LhL8dgT00XgsoCVoJpdl4GMYSfZQoZ1r5tbvwutrcnp97JhRqAAAA=",
-      "bytes": 22773122
+      "bytes": 22773122,
+      "hero": true
     },
     {
       "id": "gridlocked",
@@ -237,7 +240,8 @@
       "ext": "webp",
       "color": "#66635f",
       "lqip": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAABwBQCdASoYABgAPtFeqE+oJKOiKAgBABoJZQC90Yzkd5InwlNAqQi4Gp0YPwBPpNC+I4oAAP6tOr2KD4rxzi7KNoch+HTZfKL+m6vi6Fb9XLTT5Tg4I8We77IvGvhEWpG9X0/upDJaGIWV7S5xwPdIvsnkgqAVwP1t+J5i7clRmO7hcbsOfxQQwV/A6YD+Ytzp2bFG4u7wc0rJFbKTSP14n3E2hu0/eHr+kXfuM9Wd7xTACYHPmS8MK6LURugrSMtMtjZ3A+l8FD6V5BYAAA==",
-      "bytes": 13063814
+      "bytes": 13063814,
+      "hero": true
     },
     {
       "id": "butterfly",
@@ -341,7 +345,8 @@
       "ext": "webp",
       "color": "#59514e",
       "lqip": "data:image/webp;base64,UklGRmgBAABXRUJQVlA4IFwBAACQBwCdASoYACgAPtFYpE4oJKMiKrgMAQAaCWMAxPlXXEE7BIbrHAuYX1BH60YmYN7F69JKkjLYWIlUCmnp+9WXIFIZQoAA/trPjqpK/34n6u6fBduw76fWwHoJ/OIG+i+zf2ZgcLqRget1hyk6GE+I7IBNUX0pGLXq5agmxQlZ8NuPa7FQQkjRJ4Q8APhXelWIdFkv8UQSkbILJTfQbYpcF7kimbAvDSVlLoMpfJpMdIuEH5z/1cXwn4hflexlNboD+dY2W5N/JwqWSZwIdRMvyzzalPi9vpAKFgAXPNgrPEo3D2CFEm/FpYsfkOCWydFkgqBCtOagf1MM/bUA4GOzbslE/9U5vNepzSajhC11wNQjk5QJngj2drIqxdmfmml0pglBkyaXeKd96pYUa7b93cN5tibYVZ0hwZwnMkPPNU/iJyUdwdZrXICQHVK8pS9ZwrTOGjCfYj1WAAA=",
-      "bytes": 10147582
+      "bytes": 10147582,
+      "hero": true
     },
     {
       "id": "motorcycle-riders",

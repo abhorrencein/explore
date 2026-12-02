@@ -57,33 +57,60 @@ const cap = p => `<figcaption>
   <p class="meta">${p.location ? `<span class="loc">${esc(p.location)}</span>` : ""}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p>
 </figcaption>`;
 
-// Pack photos into rows of 2–3 (never 1), by aspect ratio
-function rows(photos, target = 3.3) {
-  const out = []; let row = [];
-  for (const p of photos) {
-    row.push(p);
-    const sum = row.reduce((s, q) => s + ar(q), 0);
-    if ((sum >= target && row.length >= 2) || row.length === 4) { out.push(row); row = []; }
+// ---------- visual-essay sequencer ----------
+// Heroes (p.hero) get their own spread; supporting frames are grouped as solo/pair/trio spreads.
+const lead = p => `<p class="cap"><b class="lead">${esc(p.title)}.</b> ${p.caption ? esc(p.caption) : ""}${p.location ? ` <span class="where">${esc(p.location)}</span>` : ""}</p>${tech(p) ? `<p class="tech">${esc(tech(p))}</p>` : ""}`;
+const fig = (c, p, sizes, cls = "") => `<figure id="${esc(p.id)}" class="${cls}" style="--ar:${ar(p).toFixed(4)}">${pic(c, p, sizes)}</figure>`;
+
+function sequence(photos) {
+  const out = []; let pend = [];
+  const flush = () => {
+    const g = pend; pend = [];
+    if (!g.length) return;
+    const sizes = g.length === 4 ? [2, 2] : g.length === 1 ? [1] : g.length === 2 ? [2] : [];
+    if (!sizes.length) { let n = g.length; while (n > 0) { const k = n === 4 ? 2 : Math.min(3, n); sizes.push(k); n -= k; } }
+    let i = 0; for (const k of sizes) { const set = g.slice(i, i + k); i += k; out.push({ type: k === 1 ? "solo" : k === 2 ? "pair" : "trio", items: set }); }
+  };
+  for (let i = 0; i < photos.length; i++) {
+    const p = photos[i];
+    if (!p.hero) { pend.push(p); continue; }
+    if (ar(p) >= 1.3) { flush(); out.push({ type: "bleed", items: [p] }); continue; }
+    let inset = null;
+    if (pend.length === 1) inset = pend.pop();
+    else { flush(); const j = photos.findIndex((q, k) => k > i && !q.hero); if (j > -1 && j === i + 1) { inset = photos[j]; i = j; } }
+    flush();
+    out.push({ type: "hero", items: inset ? [p, inset] : [p] });
   }
-  if (row.length) out.length && row.length === 1 ? out.at(-1).push(...row) : out.push(row);
+  flush();
   return out;
 }
 
-const renderRow = (c, row, i, numOf) => {
-  const sum = row.reduce((s, p) => s + ar(p), 0);
-  return `<section class="row r${i % 3}" style="--sum:${sum.toFixed(3)}">${row.map(p =>
-    `<figure id="${esc(p.id)}" class="${ar(p) > 1.25 ? "land" : ""}" style="--ar:${ar(p).toFixed(4)}"><span class="no">${pad(numOf.get(p.id))}</span>${pic(c, p, `(min-width: 760px) ${Math.round(100 * ar(p) / sum)}vw, 50vw`)}${cap(p)}</figure>`).join("")}</section>`;
-};
-// two rows per colour band
-const renderBands = (c, rs, numOf) => {
-  let out = "";
-  for (let i = 0; i < rs.length; i += 2) {
-    const pair = rs.slice(i, i + 2), all = pair.flat();
-    const lead = [...all].sort((a, b) => sat(b.color || "#000") - sat(a.color || "#000"))[0];
-    out += `<div class="band" style="--bg:${band(lead, i / 2 + 1)}">${pair.map((r, k) => renderRow(c, r, i + k, numOf)).join("")}</div>\n`;
+function renderSpread(c, sp, k, page, head) {
+  const [p, q] = sp.items, flip = (k % 2 ? "flip" : "") + (p && ar(p) < 0.95 ? " tall" : "");
+  const folio = `<span class="folio ${page % 2 ? "r" : "l"}">${page % 2 ? `${esc(head)} &nbsp; ${page}` : `${page} &nbsp; ${esc(cfg.siteName)}`}</span>`;
+  switch (sp.type) {
+    case "hero": return `<section class="spread hero ${flip}" style="--bg:${band(p, k)}">
+  ${fig(c, p, "(min-width: 900px) 62vw, 100vw", "main")}
+  <div class="col">
+    ${p.location ? `<p class="kicker">${esc(p.location)}</p>` : ""}
+    <h2>${esc(p.title)}</h2>
+    ${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}
+    ${tech(p) ? `<p class="tech">${esc(tech(p))}</p>` : ""}
+    ${q ? `<div class="inset">${fig(c, q, "(min-width: 900px) 28vw, 100vw")}${lead(q)}</div>` : ""}
+  </div>${folio}</section>`;
+    case "bleed": return `<section class="spread bleed">
+  ${fig(c, p, "100vw", "main")}
+  <div class="box"><h2>${esc(p.title)}</h2>${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></div>${folio}</section>`;
+    case "solo": return `<section class="spread solo ${flip}">
+  ${fig(c, p, "(min-width: 900px) 58vw, 100vw", "main")}
+  <div class="col"><h3>${esc(p.title)}</h3>${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}${p.location ? `<p class="kicker">${esc(p.location)}</p>` : ""}${tech(p) ? `<p class="tech">${esc(tech(p))}</p>` : ""}</div>${folio}</section>`;
+    default: { // pair / trio: equal heights, captions set in columns beneath
+      const sum = sp.items.reduce((s, x) => s + ar(x), 0);
+      return `<section class="spread ${sp.type}" style="--sum:${sum.toFixed(3)}">
+  <div class="set">${sp.items.map(x => `<div class="cell" style="--ar:${ar(x).toFixed(4)}">${fig(c, x, `(min-width: 900px) ${Math.round(100 * ar(x) / sum)}vw, 100vw`)}${lead(x)}</div>`).join("")}</div>${folio}</section>`;
+    }
   }
-  return out;
-};
+}
 
 const head = ({ title, desc, og }) => `<!doctype html>
 <html lang="en"><head>
@@ -115,7 +142,7 @@ for (const [ci, c] of countries.entries()) {
   const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
   const [cover, ...rest] = ordered;
   const teaser = rest.slice(0, 6);
-  const story = renderBands(c, rows(rest), numOf);
+  const story = sequence(rest).map((sp, k) => renderSpread(c, sp, k, k + 2, c.name)).join("\n");
   const next = countries[(ci + 1) % countries.length];
   const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, tech: tech(p),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));

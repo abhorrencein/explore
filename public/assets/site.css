@@ -1,30 +1,29 @@
-/* Individual Geographic — photo-first, 90s magazine */
+/* Individual Geographic — a 90s photo essay, on screen */
 @font-face{font-family:Garamond;src:url(/assets/fonts/garamond.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 @font-face{font-family:Garamond;src:url(/assets/fonts/garamond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
 @font-face{font-family:Jost;src:url(/assets/fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
 :root{
-  --paper:#FBFAF6; --paper-2:#ECE8DF; --ink:#151515; --soft:#6E6A62; --cream:#FBFAF6;
-  --y:#FFC800; --accent:#FFC800; --theme:#151515;
-  --gut:clamp(1rem,3.2vw,3rem); --gap:clamp(8px,1vw,14px);
-  --display:Garamond,"Adobe Garamond Pro",Georgia,serif; --serif:Garamond,Georgia,serif; --mono:Jost,"Futura","Century Gothic",sans-serif;
+  --paper:#FBF8F1; --paper-2:#ECE6DA; --ink:#141414; --soft:#6E6A62; --cream:#FBF8F1;
+  --y:#FFC800; --accent:#FFC800; --theme:#141414; --on:#FFF8EC;
+  --gut:clamp(1rem,3.5vw,3.5rem); --gap:clamp(8px,1vw,14px);
+  --display:Garamond,"Adobe Garamond Pro",Georgia,serif; --serif:Garamond,Georgia,serif; --mono:Jost,Futura,"Century Gothic",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--paper);color:var(--ink);font:400 18px/1.45 var(--serif);-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden}
 a{color:inherit}
 ::selection{background:var(--y);color:var(--ink)}
-.label,.issue,.by,.top .right,.loc,.foot,.next small,.go,.lb-top{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+.issue,.by,.top .right,.kicker,.where,.folio,.foot,.next small,.go,.lb-top{font-family:var(--mono);font-weight:500;font-size:.68rem;letter-spacing:.17em;text-transform:uppercase}
+.tech{font:400 .66rem/1.4 var(--mono);letter-spacing:.03em;opacity:.7}
 
-/* ——— logo: the half-cut frame ——— */
 .mark{display:block;color:var(--y);flex:none}
 
 /* ——— top bar ——— */
 .top,.mini{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  padding:.7rem var(--gut);background:var(--y);border-bottom:2px solid var(--ink);color:var(--ink)}
-.top .mark{color:var(--ink)}
+  padding:.65rem var(--gut);background:var(--y);color:var(--ink);border-bottom:2px solid var(--ink)}
 .top .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:500 .95rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase}
-.top .mark{height:1.6rem;width:auto}
+.top .mark{height:1.5rem;width:auto;color:var(--ink)}
 .mini .brand{font:500 1.1rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 
 /* ——— photos ——— */
@@ -34,66 +33,117 @@ a{color:inherit}
 .js .ph img.in{opacity:1}
 figure{min-width:0}
 
-/* the yellow half-frame around cover photos */
+/* ——— the half-cut frame ——— */
 .frame{position:relative;padding:clamp(10px,1.2vw,16px) 0 clamp(10px,1.2vw,16px) clamp(10px,1.2vw,16px)}
 .frame::before{content:"";position:absolute;inset:0 auto 0 0;width:58%;border:clamp(8px,1vw,14px) solid var(--y);border-right:0;pointer-events:none}
 .frame .ph{position:relative;z-index:1}
 
-/* ——— captions: the title is the star ——— */
-figcaption{padding-top:.75rem;max-width:44ch}
-figcaption h3,.cv-cap h3{font:500 clamp(1.45rem,2.1vw,2.05rem)/1.04 var(--display);letter-spacing:-.01em}
-.sub{font:italic 400 1.05rem/1.35 var(--serif);color:#3d3a35;margin-top:.3rem}
-.meta{display:flex;flex-wrap:wrap;gap:.25rem .9rem;margin-top:.55rem}
-.loc{color:var(--ink)}
-.tech{font:400 .68rem/1.4 var(--mono);color:var(--soft);letter-spacing:.02em}
-
-/* ——— cover ——— */
-.cover{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:start;
-  padding:clamp(1.5rem,3.5vw,3.5rem) var(--gut) clamp(3rem,6vw,5rem)}
-.cv-main .frame{width:min(100%,calc(74svh * var(--ar) + 16px))}
+/* ——— cover (issue opener) ——— */
+.cover{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,3.5rem);align-items:start;
+  padding:clamp(1.2rem,2.5vw,2.5rem) var(--gut) clamp(2rem,4vw,3.5rem);background:var(--bg);color:var(--on)}
+.cv-main .frame{width:min(100%,calc(76svh * var(--ar) + 16px))}
 .cv-cap{padding:.8rem 0 0 clamp(10px,1.2vw,16px)}
+.cv-cap h3{font:500 1.6rem/1.1 var(--display)}
+.cv-cap .sub{font:italic 400 1.05rem var(--serif);opacity:.85}
+.cv-cap .meta{margin-top:.3rem}
+.cv-cap .loc{font:500 .64rem var(--mono);letter-spacing:.16em;text-transform:uppercase}
 .cv-side{position:sticky;top:5rem}
-.cname{font:500 clamp(3.4rem,8.4vw,9rem)/.88 var(--display);letter-spacing:-.025em;margin:.7rem 0 1.2rem}
-.dek{font:italic 400 clamp(1.25rem,1.9vw,1.7rem)/1.3 var(--serif);max-width:28ch;margin-bottom:1.2rem}
-.by{color:var(--soft);margin-bottom:2rem}
-.inside{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem var(--gap);border-top:1px solid var(--ink);padding-top:1.2rem}
-.inside a{text-decoration:none;display:flex;flex-direction:column;gap:.45rem}
-.inside img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--paper-2);transition:opacity .2s}
-.inside a:hover img{opacity:.85}
-.inside span{font:500 1.05rem/1.15 var(--display)}
+.cover .issue{opacity:.75}
+.cname{font:500 clamp(3.6rem,9vw,9.5rem)/.86 var(--display);letter-spacing:-.025em;margin:.4rem 0 1rem}
+.cover .dek{font:italic 400 clamp(1.25rem,1.9vw,1.7rem)/1.3 var(--serif);max-width:28ch;margin-bottom:1rem}
+.by{opacity:.75;margin-bottom:1.4rem;line-height:1.7}
+.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem var(--gap);border-top:1px solid currentColor;padding-top:1rem}
+.inside a{text-decoration:none;display:flex;flex-direction:column;gap:.4rem}
+.inside img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:rgba(0,0,0,.2)}
+.inside a:hover img{outline:3px solid var(--y)}
+.inside span{font:500 .95rem/1.15 var(--display)}
 
-/* ——— story rows: 2–3 photos, alternating scale and alignment ——— */
-.story{padding-bottom:3rem}
-.row{display:flex;gap:var(--gap);align-items:flex-start;padding:0 var(--gut);margin:0 auto clamp(3rem,7vw,6.5rem);
-  width:min(100%,calc(var(--sum) * var(--h) + 2 * var(--gut)))}
-.row figure{flex:var(--ar) 1 0}
-.r0{--h:60svh}
-.r1{--h:47svh;margin-right:0}
-.r2{--h:53svh;margin-left:0}
+/* ——— spreads: each one is a page-turn ——— */
+.spread{position:relative;padding:clamp(2.5rem,6vw,5.5rem) var(--gut) clamp(3rem,6vw,5.5rem)}
+.folio{position:absolute;bottom:1.1rem;opacity:.55}
+.folio.l{left:var(--gut)} .folio.r{right:var(--gut)}
+.kicker{margin-bottom:.8rem}
+.where{font-size:.6rem;opacity:.8;white-space:nowrap;margin-left:.15rem}
+.cap{font:400 .98rem/1.4 var(--serif);margin-top:.6rem;max-width:40ch}
+.cap .lead{font:700 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-right:.2rem}
+.cap + .tech{margin-top:.25rem}
+
+/* hero: the photo gets the page, the title gets the margin */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2.5vw,3rem);align-items:end;background:var(--bg);color:var(--on)}
+.hero .main{grid-column:1/span 8;grid-row:1}
+.hero .main .ph{width:min(100%,calc(84svh * var(--ar)));box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.hero .col{grid-column:9/-1;grid-row:1;padding-bottom:.2rem}
+.hero.flip .main{grid-column:5/-1}
+.hero.flip .main .ph{margin-left:auto}
+.hero.flip .col{grid-column:1/span 4}
+.hero h2{font:500 clamp(2.8rem,5.6vw,6rem)/.9 var(--display);letter-spacing:-.025em;margin-bottom:.9rem}
+.hero .dek{font:italic 400 clamp(1.2rem,1.7vw,1.55rem)/1.3 var(--serif);margin-bottom:.7rem}
+.inset{margin-top:clamp(1.5rem,3vw,2.5rem);padding-top:clamp(1rem,2vw,1.5rem);border-top:1px solid currentColor}
+.inset .ph{width:min(100%,calc(30svh * var(--ar)))}
+
+.hero.tall .main{grid-column:6/-1}
+.hero.tall .col{grid-column:1/span 5}
+.hero.tall:not(.flip) .main{grid-column:1/span 7}
+.hero.tall:not(.flip) .main .ph{margin-left:auto}
+.hero.tall:not(.flip) .col{grid-column:8/-1}
+.hero.tall h2{font-size:clamp(3.4rem,7.4vw,8.4rem)}
+.solo.tall .main{grid-column:2/span 5}
+.solo.tall .main .ph{margin-left:auto}
+.solo.tall .col{grid-column:7/span 4}
+.solo.tall.flip .main{grid-column:7/span 5}
+.solo.tall.flip .main .ph{margin-left:0}
+.solo.tall.flip .col{grid-column:3/span 4}
+
+/* bleed: edge to edge, caption box breaking the bottom edge */
+.bleed{padding:0 0 clamp(4rem,8vw,6rem);background:var(--ink);color:var(--on)}
+.bleed .main .ph{aspect-ratio:auto;height:min(88svh,calc(100vw / var(--ar)))}
+.bleed .box{position:relative;z-index:2;margin:-3.2rem 0 0 var(--gut);width:min(34rem,calc(100% - 2 * var(--gut)));
+  background:var(--y);color:var(--ink);padding:1.1rem 1.3rem 1.2rem;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.bleed h2{font:500 clamp(2rem,3.6vw,3.4rem)/.95 var(--display);letter-spacing:-.02em}
+.bleed .dek{font:italic 400 1.15rem/1.3 var(--serif);margin:.4rem 0 .5rem}
+.bleed .meta{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:baseline}
+.bleed .where{margin:0;opacity:1}
+
+/* solo: one supporting frame with its own column */
+.solo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2.5vw,3rem);align-items:center}
+.solo .main{grid-column:2/span 7;grid-row:1}
+.solo .main .ph{width:min(100%,calc(72svh * var(--ar)))}
+.solo .col{grid-column:9/span 3;grid-row:1}
+.solo.flip .main{grid-column:5/span 7}
+.solo.flip .main .ph{margin-left:auto}
+.solo.flip .col{grid-column:2/span 3}
+.solo h3{font:500 clamp(2rem,3.4vw,3.2rem)/.95 var(--display);letter-spacing:-.02em;margin-bottom:.6rem}
+.solo .dek{font:italic 400 1.15rem/1.35 var(--serif);margin-bottom:.8rem}
+
+/* pair / trio: matched heights, captions in columns like a contact page */
+.set{display:flex;gap:clamp(.8rem,1.6vw,1.6rem);align-items:flex-start;margin:0 auto;width:min(100%,calc(var(--sum) * 56svh + 3rem))}
+.cell{flex:var(--ar) 1 0;min-width:0}
+.trio,.pair{background:var(--paper)}
 
 /* ——— next / footer ——— */
-.next{display:flex;align-items:center;gap:clamp(1rem,3vw,2.5rem);padding:clamp(2.5rem,6vw,5rem) var(--gut);border-top:1px solid var(--ink);text-decoration:none}
-.next .mark{height:clamp(5rem,12vw,10rem);width:auto}
+.next{display:flex;align-items:center;gap:clamp(1rem,3vw,2.5rem);padding:clamp(2rem,5vw,4rem) var(--gut);background:var(--y);text-decoration:none}
+.next .mark{height:clamp(5rem,12vw,10rem);width:auto;color:var(--ink)}
 .next span{display:flex;flex-direction:column;gap:.6rem}
 .next b{font:500 clamp(3rem,9vw,8.5rem)/.9 var(--display);letter-spacing:-.025em}
 .next:hover b{font-style:italic}
-.foot{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem var(--gut);border-top:1px solid var(--ink);color:var(--soft)}
+.foot{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem var(--gut);background:var(--ink);color:#b9b2a5}
 
 /* ——— home ——— */
-.masthead{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2.5rem);padding:clamp(2rem,5vw,4.5rem) var(--gut) clamp(1.5rem,3vw,2.5rem);border-bottom:1px solid var(--ink)}
-.masthead .mark{height:clamp(7rem,19vw,17rem);width:auto}
-.mh{font:500 clamp(2.8rem,9.2vw,9rem)/.9 var(--display);letter-spacing:.03em;text-transform:uppercase}
-.tag{font:italic 400 clamp(1.1rem,1.8vw,1.5rem)/1.3 var(--serif);color:#3d3a35;margin-top:1rem}
-.contents{padding:0 var(--gut)}
+.home{background:var(--ink)}
+.masthead{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2.5rem);padding:clamp(1.5rem,4vw,3.5rem) var(--gut);background:var(--ink);color:var(--on);border-bottom:6px solid var(--y)}
+.masthead .mark{height:clamp(6rem,17vw,15rem);width:auto}
+.mh{font:500 clamp(2.6rem,8.6vw,8.6rem)/.9 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.tag{font:italic 400 clamp(1.1rem,1.8vw,1.5rem)/1.3 var(--serif);opacity:.85;margin-top:.8rem}
 .issue-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;
-  padding:clamp(2rem,5vw,4.5rem) 0;border-bottom:1px solid var(--ink);text-decoration:none}
+  padding:clamp(1.5rem,4vw,3.5rem) var(--gut);text-decoration:none;background:var(--bg);color:var(--on)}
 .issue-card .frame{width:min(100%,calc(70svh * var(--ar) + 16px))}
 .issue-card:hover .cname{font-style:italic}
-.strip{display:flex;gap:var(--gap);margin:1.6rem 0 1.4rem}
+.issue-card .issue{opacity:.75}
+.strip{display:flex;gap:var(--gap);margin:1.4rem 0 1.4rem}
 .strip figure{flex:var(--ar) 1 0}
-.strip figcaption h3{font-size:1rem}
+.strip figcaption h3{font:500 1rem/1.15 var(--display);margin-top:.4rem}
 .go{display:inline-block;border-bottom:3px solid var(--y);padding-bottom:.2rem}
-.empty{padding:6rem 0;font-style:italic;color:var(--soft)}
+.empty{padding:6rem var(--gut);font-style:italic;color:var(--on)}
 
 /* ——— lightbox ——— */
 .lb{position:fixed;inset:0;z-index:100;background:#0e0e0e;color:#eee;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -118,65 +168,17 @@ figcaption h3,.cv-cap h3{font:500 clamp(1.45rem,2.1vw,2.05rem)/1.04 var(--displa
 @media (max-width:860px){
   .cover,.issue-card{grid-template-columns:1fr}
   .cv-side{position:static}
-  .row{flex-direction:column;align-items:center;gap:2rem;width:100% !important;margin-left:0;margin-right:0}
-  .row figure{flex:none;width:min(100%,calc(44svh * var(--ar)))}
-  .top .brand span{font-size:.8rem;letter-spacing:.12em}
+  .hero,.solo{display:block}
+  .hero .col,.solo .col{margin-top:1.2rem}
+  .hero .main .ph,.solo .main .ph{width:min(100%,calc(70svh * var(--ar)));margin:0 auto}
+  .inset .ph{width:min(60%,calc(30svh * var(--ar)))}
+  .set{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem .8rem;width:100%}
+  .trio .cell:first-child{grid-column:span 2}
+  .bleed .main .ph{height:auto;aspect-ratio:var(--ar)}
+  .bleed .box{margin-top:-1.6rem}
   .top .right{display:none}
-  .masthead{align-items:center}
+  .top .brand span{font-size:.8rem;letter-spacing:.12em}
   .masthead .mark{height:4.6rem}
   .mh{font-size:8.6vw}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
-
-/* ——— 90s colour ——— */
-:root{--on:#FFF8EC;--on-2:rgba(255,248,236,.82);--on-3:rgba(255,248,236,.62)}
-.cover,.band,.issue-card{background:var(--bg);color:var(--on)}
-.cover .sub,.band .sub,.issue-card .sub{color:var(--on-2)}
-.cover .loc,.band .loc{color:var(--on)}
-.cover .tech,.band .tech,.cover .by,.issue-card .issue{color:var(--on-3)}
-.cover .inside{border-top-color:var(--on-3)}
-.cover .dek{color:var(--on)}
-.band{padding:clamp(2.2rem,5vw,4.5rem) 0}
-.band .row{margin-bottom:0}
-.r0{--h:54svh}.r1{--h:44svh}.r2{--h:49svh}
-.story{padding-bottom:0}
-.next{background:var(--y);border-top:0}
-.next .mark{color:var(--ink)}
-.foot{background:var(--ink);color:#b9b2a5;border-top:0}
-.home{background:var(--ink)}
-.masthead{background:var(--ink);color:var(--on);border-bottom:6px solid var(--y)}
-.masthead .tag{color:var(--on-2)}
-.contents{padding:0}
-.issue-card{padding:clamp(2rem,5vw,4.5rem) var(--gut);border-bottom:0}
-.issue-card .go{color:var(--on)}
-.ph{box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
-
-/* ——— dense 90s packing ——— */
-.cover{padding:clamp(1rem,2vw,1.8rem) var(--gut) clamp(1.2rem,2.5vw,2rem);gap:clamp(1rem,2.5vw,2.5rem)}
-.cname{margin:.3rem 0 1.1rem}
-.by{margin-bottom:1rem}
-.inside{grid-template-columns:repeat(3,1fr);gap:.8rem var(--gap);padding-top:.9rem}
-.inside span{font-size:.95rem}
-.band{padding:clamp(.9rem,2vw,1.6rem) 0}
-.band .row + .row{margin-top:clamp(.9rem,2vw,1.5rem)}
-.row{gap:8px}
-.r0{--h:44svh}.r1{--h:36svh}.r2{--h:40svh}
-.row figure{position:relative}
-figcaption{padding-top:.4rem}
-figcaption h3{font-size:clamp(1.05rem,1.35vw,1.35rem);line-height:1.08}
-.sub{font-size:.9rem;margin-top:.1rem;line-height:1.25}
-.meta{margin-top:.3rem;gap:.1rem .7rem}
-.loc{font-size:.6rem}
-.tech{font-size:.6rem}
-.no{position:absolute;z-index:3;top:-.55rem;left:-.45rem;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;
-  background:var(--y);color:var(--ink);font:700 .72rem/1 var(--mono);transform:rotate(-10deg);box-shadow:2px 2px 0 var(--ink);pointer-events:none}
-.next{padding:clamp(1.5rem,3.5vw,3rem) var(--gut)}
-.issue-card{padding:clamp(1.2rem,3vw,2.5rem) var(--gut)}
-.masthead{padding:clamp(1.2rem,3vw,2.5rem) var(--gut) clamp(1rem,2vw,1.6rem)}
-@media (max-width:860px){
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;grid-auto-flow:dense}
-  .row figure{width:auto}
-  .row figure.land{grid-column:span 2}
-  .no{width:1.7rem;height:1.7rem;font-size:.62rem}
-  .inside{grid-template-columns:repeat(3,1fr)}
-}
