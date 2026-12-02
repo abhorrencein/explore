@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Darkroom</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body class="adm">
+<nav class="mini"><a href="/" class="brand">Darkroom</a>
+  <button class="tab" data-tab="upload" aria-pressed="true">Upload</button>
+  <button class="tab" data-tab="manage">Manage</button>
+  <button class="tab" data-tab="settings">Settings</button>
+</nav>
+
+<main>
+  <!-- UPLOAD -->
+  <section id="upload" class="pane">
+    <h1 class="h">New photos</h1>
+    <div class="row">
+      <label>Country
+        <select id="country"></select>
+      </label>
+      <label class="newc" hidden>Name <input id="newName" placeholder="Japan"></label>
+      <label class="newc grow" hidden>Intro <input id="newIntro" placeholder="A line or two about the trip (optional)"></label>
+    </div>
+    <label class="drop" id="drop">
+      <input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/heic" multiple hidden>
+      <b>Drop full-res photos here</b><span>or click to choose · the filename becomes the title</span>
+    </label>
+    <div id="cards" class="cards"></div>
+    <div class="bar-pub" id="pubBar" hidden>
+      <span id="pubInfo"></span>
+      <button id="publish" class="go">Publish →</button>
+    </div>
+    <pre id="log" class="log" hidden></pre>
+  </section>
+
+  <!-- MANAGE -->
+  <section id="manage" class="pane" hidden>
+    <h1 class="h">Manage</h1>
+    <div class="row">
+      <label>Country <select id="mCountry"></select></label>
+      <label class="grow">Intro <input id="mIntro"></label>
+      <label>Colour <input type="color" id="mColor"></label>
+    </div>
+    <div id="mList" class="mlist"></div>
+    <div class="bar-pub"><span id="mInfo">Drag ↕ to reorder · ★ sets the cover</span><button id="mSave" class="go">Save changes →</button></div>
+    <pre id="mLog" class="log" hidden></pre>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="pane" hidden>
+    <h1 class="h">Settings</h1>
+    <p class="note">This page publishes by committing straight to your GitHub repo. It needs a GitHub token, which is stored only in this browser.</p>
+    <div class="col">
+      <label>Repository <input id="sRepo" placeholder="username/lvx-photo"></label>
+      <label>Branch <input id="sBranch" value="main"></label>
+      <label>GitHub token <input id="sToken" type="password" placeholder="github_pat_…"></label>
+      <p class="note">Create one at github.com → Settings → Developer settings → Fine-grained tokens. Give it access to <b>this repo only</b>, with <b>Contents: Read and write</b>.</p>
+      <button id="sSave" class="go">Save &amp; test</button>
+      <p id="sMsg" class="note"></p>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/vendor/exifr.js"></script>
+<script src="/assets/admin.js" type="module"></script>
+</body>
+</html>

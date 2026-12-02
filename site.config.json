@@ -1,0 +1,7 @@
+{
+  "siteName": "LVX",
+  "tagline": "Photographs, filed by country",
+  "volume": "I",
+  "fullResBase": "https://raw.githubusercontent.com/abhorrencein/explore/main/originals/",
+  "captionModel": "claude-haiku-5-5"
+}
