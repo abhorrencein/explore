@@ -261,7 +261,10 @@ $("#publish").onclick = async () => {
       const s = slug(name);
       c = countries.find(x => x.slug === s) || { name, folder: name, slug: s, issue: Math.max(0, ...countries.map(x => x.issue)) + 1, intro: $("#newIntro").value.trim(), photos: [] };
       c.color ||= PALETTE[(c.issue - 1) % PALETTE.length];
-    } else c = structuredClone(countries.find(x => x.slug === $("#country").value));
+    } else {
+      const slugSel = $("#country").value; // always merge into the latest saved copy, never a stale one
+      c = JSON.parse(await readFile(`content/${slugSel}.json`) || "null") || structuredClone(countries.find(x => x.slug === slugSel));
+    }
 
     const files = [], fresh = [];
     items.sort((a, b) => (a.exif.taken || "").localeCompare(b.exif.taken || ""));
