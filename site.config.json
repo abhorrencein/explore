@@ -68,6 +68,10 @@
       "generated magazine covers: yellow border, masthead, Volume sticker, title in Anton."
     ],
     [
+      "About",
+      "a table of contents that unfolds straight to any part, and a full, faintly unhinged list of every technology involved."
+    ],
+    [
       "Housekeeping",
       "one rule for clicks (shadow = link), fewer routes to the same page, spacing tidied."
     ]
@@ -90,5 +94,55 @@
       "role": "Everything else"
     }
   ],
-  "backPhone": "Samsung Galaxy S22 Ultra"
+  "backPhone": "Samsung Galaxy S22 Ultra",
+  "tech": [
+    [
+      "Who typed it",
+      "Claude (Opus 5.5, by Anthropic), in one long Claude Code session, steered in chat by a human with opinions about hex codes. Git for every change; GitHub for the repo."
+    ],
+    [
+      "Build",
+      "One Node.js script (scripts/build.mjs), no framework. It reads content/*.json and writes plain HTML. sharp resizes photos to WebP and draws the link-preview covers; opentype.js turns the bundled Anton font (SIL OFL) into vector paths for them. serve for local previews."
+    ],
+    [
+      "Hosting",
+      "Vercel builds and serves the site on every push to GitHub. Full-resolution originals sit in the public GitHub repo and load from raw.githubusercontent.com only when you hit 1:1."
+    ],
+    [
+      "In your browser",
+      "Hand-written HTML, CSS and vanilla JavaScript. No React, no framework, no bundler, no npm packages shipped to you."
+    ],
+    [
+      "CSS bits",
+      "Grid (12/8/4 columns), container queries, clamp() fluid type, :has(), individual transform properties, the View Transitions API (page-to-page morphs), scroll-driven animations (animation-timeline: view() and scroll()), an SVG feTurbulence paper grain, drop-shadow misregistration."
+    ],
+    [
+      "JavaScript bits",
+      "A layout engine that packs photos into rows matching your screen's shape; Pointer Events for pinch, drag and swipe; the History API for #!photo links; the Web Audio API to synthesise the tape clunk (no sound files); localStorage for your language and sound choice; requestAnimationFrame for the leaning stickers."
+    ],
+    [
+      "Images",
+      "WebP at 960 and 2400 px with srcset/sizes, lazy loading, fetchpriority on covers, and a tiny base64 blur-up placeholder per photo."
+    ],
+    [
+      "The Darkroom",
+      "The upload page does everything in the browser: createImageBitmap + canvas toBlob for the WebP copies; exifr (lite) to read camera settings; a byte-level scrubber that deletes GPS and other metadata from JPEG, PNG and WebP without re-encoding; the GitHub Git Data API (blobs, trees, commits, refs) to commit it all in one go."
+    ],
+    [
+      "Type",
+      "Google Fonts: Anton, Oswald, Libre Franklin, Newsreader and IBM Plex Mono, with Teko, Hind and Tiro Devanagari Hindi standing behind them for हिंदी."
+    ],
+    [
+      "Hindi",
+      "Both languages ship in every page; the mascot flips a data-lang attribute. No translation API: Claude translated it, Bankelal-style."
+    ],
+    [
+      "Embeds",
+      "YouTube via youtube-nocookie.com and a Spotify player. That's the only third-party code, and only in About."
+    ],
+    [
+      "Not here",
+      "No analytics, no cookies, no trackers, no database, no CMS, no login for visitors, no AI running on the site, no API keys."
+    ]
+  ]
 }

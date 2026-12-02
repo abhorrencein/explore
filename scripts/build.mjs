@@ -333,7 +333,9 @@ function coverStory(c, k = 0) {
 }
 
 const places = mainIssues.flatMap(c => uniq(c.photos.map(area)).map(a => ({ a, c, p: c.photos.find(p => area(p) === a && sideOf(p) !== "hidden") || c.photos.find(p => area(p) === a) }))); // never spoil the hidden track
-const home = `${homeHead}
+const tocOf = html => { const xs = [...html.matchAll(/id="(ab-[^"]+)" data-toc="([^"|]*)\|([^"]*)"/g)];
+  return xs.length ? `<nav class="toc" aria-label="Contents"><p class="toc-k">${U("toc_k", "Contents")} <small>${U("toc_s", "jump straight to the bit you want")}</small></p><ol>${xs.map(([, id, en, hi], i) => `<li><a href="#${id}" class="toc-a"><span class="tn">${pad(i + 1)}</span>${L(en, hi)}</a></li>`).join("")}</ol></nav>` : ""; };
+const home0 = `${homeHead}
 <body class="mag">
 <header class="mast">
   <a class="logo" href="/"><svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg><span><b>${esc(F.siteName)}</b><small>by ${esc(F.author || "")} — ${L(esc(F.tagline), SITE("tagline"))}</small></span></a>
@@ -351,12 +353,13 @@ ${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Not
 ${F.intro ? `<section class="what" id="what">
   <h2 class="what-h">${L(esc(F.introTitle || "What on earth is this?"), SITE("introTitle") && esc(SITE("introTitle")))}</h2>
   <p class="what-tease">${U("what_tease", "A long story, folded up. Open it a bit at a time, or skip it and keep looking at the pictures.")}</p>
+  <!--TOC-->
   <div class="what-body">${(() => {
     // "[[claude]]" in the intro = where Claude barges in; without it the box sits at the end
-    const box = F.sidebar ? `<aside class="artdept" data-step><p class="scratch">${L(esc(F.sidebarTitle || "Record scratch"), SITE("sidebarTitle") && esc(SITE("sidebarTitle")))}</p>${LB(md(F.sidebar), SITE("sidebar") && md(SITE("sidebar")))}</aside>` : "";
+    const box = F.sidebar ? `<aside class="artdept" id="ab-claude" data-toc="Claude barges in|Claude बीच में कूदे" data-step><p class="scratch">${L(esc(F.sidebarTitle || "Record scratch"), SITE("sidebarTitle") && esc(SITE("sidebarTitle")))}</p>${LB(md(F.sidebar), SITE("sidebar") && md(SITE("sidebar")))}</aside>` : "";
     const cut = t => String(t || "").split(/\n*\[\[claude\]\]\n*/);
     const [a, b] = cut(F.intro), [ah, bh] = cut(SITE("intro"));
-    return `<div data-step>${LB(md(a), ah && md(ah))}</div>` + box + (b === undefined ? "" : `<div class="resume" data-step>${LB(md(b), bh && md(bh))}</div>`);
+    return `<div id="ab-what" data-toc="What on earth is this|यह क्या बला है" data-step>${LB(md(a), ah && md(ah))}</div>` + box + (b === undefined ? "" : `<div class="resume" id="ab-verdict" data-toc="The verdict|फ़ैसला" data-step>${LB(md(b), bh && md(bh))}</div>`);
   })()}</div>
 </section>` : ""}
 <section class="about" id="about" data-later>
@@ -382,7 +385,7 @@ ${F.intro ? `<section class="what" id="what">
         if (j % 2) { const out = props[part] ? props[part]() : ""; if (out) used.push(part); return out; }
         return part.trim() ? LB(md(part), hi.length === en.length && hi[j].trim() && md(hi[j])) : "";
       }).join("");
-      return `<section data-step class="seg s${i + 1}${used.length ? " has-" + used.join(" has-") : ""}"><p class="seg-n">${pad(i + 1)}</p><h3>${L(esc(h.trim()), hh && esc(hh.trim()))}</h3>${body}</section>`;
+      return `<section data-step id="ab-${i + 1}" data-toc="${esc(h.trim())}|${esc((hh || h).trim())}" class="seg s${i + 1}${used.length ? " has-" + used.join(" has-") : ""}"><p class="seg-n">${pad(i + 1)}</p><h3>${L(esc(h.trim()), hh && esc(hh.trim()))}</h3>${body}</section>`;
     }).join("")}</div>`;
   })()}
   ${(() => { // "It took all this": stats.json (git history, refreshed by scripts/stats.mjs) + live counts from content and code
@@ -405,7 +408,7 @@ ${F.intro ? `<section class="what" id="what">
       [n(code), "lines of code today", "लाइनें कोड, आज की तारीख़ में", "after the janitor came through", "सफ़ाई वाले के आने के बाद"],
       [2, "languages", "भाषाएँ", "+ 1 moustached mascot", "+ 1 मूँछों वाला शुभंकर"],
     ];
-    return `<section class="tally" data-step>
+    return `<section class="tally" id="ab-tally" data-toc="It took all this|इतना सब लगा" data-step>
     <p class="tk">${U("tally_k", "The making of")}</p>
     <h3>${U("tally_h", "It took all this")}</h3>
     <ul>${tiles.map(([v, l, lh, s, sh]) => `<li><b>${esc(String(v))}</b><span>${L(esc(l), esc(lh))}</span><small>${L(esc(s), esc(sh))}</small></li>`).join("")}</ul>
@@ -422,13 +425,19 @@ ${F.intro ? `<section class="what" id="what">
   </section>`;
   })()}
   ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
-  ${F.versions?.length ? `<div class="colophon" data-step>
+  ${F.tech?.length ? `<section class="tech" id="ab-tech" data-toc="The tech, all of it|पूरा तकनीकी ब्योरा" data-step>
+    <p class="tk">${U("tech_k", "Under the hood")}</p>
+    <h3>${U("tech_h", "The tech, all of it, for no reason")}</h3>
+    <p class="tech-s">${U("tech_s", "Everything that makes this site run, by name. Skip freely.")}</p>
+    <dl>${F.tech.map(([a, b], i) => { const [ha, hb] = SITE("tech")?.[i] || []; return `<div><dt>${L(esc(a), ha && esc(ha))}</dt><dd>${L(esc(b), hb && esc(hb))}</dd></div>`; }).join("")}</dl>
+  </section>` : ""}
+  ${F.versions?.length ? `<div class="colophon" id="ab-record" data-toc="Production record|छपाई का रोज़नामचा" data-step>
     <p class="colo-h">${U("prod_record", "Production record")}</p>
     ${F.versions.map((v, i) => { const h = SITE("versions")?.[i] || {}; return `<div class="ver-e${v.current ? " cur" : ""}"><p class="ver-l"><span>${U("version", "Version")} ${esc(v.v)}</span><b>${L(esc(v.name), h.name && esc(h.name))}</b>${v.current ? `<em>${U("status_current", "Status: current edition")}</em>` : ""}</p>${v.when ? `<p class="ver-w">${L(esc(v.when), h.when && esc(h.when))}</p>` : ""}<div class="ver-t">${LB(md(v.text), h.text && md(h.text))}</div></div>`; }).join("")}
     ${F.changelog?.length ? `<details class="clog"><summary>${U("view_log", "View change log")}</summary><ol>${F.changelog.map(([a, b], i) => { const [ha, hb] = SITE("changelog")?.[i] || []; return `<li><span>${pad(i + 1)}</span><p>${L(`<b>${esc(a)}:</b> ${esc(b)}`, ha && `<b>${esc(ha)}:</b> ${esc(hb)}`)}</p></li>`; }).join("")}</ol></details>` : ""}
   </div>` : ""}
 </section>
-${backMags.length ? `<section class="archive" data-step><p class="ak">${U("drawer_k", "The very bottom drawer")}</p><p>${U("drawer", `Before the Nikon there was a phone and a few trips. They're filed, untouched, in <a href="/back">the archive</a>. Not the point of this place. Just kept.`)}</p></section>` : ""}
+${backMags.length ? `<section class="archive" id="ab-drawer" data-toc="The bottom drawer|सबसे नीचे की दराज़" data-step><p class="ak">${U("drawer_k", "The very bottom drawer")}</p><p>${U("drawer", `Before the Nikon there was a phone and a few trips. They're filed, untouched, in <a href="/back">the archive</a>. Not the point of this place. Just kept.`)}</p></section>` : ""}
 <div class="unravel-ctl"><button type="button" class="ur-next"><span class="u-first">${U("ur_first", "Unravel it ▸")}</span><span class="u-more" hidden>${U("ur_next", "Read on ▸")}</span></button><button type="button" class="ur-all">${U("ur_all", "Show everything")}</button><button type="button" class="ur-fold" hidden>${U("ur_fold", "Fold it back up")}</button><span class="ur-n"></span></div>
 </div>
 
@@ -442,6 +451,7 @@ ${backMags.length ? `<section class="archive" data-step><p class="ak">${U("drawe
 ${foot}
 <script src="/assets/site.js?v=${V}" defer></script>
 </body></html>`;
+const home = home0.replace("<!--TOC-->", tocOf(home0));
 await fs.writeFile("public/index.html", home);
 
 await fs.writeFile("public/404.html", `${homeHead}

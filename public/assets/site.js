@@ -239,7 +239,11 @@ if (lb && D.length) {
   all.onclick = () => { n = steps.length; render(); };
   fold.onclick = () => { n = 0; render(root); };
   document.querySelectorAll(".ur-open").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (!n) n = 1; render(root); }));
-  if (location.hash === "#intro" || location.hash === "#about") { n = 1; render(root); } else render();
+  // contents: jump to any part, unfolding everything up to it
+  const jump = id => { const el = document.getElementById(id), i = steps.indexOf(el); if (i < 0) return false; n = Math.max(n, i + 1); render(el); return true; };
+  root.querySelectorAll(".toc-a").forEach(a => a.addEventListener("click", e => { if (jump(a.hash.slice(1))) { e.preventDefault(); history.replaceState(null, "", a.hash); } }));
+  if (location.hash === "#intro" || location.hash === "#about") { n = 1; render(root); }
+  else if (!(location.hash.startsWith("#ab-") && jump(location.hash.slice(1)))) render();
 })();
 
 // ---------- English ⇄ हिंदी: both languages are in the page; this just flips which one shows ----------
