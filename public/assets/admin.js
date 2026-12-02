@@ -355,6 +355,7 @@ $("#publish").onclick = async () => {
       status(it, "ready to commit", "ok");
     }
     if (!fresh.length) throw new Error("Nothing new to publish.");
+    if (c.series === "back" && c.photos.length + fresh.length > 10) throw new Error(`Back Issues are toasties: max 10 frames per country. ${c.name} has ${c.photos.length}, you're adding ${fresh.length}. Drop ${c.photos.length + fresh.length - 10}.`);
     c.photos.push(...fresh); // new frames go to the end, in capture order — reorder in Manage
     files.push({ path: `content/${c.slug}.json`, blob: jsonBlob(c) });
     log(`committing ${fresh.length} photo${fresh.length > 1 ? "s" : ""} to ${S.repo}…`);

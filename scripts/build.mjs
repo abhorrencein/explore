@@ -156,18 +156,32 @@ const lightbox = `<div class="lb" hidden>
 </div>`;
 
 // ---------- country pages ----------
+const backMonths = [];
 for (const [ci, c] of countries.entries()) {
-  const ordered = [...c.photos];
+  if (isBack(c)) { // back-issue countries live inside their month's issue; keep /slug as a pointer
+    const key = c.month || "undated";
+    await fs.mkdir(`public/${c.slug}`, { recursive: true });
+    await fs.writeFile(`public/${c.slug}/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/back/${key}#${c.slug}"><link rel="canonical" href="/back/${key}#${c.slug}"><a href="/back/${key}#${c.slug}">${esc(c.name)}</a>`);
+    continue;
+  }
+  const camFrames = c.photos.filter(p => !isPhone(p)), notes = camFrames.length ? c.photos.filter(isPhone) : [];
+  const ordered = [...(camFrames.length ? camFrames : c.photos)];
   const kitPool = ordered.filter(p => !isPhone(p)).length ? ordered.filter(p => !isPhone(p)) : ordered;
   KIT = { camera: mostCommon(kitPool.map(p => p.camera)), lens: mostCommon(kitPool.map(p => p.lens)) };
   const phones = [...new Set(ordered.filter(isPhone).map(p => p.camera).filter(Boolean))], nPhone = ordered.filter(isPhone).length;
   const ci0 = ordered.findIndex(p => p.cover);
   if (ci0 > 0) ordered.unshift(...ordered.splice(ci0, 1));
-  const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
   const [cover, ...rest] = ordered;
+  ordered.push(...notes); // cliff notes ride along in the lightbox, after the main frames
+  const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
+  const frames = ordered.length - notes.length;
+  const cliff = notes.length ? `<section class="cliff" id="cliff-notes">
+  <div class="cliff-h"><p class="ck">Cliff Notes</p><h2>Off the phone</h2><p class="cd">Marginalia to the main frames: ${notes.length} shot on ${esc([...new Set(notes.map(p => p.camera).filter(Boolean))].join(" & ") || "a phone")}, kept small on purpose.</p></div>
+  <ol>${notes.map((p, i) => `<li id="${esc(p.id)}">${pic(c, p, "(min-width:768px) 20vw, 45vw")}<p class="cn-n">CN.${pad(i + 1)}</p><h3>${esc(p.title)}</h3>${p.caption ? `<p class="cn-c">${esc(p.caption)}</p>` : ""}${p.location ? `<p class="cn-w">${esc(p.location)}</p>` : ""}</li>`).join("")}</ol>
+</section>` : "";
   const teaser = rest.slice(0, 6);
   const feat = (p) => { // V2.0 feature treatments: a = field report, b = flipped halftone, c = colour block + settings strip
-    const n = numOf.get(p.id), fol = `${short(c)} · Frame ${pad(n)}/${pad(ordered.length)}`, t = tech(p);
+    const n = numOf.get(p.id), fol = `${short(c)} · Frame ${pad(n)}/${pad(frames)}`, t = tech(p);
     return `<figure class="tile feature f-${p.feature}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${band(p, n)}">
   <div class="fph">${pic(c, p, "(min-width:768px) 67vw, 100vw")}<i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></div>
   <figcaption>
@@ -205,7 +219,7 @@ ${topbar(`${label(c)} &nbsp;·&nbsp; ${esc(c.name)}`)}
     <p class="issue">${label(c)}${isBack(c) ? ` <span class="era">Phone era</span>` : ""}</p>
     <h1 class="cname">${esc(c.name)}</h1>
     ${c.intro ? `<p class="dek">${esc(c.intro)}</p>` : ""}
-    <p class="by">Photographs by ${esc(cfg.author || "")} &nbsp;·&nbsp; ${ordered.length} frames${KIT.camera ? `<br>Shot on ${esc([KIT.camera, KIT.lens].filter(Boolean).join(", "))}` : ""}${nPhone && phones.length && !phones.includes(KIT.camera) ? `<br>+ ${nPhone} on ${esc(phones.join(" & "))}` : ""}</p>
+    <p class="by">Photographs by ${esc(cfg.author || "")} &nbsp;·&nbsp; ${frames} frames${KIT.camera ? `<br>Shot on ${esc([KIT.camera, KIT.lens].filter(Boolean).join(", "))}` : ""}${notes.length ? `<br>+ <a href="#cliff-notes">${notes.length} cliff note${notes.length > 1 ? "s" : ""}</a> on ${esc([...new Set(notes.map(p => p.camera).filter(Boolean))].join(" & ") || "a phone")}` : ""}</p>
     ${spotifyEmbed(c.spotify) ? `<div class="sound"><p class="sound-lbl">♫ Soundtrack for this ${isBack(c) ? "back issue" : "volume"}</p><iframe src="${spotifyEmbed(c.spotify)}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Issue soundtrack"></iframe></div>` : ""}
     <div class="inside">${teaser.map(p => `<a href="#${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[0])}" alt="" loading="lazy"><span>${esc(p.title)}</span></a>`).join("")}</div>
   </div>
@@ -214,6 +228,7 @@ ${topbar(`${label(c)} &nbsp;·&nbsp; ${esc(c.name)}`)}
 <main class="essay">
 ${story}
 </main>
+${cliff}
 
 <a class="next" href="${shelf.length > 1 ? `/${next.slug}` : "/"}">${LOGO}<span><small>${shelf.length > 1 ? `Next — ${label(next)}` : "Back to all issues"}</small><b>${esc(shelf.length > 1 ? next.name : cfg.siteName)}</b></span></a>
 ${foot}
@@ -223,6 +238,58 @@ ${lightbox}
 </body></html>`;
   await fs.mkdir(`public/${c.slug}`, { recursive: true });
   await fs.writeFile(`public/${c.slug}/index.html`, html);
+}
+
+// ---------- back issues: one magazine per month of travel, every country a short "toastie" (max 10 frames) ----------
+const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const monthLong = key => { const m = /^(\d{4})-(\d{2})$/.exec(key); return m ? `${MONTHS_LONG[+m[2] - 1]} ${m[1]}` : "Undated"; };
+const TOAST = 10;
+const byMonth = new Map();
+for (const c of backIssues) { const k = c.month || "undated"; byMonth.set(k, [...(byMonth.get(k) || []), c]); }
+const backMags = [...byMonth.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([key, cs]) => {
+  const stories = cs.map(c => ({ c, ps: c.photos.slice(0, TOAST) }));
+  const lead = stories[0], cv = lead.ps.find(p => p.cover) || lead.ps.find(p => ar(p) < 1) || lead.ps[0];
+  return { key, stories, cover: { c: lead.c, p: cv }, frames: stories.reduce((n, s) => n + s.ps.length, 0) };
+});
+for (const [mi, m] of backMags.entries()) {
+  const { c: cc, p: cp } = m.cover, all = m.stories.flatMap(s => s.ps.map(p => ({ c: s.c, p })));
+  const numOf = new Map(all.map((x, i) => [x.p.id + "@" + x.c.slug, i + 1]));
+  const phonesUsed = [...new Set(all.map(x => x.p.camera).filter(Boolean))];
+  const data = all.map(({ c, p }, i) => ({ id: `${c.slug}--${p.id}`, n: i + 1, title: p.title, caption: p.caption, location: [p.location, c.name].filter(Boolean).join(", "),
+    tech: [isPhone(p) && p.camera && `Phone · ${p.camera}`, [p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join("  ·  ")].filter(Boolean).join("  ·  "),
+    src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
+  const bpic = (c, p, sizes, eager) => pic(c, p, sizes, eager).replace(`data-id="${esc(p.id)}"`, `data-id="${esc(c.slug)}--${esc(p.id)}"`);
+  const next = backMags[(mi + 1) % backMags.length];
+  const og = await ogCard(cc, cp, `back-${m.key}`);
+  const html = `${head({ title: `Back Issue · ${monthLong(m.key)} — ${cfg.siteName}`, desc: `In this issue: ${m.stories.map(s => s.c.name).join(", ")}`, og })}
+<body class="backmag">
+${topbar(`Back Issue &nbsp;·&nbsp; ${monthLong(m.key)}`)}
+<header class="bm-cover">
+  <div class="bm-frame" style="--car:${ar(cp).toFixed(4)}">
+    ${bpic(cc, cp, "(min-width:768px) 60vw, 100vw", true)}
+    <div class="bm-mast"><span class="bm-logo">${LOGO}${esc(cfg.siteName)}</span><span class="bm-date">Back Issue · ${monthLong(m.key)}</span></div>
+    <div class="bm-lines">
+      <p class="bm-in">In this issue we go to</p>
+      <ul>${m.stories.map(s => `<li><a href="#${esc(s.c.slug)}"><b>${esc(s.c.name)}</b>${s.c.intro ? `<span>${esc(s.c.intro)}</span>` : ""}</a></li>`).join("")}</ul>
+    </div>
+    <span class="bm-price">${m.frames} frames · phone era</span>
+  </div>
+  <aside class="bm-note">${cfg.backNote ? md(cfg.backNote) : ""}<p class="bm-kit">Shot on ${esc(phonesUsed.join(" & ") || "a phone")}</p></aside>
+</header>
+<main class="toasts">
+${m.stories.map(({ c, ps }, k) => `<section class="toast t${k % 3}" id="${esc(c.slug)}">
+  <div class="toast-h"><p class="tk">${pad(k + 1)} / ${pad(m.stories.length)}</p><h2>${esc(c.name)}</h2>${c.intro ? `<p class="td">${esc(c.intro)}</p>` : ""}<p class="tf">${ps.length} frame${ps.length > 1 ? "s" : ""}</p></div>
+  <div class="toast-g">${ps.map(p => `<figure class="tg ${ar(p) >= 1.25 ? "wide" : ar(p) < 0.85 ? "tall" : ""}">${bpic(c, p, "(min-width:768px) 30vw, 50vw")}<figcaption><b>${esc(p.title)}</b>${p.caption ? ` ${esc(p.caption)}` : ""}${p.location ? `<span>${esc(p.location)}</span>` : ""}</figcaption></figure>`).join("")}</div>
+</section>`).join("\n")}
+</main>
+<a class="next" href="${backMags.length > 1 ? `/back/${next.key}` : "/#back-issues"}">${LOGO}<span><small>${backMags.length > 1 ? `Next — Back Issue · ${monthLong(next.key)}` : "Back to the archive"}</small><b>${esc(backMags.length > 1 ? next.stories.map(s => s.c.name).join(" · ") : cfg.siteName)}</b></span></a>
+${foot}
+${lightbox}
+<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
+<script src="/assets/site.js" defer></script>
+</body></html>`;
+  await fs.mkdir(`public/back/${m.key}`, { recursive: true });
+  await fs.writeFile(`public/back/${m.key}/index.html`, html);
 }
 
 // ---------- home: 1994 maximalist travel-magazine cover ----------
@@ -248,7 +315,7 @@ const hp = (c, p, sizes, cls = "") => `<div class="hph ${cls}" style="--ar:${ar(
 const settings = p => [p.focal, p.aperture, p.shutter, p.iso && `ISO${p.iso}`].filter(Boolean).join(" &nbsp;");
 
 function coverStory(c, k = 0) {
-  const ps = c.photos, used = new Set();
+  const ps = c.photos.filter(p => !isPhone(p)).length ? c.photos.filter(p => !isPhone(p)) : c.photos, used = new Set();
   const take = (...tests) => { for (const t of tests) { const p = ps.find(q => !used.has(q.id) && t(q)); if (p) { used.add(p.id); return p; } } return null; };
   const bg = take(p => p.cover && ar(p) >= 1.2, p => p.hero && ar(p) >= 1.25, p => ar(p) >= 1.25, () => true);
   const feature = take(p => p.hero && ar(p) >= 0.9, p => p.hero, () => true);
@@ -311,7 +378,7 @@ ${F.intro ? `<section class="what" id="what">
     ${F.editorPic ? (() => { const e = F.editorPic, big = e.src.replace("{w}", e.widths.at(-1)); return `<figure class="pinned"><a href="${big}" target="_blank" rel="noopener"><span class="tape"></span><span class="ybox"><img src="${e.src.replace("{w}", e.widths[0])}" srcset="${e.widths.map(w => `${e.src.replace("{w}", w)} ${w}w`).join(", ")}" sizes="(max-width:640px) 80vw, 30vw" width="${e.w}" height="${e.h}" alt="${esc(e.caption || "From the editor's shelf")}" loading="lazy" style="background:${e.color} url(${e.lqip}) center/cover"></span></a><span class="stamp-s">Where it started</span>${e.caption ? `<figcaption>${md(e.caption).replace(/<\/?p>/g, "")}</figcaption>` : ""}</figure>`; })() : ""}
     ${youtubeEmbed(F.youtube) ? `<div class="sound tv"><p class="sound-lbl">▶ ${esc(F.youtubeLabel || "Watch")}</p><div class="vid"><iframe src="${youtubeEmbed(F.youtube)}" title="${esc(F.youtubeLabel || "Video")}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div></div>` : ""}
     ${spotifyEmbed(F.spotify) ? `<div class="sound"><p class="sound-lbl">♫ ${esc(F.spotifyLabel || "Travel soundtrack")}</p><iframe src="${spotifyEmbed(F.spotify)}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Travel soundtrack"></iframe></div>` : ""}
-    <p class="stat"><b>${mainIssues.length}</b>${mainIssues.length === 1 ? "volume" : "volumes"}${backIssues.length ? ` · <b>${backIssues.length}</b>back` : ""} · <b>${total}</b>frames</p>
+    <p class="stat"><b>${mainIssues.length}</b>${mainIssues.length === 1 ? "volume" : "volumes"}${backMags.length ? ` · <b>${backMags.length}</b>back` : ""} · <b>${total}</b>frames</p>
     ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
   </div>
   ${F.versions?.length ? `<div class="colophon">
@@ -333,7 +400,7 @@ ${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Not
       <h2>Back Issues</h2>
       ${F.backNote ? `<div class="backs-note">${md(F.backNote)}</div>` : ""}
     </div>
-    <ul class="shelf">${backIssues.map(c => { const cv = c.photos.find(p => p.cover) || c.photos[0]; return `<li><a href="/${c.slug}"><span class="b-ph"><img src="${src(c, cv, cv.widths[0])}" alt="${esc(cv.title)}" loading="lazy" width="${cv.w}" height="${cv.h}"></span><span class="b-no">${esc(short(c))}</span><b>${esc(c.name)}</b><small>${c.photos.length} frames${(() => { const ph = [...new Set(c.photos.filter(isPhone).map(p => p.camera))]; return ph.length ? ` · ${esc(ph.join(" & "))}` : ""; })()}</small></a></li>`; }).join("") || `<li class="b-empty"><span class="b-no">Undated</span><b>Being dug out of the camera roll</b><small>Filing shortly</small></li>`}</ul>
+    <ul class="shelf">${backMags.map(m => { const { c, p } = m.cover; return `<li><a href="/back/${m.key}"><span class="b-ph"><img src="${src(c, p, p.widths[0])}" alt="${esc(p.title)}" loading="lazy" width="${p.w}" height="${p.h}"><i class="b-mast">${esc(F.siteName)}</i></span><span class="b-no">${esc(monthLong(m.key))}</span><b>${m.stories.map(s => esc(s.c.name)).join(" · ")}</b><small>${m.frames} frames</small></a></li>`; }).join("") || `<li class="b-empty"><span class="b-no">Undated</span><b>Being dug out of the camera roll</b><small>Filing shortly</small></li>`}</ul>
   </div>
 </section>
 
@@ -355,5 +422,5 @@ await fs.writeFile("public/404.html", `${homeHead}
 </body></html>`);
 const base = (cfg.siteUrl || "").replace(/\/$/, "");
 await fs.writeFile("public/robots.txt", `User-agent: *\nDisallow: /admin\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ""}`);
-if (base) await fs.writeFile("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", ...countries.map(c => "/" + c.slug)].map(u => `  <url><loc>${base}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+if (base) await fs.writeFile("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", ...mainIssues.map(c => "/" + c.slug), ...backMags.map(m => "/back/" + m.key)].map(u => `  <url><loc>${base}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`built ${countries.length} countr${countries.length === 1 ? "y" : "ies"}, ${total} photos${dev ? " (dev)" : ""}`);
