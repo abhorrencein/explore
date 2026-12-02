@@ -524,6 +524,61 @@
       "lqip": "data:image/webp;base64,UklGRlABAABXRUJQVlA4IEQBAACQBgCdASoYACAAPtFQokwoJCMiMBgMAQAaCWwAnTKAhvfuDGOc82lO/sc6Dvdi7CZHIAseIx/IENUExpxAAP5V2IPZu1EfRwlEXE3YOx6JmTUowplkOWPG1qVwVInYsQcMNDBHIpU5DfL8q/OGjaYm80zPoivj10gLdklcnlIB8tC9qx2bc10/MUIDYVPdRl+Kkwuv3Az0lelK+Yc+dWrPZ7KsaMqQcAnuXI5QA7rp25UEmIZzMbcI8nQy5QMfKT1jxwrN0zilfV2Nuug6FQqdT8V+SOCFSsrbgz1cXIheXXjkFGmtXVu8tfdcx364NYPIDV6MxN6EeNfg4y/xYmGic81OT6+tKijFPHH3DGKLs9EdkdWyuj+UtkaL+IeOID6vinGPGYpuC8LTXGlmFS0E0GjJ/nkD8FYo3tH2Q9Mw884ogAA=",
       "bytes": 11483920,
       "reviewed": true
+    },
+    {
+      "id": "oj-zoo",
+      "file": "OJ Zoo.jpg",
+      "title": "OJ Zoo",
+      "caption": "",
+      "location": "",
+      "note": "",
+      "v": "479jm",
+      "camera": "Nikon Z5II",
+      "lens": "Nikkor Z 24–200mm f/4–6.3",
+      "focal": "200mm",
+      "aperture": "ƒ/6.3",
+      "shutter": "1/1250",
+      "iso": 2500,
+      "coords": null,
+      "w": 4032,
+      "h": 4032,
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
+      "ext": "webp",
+      "color": "#383333",
+      "lqip": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAADwBACdASoYABgAPtFepE6oJSMiKAqpABoJZQDM0AgsST47p4YczDkNMK738yr80gAA/u6vvt+RW+9pCu1g/1iN870JhsDrJw+w8uRSGIfp7Op2DIg1Qm6hXh/oHsaIXax8hgoscBIc+97FdugUCz046cwuQsmCteOoqTbF0NQWSYmjMWcFJFimfYFslbsufS3ea7Qzx53ylClD+smpOhYtN+4h/GzieiP7NVoMN8IzXGeVVLl1dsKo+N2VoE5titBtgdeCZmO4mzgch7t9YoWObwAAAA==",
+      "bytes": 13648761
+    },
+    {
+      "id": "orchids-ochard-park",
+      "file": "Orchids Ochard Park.jpg",
+      "title": "Orchids Ochard Park",
+      "caption": "",
+      "location": "",
+      "note": "",
+      "hero": true,
+      "v": "47a6f",
+      "camera": "Nikon Z5II",
+      "lens": "Nikkor Z 24–200mm f/4–6.3",
+      "focal": "200mm",
+      "aperture": "ƒ/10",
+      "shutter": "1/80",
+      "iso": 320,
+      "coords": null,
+      "w": 4032,
+      "h": 6048,
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
+      "ext": "webp",
+      "color": "#866974",
+      "lqip": "data:image/webp;base64,UklGRqQBAABXRUJQVlA4IJgBAAAwCQCdASoYACQAPtFYokyoJSMiKqwBABoJbACdMoQQFnlA3fX2jfQjhOOmqtd30CtBlgaWtoQNxf3LBG4f3EblC2nPEjGJmtr6Q9HbEkkBizMcAP5xoDh3YLL6QRkmpI0p2P7ffrOD1sCl6cw6eIhm0/qxY7kkatK4vmhamIbJfkHC+ADHyt/m3g64sSeG1Gb2/Cktr97hrmudqVWxhKk1MZSqqBuKheRvYNNKaUqXktZZdDLHemcvvp5MtpiUh5SbzHIoqxCOI9A7hO4VkKbM+0SK1rvIwLuUSwuV6unZfUBFtQKtE8aVQdJeeoQ2kDIm+Q5+Bjf5BfLQ8Wyi0hTYMEWIJbSEoVvFTLAu66SHVZ4zkCtt6UqEuhUQmP+1EpWWF02BU+uvz+KQ+n4h0sbuiKLDSpv8LFwmqVNAACcmkV5k+M7qbgzU0LRvCS7aFqdt54yAdsL2NpMzOob/IoNpr8yWLAEQojCJ4q8wHhnNCIpnlpOZ5ahsed/tnT4Cw3zSfRLfmO2T/AKxg2PBP4cTIo4CBgNYAAA=",
+      "bytes": 17577106
     }
   ],
   "color": "#D9381E"
