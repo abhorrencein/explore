@@ -322,3 +322,12 @@ main,.essay,.next{overflow-x:clip}
 .fr-course h2::before,.fr-course h2::after{content:"";flex:1;height:3px;background:repeating-linear-gradient(90deg,#F4EF32 0 10px,transparent 10px 16px)}
 .fr-course h2 i{font:500 .8rem/1 var(--mono);font-style:normal;color:#111;background:#F4EF32;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;order:2}
 .fr-course h2::after{order:3}
+/* the wall: shuffled, tight, all food */
+.fr-wall{columns:5 200px;column-gap:3px;padding:3px}
+.fr-d{margin-bottom:3px}
+.fr-d:nth-child(5n+2) figcaption b{font-size:clamp(1.2rem,1.8vw,1.6rem)}
+@media (max-width:767px){.fr-wall{columns:2;column-gap:3px;padding:3px}.fr-d{margin-bottom:3px}}
+.fr-head{padding:1.2rem var(--gut,1.4rem) .9rem;grid-template-columns:1fr auto;align-items:end;gap:.4rem 1.2rem}
+.fr-head h1{font-size:clamp(2.2rem,6vw,4.8rem);grid-column:1/-1}
+.fr-about{grid-column:2;grid-row:2;justify-self:end}
+.fr-about[open]{grid-column:1/-1;justify-self:stretch}
