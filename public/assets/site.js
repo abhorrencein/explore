@@ -247,6 +247,7 @@ if (lb && D.length) {
   root.querySelectorAll(".toc-a").forEach(a => a.addEventListener("click", e => { if (jump(a.hash.slice(1))) { e.preventDefault(); history.replaceState(null, "", a.hash); } }));
   if (location.hash === "#intro" || location.hash === "#about") { n = 1; render(root); }
   else if (!(location.hash.startsWith("#ab-") && jump(location.hash.slice(1)))) render();
+  addEventListener("hashchange", () => location.hash.startsWith("#ab-") && jump(location.hash.slice(1)));
 })();
 
 // ---------- English ⇄ हिंदी: both languages are in the page; this just flips which one shows ----------

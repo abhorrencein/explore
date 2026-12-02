@@ -141,7 +141,7 @@ const MASCOT = `<svg class="masc" viewBox="0 0 120 104" aria-hidden="true">
 </svg>`;
 const toggle = `<button type="button" class="lang-t" aria-label="हिंदी / English">${MASCOT}<span class="bub"><span class="l-en" lang="hi">${esc(HI.ui.toggle_to_hi || "हिंदी")}</span><span class="l-hi" lang="en">${esc(HI.ui.toggle_to_en || "English")}</span></span></button>`;
 const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${LOGO}<span>${esc(cfg.siteName)}</span></a><span class="right">${right}</span></nav>`;
-const foot = `<footer class="foot"><span>${U("foot_by", `${esc(cfg.siteName)} by ${esc(cfg.author || "")}`)}</span><span>${L(esc(cfg.tagline), SITE("tagline"))}</span><span class="ver">${U("version", "Version")} ${esc(String(cfg.version || "1.0"))} — ${U("foot_ver", "officially official")}</span></footer>${toggle}`;
+const foot = `<footer class="foot"><span>${U("foot_by", `${esc(cfg.siteName)} by ${esc(cfg.author || "")}`)}</span><span>${L(esc(cfg.tagline), SITE("tagline"))}</span><a class="ver" href="/#ab-record">${U("version", "Version")} ${esc(String(cfg.version || "1.0"))} — ${U("foot_ver", "officially official")} ▸</a><span class="best">${U("best_viewed", "Best viewed on iPhone (390 × 844 and up), iPad (768–1024 px) and high-res laptop panels (1440 × 900 and up, Retina / 2×). Like it's 1998 and we said Netscape at 800 × 600.")}</span></footer>${toggle}`;
 const lightbox = () => `<div class="lb" hidden>
   <div class="lb-top"><span class="lb-n"></span><div class="lb-btns">
     <button data-a="full">${U("lb_full", "Full resolution")}</button><button data-a="prev" aria-label="Previous">←</button><button data-a="next" aria-label="Next">→</button><button data-a="close" aria-label="Close">✕</button>
