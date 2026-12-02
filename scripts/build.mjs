@@ -303,6 +303,7 @@ ${foot}<script src="/assets/site.js?v=${V}" defer></script></body></html>`);
   const byC = uniq([...food.photos].sort((a, b) => a.file.localeCompare(b.file)).map(p => p.country || "Somewhere")); // in the order we ate our way through them
   const flat = byC.flatMap(n => food.photos.filter(p => (p.country || "Somewhere") === n));
   const data = flat.map((p, i) => ({ id: p.id, n: i + 1, lq: p.lqip, title: p.title, caption: p.caption, location: [p.location, p.country].filter(Boolean).join(", "), hi: hp_(food, p), tech: "", src: largest(food, p), full: fullUrl(food, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
+  const hiName = n => n && (HI.ui?.[`fc_${n}`] || HI.countries?.[countries.find(x => x.name === n && !isFood(x))?.slug]?.name || n);
   const ctryHi = n => { const c = countries.find(x => x.name === n && !isFood(x)); return c ? CT(c, "name") : L(esc(n), HI.ui?.[`fc_${n}`] && esc(HI.ui[`fc_${n}`])); };
   const html = `${head({ title: `Foods from Around the World — ${cfg.siteName}`, desc: "A culinary journey: whatever we have eaten around the world so far, shot on the phone.", og: "" })}
 <body class="foodpage">
@@ -314,7 +315,7 @@ ${topbar(U("food_h", "Foods from Around the World"))}
 </header>
 <main class="fr-list">
 ${byC.length ? byC.map((n, k) => `<section class="fr-c t${k % 4}" id="${esc(n.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}"><h2><span>${pad(k + 1)}</span>${ctryHi(n)}</h2>
-  <div class="fr-g">${food.photos.filter(p => (p.country || "Somewhere") === n).map(p => `<figure class="fr-p">${pic(food, p, "(min-width:768px) 40vw, 100vw")}<figcaption><b>${PT(food, p, "title")}</b>${p.caption ? `<span>${PT(food, p, "caption")}</span>` : ""}<i class="fr-at"><em>${U("had_at", "Had at")}</em> ${p.location ? PT(food, p, "location") : U("had_tbc", "somewhere, to be confirmed")}</i></figcaption></figure>`).join("")}</div></section>`).join("\n")
+  <div class="fr-g">${food.photos.filter(p => (p.country || "Somewhere") === n).map(p => `<figure class="fr-p">${pic(food, p, "(min-width:768px) 40vw, 100vw")}<figcaption><b>${PT(food, p, "title")}</b>${p.caption ? `<span>${PT(food, p, "caption")}</span>` : ""}<i class="fr-at"><em>${U("had_at", "Had at")}</em> ${p.location ? PT(food, p, "location") : L(`Somewhere in ${esc(p.country || "the world")}`, `${esc(hiName(p.country) || "दुनिया")} में कहीं`)}</i></figcaption></figure>`).join("")}</div></section>`).join("\n")
   : `<p class="fr-empty">${U("food_empty", "The kitchen's still warming up. First plates land soon.")}</p>`}
 </main>
 <a class="next" href="/">${LOGO}<span><small>${U("back_all", "Back to all issues")}</small><b>${esc(cfg.siteName)}</b></span></a>
