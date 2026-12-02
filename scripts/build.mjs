@@ -264,6 +264,11 @@ const home = `${homeHead}
   <nav><a href="#issues">Issues</a><i>/</i><a href="#places">Places</a><i>/</i><a href="#about">About</a></nav>
 </header>
 <main>
+${F.intro ? `<section class="what" id="what">
+  <h2 class="what-h">${esc(F.introTitle || "What on earth is this?")}</h2>
+  <div class="what-body">${md(F.intro)}</div>
+  ${F.sidebar ? `<aside class="artdept"><h3>${esc(F.sidebarTitle || "")}</h3>${md(F.sidebar)}</aside>` : ""}
+</section>` : ""}
 <section class="about" id="about">
   <h2 class="sec">Hello<span>.</span></h2>
   ${F.bio ? `<div class="bio">${md(F.bio)}</div>` : ""}

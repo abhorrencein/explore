@@ -52,9 +52,10 @@ export function vivid(hex, light = 0.38, minSat = 0.5) {
 }
 
 // tiny markdown for the bio: paragraphs, *italic*, **bold**, [text](url)
-export const md = t => String(t || "").trim().split(/\n\s*\n/).filter(Boolean).map(par => "<p>" + esc(par.trim())
+export const md = t => String(t || "").trim().split(/\n\s*\n/).filter(Boolean).map(par => (par.trim().startsWith(">") ? "<blockquote>" + mdInline(par.trim().replace(/^>\s?/gm, "")) + "</blockquote>" : "<p>" + mdInline(par.trim()) + "</p>")).join("");
+const mdInline = par => esc(par)
   .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>")
-  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\n/g, "<br>") + "</p>").join("");
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\n/g, "<br>");
 
 // any open.spotify.com track/album/playlist/episode link → embed URL
 export const spotifyEmbed = url => { const m = String(url || "").match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/); return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator` : ""; };
