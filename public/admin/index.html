@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Darkroom</title>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/admin.css?v=5">
+<link rel="stylesheet" href="/assets/admin.css?v=6">
 </head>
 <body class="adm">
 <nav class="mini"><a href="/" class="brand">Darkroom</a>
@@ -107,11 +107,16 @@
       <p class="note">Create one at github.com → Settings → Developer settings → Fine-grained tokens. Give it access to <b>this repo only</b>, with <b>Contents: Read and write</b>.</p>
       <button id="sSave" class="go">Save &amp; test</button>
       <p id="sMsg" class="note"></p>
+      <div class="linkdev">
+        <p class="note"><b>Using a new phone or computer?</b> Each device needs the token once. Make a one-time setup link here, open it on the other device, done. Send it only to yourself (e.g. WhatsApp “Message yourself”) and delete the message after — the link contains your token.</p>
+        <button id="sLink" type="button" class="ghost">Make setup link for another device</button>
+        <input id="sLinkOut" readonly hidden>
+      </div>
     </div>
   </section>
 </main>
 
 <script src="/assets/vendor/exifr.js"></script>
-<script src="/assets/admin.js?v=5" type="module"></script>
+<script src="/assets/admin.js?v=6" type="module"></script>
 </body>
 </html>

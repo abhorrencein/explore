@@ -23,6 +23,16 @@ const markDirty = () => { dirty = true; };
 addEventListener("beforeunload", e => { if (dirty || items.length) { e.preventDefault(); e.returnValue = ""; } });
 
 // ---------------- settings ----------------
+// one-time setup link (#setup=…) from another device: store it, then wipe it from the address bar
+try {
+  const m = location.hash.match(/^#setup=([A-Za-z0-9_-]+)/);
+  if (m) {
+    const got = JSON.parse(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")));
+    if (got.token && got.repo) localStorage.setItem("darkroom", JSON.stringify({ repo: got.repo, branch: got.branch || "main", token: got.token }));
+    history.replaceState(null, "", location.pathname);
+    window.__linked = true;
+  }
+} catch { history.replaceState(null, "", location.pathname); }
 const S = JSON.parse(localStorage.getItem("darkroom") || "{}");
 S.branch ||= "main";
 $("#sRepo").value = S.repo || ""; $("#sBranch").value = S.branch; $("#sToken").value = S.token || "";
@@ -160,16 +170,31 @@ async function processImage(file) {
   return { w: W, h: H, widths, ext, color, lqip, outs };
 }
 
+const GALAXY = { "SM-S92": "Galaxy S24", "SM-S93": "Galaxy S25", "SM-S91": "Galaxy S23", "SM-S90": "Galaxy S22", "SM-G99": "Galaxy S21", "SM-F95": "Galaxy Z Fold6", "SM-F94": "Galaxy Z Fold5", "SM-F74": "Galaxy Z Flip6", "SM-F73": "Galaxy Z Flip5", "SM-A55": "Galaxy A55", "SM-A35": "Galaxy A35", "SM-A54": "Galaxy A54", "SM-A56": "Galaxy A56", "SM-A36": "Galaxy A36" };
+const PHONE_MAKES = /^(apple|samsung|google|oneplus|xiaomi|redmi|poco|oppo|vivo|realme|motorola|nothing|huawei|honor|iqoo|nokia|asus|sony)$/i;
+function phoneName(make, model) {
+  const mk = make.split(" ")[0];
+  if (/^sm-/i.test(model)) { // Samsung reports codes like SM-S928B
+    const k = Object.keys(GALAXY).find(c => model.toUpperCase().startsWith(c));
+    if (k) { const d = model.toUpperCase()[k.length]; return "Samsung " + GALAXY[k] + (/^SM-S9/.test(k) ? ({ 6: "+", 7: "+", 8: " Ultra" }[d] || "") : ""); }
+    return "Samsung " + model;
+  }
+  const cap = /^([a-z]+|[A-Z]+)$/.test(mk) ? mk.charAt(0).toUpperCase() + mk.slice(1).toLowerCase() : mk;
+  return model.toLowerCase().startsWith(mk.toLowerCase()) ? model : `${{ Apple: "", Google: "" }[cap] ?? cap + " "}${model}`.trim();
+}
 async function readExif(file) {
   const x = (await window.exifr.parse(file, { gps: true }).catch(() => null)) || {};
   const make = (x.Make || "").trim(), model = (x.Model || "").trim();
+  const phone = PHONE_MAKES.test(make.split(" ")[0]) || /^(iphone|pixel|sm-|galaxy)/i.test(model);
   const d = x.DateTimeOriginal || x.CreateDate;
   const p2 = n => String(n).padStart(2, "0");
+  const focal = phone && x.FocalLengthIn35mmFormat ? `${Math.round(x.FocalLengthIn35mmFormat)}mm eq.` : x.FocalLength ? `${Math.round(x.FocalLength)}mm` : "";
   return {
-    camera: (model.toLowerCase().startsWith(make.toLowerCase().split(" ")[0]) ? model : [make, model].filter(Boolean).join(" "))
+    camera: phone ? phoneName(make, model) : (model.toLowerCase().startsWith(make.toLowerCase().split(" ")[0]) ? model : [make, model].filter(Boolean).join(" "))
       .replace(/^NIKON\s+/i, "Nikon ").replace(/_2$/, "II").replace(/_3$/, "III"),
-    lens: (x.LensModel || "").trim().replace(/NIKKOR/g, "Nikkor").replace(/(\d)-(\d)/g, "$1–$2").replace(/\s+VR$/, ""),
-    focal: x.FocalLength ? `${Math.round(x.FocalLength)}mm` : "",
+    lens: phone ? "" : (x.LensModel || "").trim().replace(/NIKKOR/g, "Nikkor").replace(/(\d)-(\d)/g, "$1–$2").replace(/\s+VR$/, ""),
+    ...(phone ? { device: "phone" } : {}),
+    focal,
     aperture: x.FNumber ? `ƒ/${x.FNumber}` : "",
     shutter: !x.ExposureTime ? "" : x.ExposureTime >= 1 ? `${+x.ExposureTime.toFixed(1)}s` : `1/${Math.round(1 / x.ExposureTime)}`,
     iso: x.ISO || "",
@@ -189,7 +214,7 @@ const placeName = coords => !coords ? Promise.resolve("") : (geoQueue = geoQueue
   } catch { return ""; }
 }));
 
-const settingsOf = x => [x.focal, x.aperture, x.shutter, x.iso && `ISO ${x.iso}`].filter(Boolean).join(" · ");
+const settingsOf = x => [x.device === "phone" && `📱 ${x.camera}`, x.focal, x.aperture, x.shutter, x.iso && `ISO ${x.iso}`].filter(Boolean).join(" · ");
 const countryName = () => $("#country").value === "__new" ? $("#newName").value : countries.find(c => c.slug === $("#country").value)?.name;
 const tidy = t => t ? t.charAt(0).toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? "" : ".") : "";
 
@@ -288,7 +313,11 @@ async function waitLive(path, needle, log) {
 }
 
 $("#publish").onclick = async () => {
-  if (!S.token) return alert("Add your GitHub token in Settings first.");
+  if (!S.token) { // nothing lost: photos stay queued
+    document.querySelector('[data-tab=settings]').click();
+    $("#sMsg").textContent = "This device isn't connected to GitHub yet. Paste your token here (or open a setup link made on your laptop), then go back to Upload — your photos are still waiting.";
+    return;
+  }
   const btn = $("#publish"), logEl = $("#log"); btn.disabled = true; logEl.hidden = false; logEl.innerHTML = "";
   const log = m => { logEl.innerHTML += m + "\n"; logEl.scrollTop = 1e9; };
   try {
@@ -509,5 +538,14 @@ $("#hSave").onclick = async () => {
 };
 
 // ---------------- boot ----------------
-if (!S.token || !S.repo) document.querySelector('[data-tab=settings]').click();
+$("#sLink").onclick = async () => {
+  if (!S.token) { $("#sMsg").textContent = "Connect this device first, then make the link."; return; }
+  const code = btoa(JSON.stringify({ repo: S.repo, branch: S.branch, token: S.token })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const url = `${location.origin}/admin#setup=${code}`;
+  const out = $("#sLinkOut"); out.hidden = false; out.value = url; out.select();
+  if (navigator.share) { try { await navigator.share({ title: "Darkroom setup", url }); return; } catch {} }
+  try { await navigator.clipboard.writeText(url); $("#sMsg").textContent = "✓ Setup link copied. Open it on the other device."; } catch { $("#sMsg").textContent = "Copy the link below and open it on the other device."; }
+};
+if (window.__linked) { document.querySelector('[data-tab=settings]').click(); $("#sMsg").textContent = S.token ? `✓ This device is now connected to ${S.repo}. Head to Upload.` : "✗ That setup link didn't work."; }
+else if (!S.token || !S.repo) document.querySelector('[data-tab=settings]').click();
 else loadCountries().catch(e => alert(e.message));

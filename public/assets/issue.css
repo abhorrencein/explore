@@ -120,3 +120,5 @@ html{font-family:var(--body)}
 /* long words in narrow sideways-hero panels shrink instead of clipping */
 .tile.sideways figcaption{container-type:inline-size}
 .tile.sideways h3{font-size:min(clamp(2.6rem,5.4vw,6.4rem),21cqi);overflow-wrap:break-word}
+/* phone frames are flagged */
+.dev{display:inline-block;background:#F4EF32;color:#111;border:1.5px solid #111;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 5px;align-self:center}

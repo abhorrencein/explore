@@ -89,3 +89,5 @@
 .picbox{display:flex;flex-direction:column;gap:.6rem;border:1px dashed #cdbfa6;padding:.8rem}
 .picbox img{max-width:220px;max-height:260px;object-fit:contain;border:10px solid #FFCE00;outline:2px solid #111}
 .adm [hidden]{display:none !important}
+.linkdev{border-top:1px dashed #cdbfa6;padding-top:.8rem;display:flex;flex-direction:column;gap:.5rem}
+.linkdev input{font:.75rem var(--mono);width:100%}

@@ -37,7 +37,9 @@ const fullUrl = (c, p) => dev ? `/_originals/${encodeURIComponent(c.folder)}/${e
 // per-photo settings only; body/lens shown once per issue unless a frame used different kit
 let KIT = { camera: "", lens: "" };
 const mostCommon = a => { const m = new Map(); a.filter(Boolean).forEach(v => m.set(v, (m.get(v) || 0) + 1)); return [...m].sort((x, y) => y[1] - x[1])[0]?.[0] || ""; };
-const tech = p => [p.camera !== KIT.camera && p.camera, p.lens !== KIT.lens && p.lens, p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join("  ·  ");
+const isPhone = p => p.device === "phone";
+const devTag = p => isPhone(p) && p.camera ? `<span class="dev">Phone · ${esc(p.camera)}</span>` : "";
+const tech = p => [!isPhone(p) && p.camera !== KIT.camera && p.camera, !isPhone(p) && p.lens !== KIT.lens && p.lens, p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join("  ·  ");
 const ar = p => p.w / p.h;
 const abs = u => (cfg.siteUrl || "").replace(/\/$/, "") + u;
 await fs.mkdir("public/og", { recursive: true });
@@ -108,7 +110,7 @@ function renderSpread(c, sp, k, page, head) {
   </div>${folio}</section>`;
     case "bleed": return `<section class="spread bleed">
   ${fig(c, p, "100vw", "main")}
-  <div class="box"><h2>${esc(p.title)}</h2>${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></div>${folio}</section>`;
+  <div class="box"><h2>${esc(p.title)}</h2>${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${devTag(p)}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></div>${folio}</section>`;
     case "solo": return `<section class="spread solo ${flip}" style="--ar:${ar(p).toFixed(4)};background:${band(p, k + 3)}">
   ${fig(c, p, "(min-width: 900px) 58vw, 100vw", "main")}
   <div class="col"><h3>${esc(p.title)}</h3>${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}${p.location ? `<p class="kicker">${esc(p.location)}</p>` : ""}${tech(p) ? `<p class="tech">${esc(tech(p))}</p>` : ""}</div>${folio}</section>`;
@@ -147,7 +149,9 @@ const lightbox = `<div class="lb" hidden>
 // ---------- country pages ----------
 for (const [ci, c] of countries.entries()) {
   const ordered = [...c.photos];
-  KIT = { camera: mostCommon(ordered.map(p => p.camera)), lens: mostCommon(ordered.map(p => p.lens)) };
+  const kitPool = ordered.filter(p => !isPhone(p)).length ? ordered.filter(p => !isPhone(p)) : ordered;
+  KIT = { camera: mostCommon(kitPool.map(p => p.camera)), lens: mostCommon(kitPool.map(p => p.lens)) };
+  const phones = [...new Set(ordered.filter(isPhone).map(p => p.camera).filter(Boolean))], nPhone = ordered.filter(isPhone).length;
   const ci0 = ordered.findIndex(p => p.cover);
   if (ci0 > 0) ordered.unshift(...ordered.splice(ci0, 1));
   const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
@@ -165,16 +169,17 @@ for (const [ci, c] of countries.entries()) {
     ${p.caption ? `<p class="sub">${esc(p.caption)}</p>` : ""}
     <hr>
     ${p.location ? `<p class="fwhere"><b>${p.feature === "a" ? "Field note" : "Location"}</b><span>◉ ${esc(p.location)}</span></p>` : ""}
+    ${devTag(p) ? `<p class="fwhere">${devTag(p)}</p>` : ""}
     ${t ? `<p class="fstrip">${t.split("  ·  ").map(x => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
     <span class="folio">P.${pad(n * 2 + 2)}</span>
   </figcaption>
 </figure>`; };
   const story = rest.map((p, k) => p.feature ? feat(p) : `<figure class="tile${p.hero ? " hero" : ""}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${band(p, k + 1)}">
   ${pic(c, p, "100vw")}
-  <figcaption><h3>${esc(p.title)}</h3>${p.caption ? `<p class="sub">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></figcaption>
+  <figcaption><h3>${esc(p.title)}</h3>${p.caption ? `<p class="sub">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${devTag(p)}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></figcaption>
 </figure>`).join("\n");
   const next = countries[(ci + 1) % countries.length];
-  const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, tech: tech(p),
+  const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, tech: [isPhone(p) && p.camera && `Phone · ${p.camera}`, tech(p)].filter(Boolean).join("  ·  "),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
 
   const og = await ogCard(c, cover, c.slug);
@@ -191,7 +196,7 @@ ${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
     <p class="issue">Issue ${pad(c.issue)}</p>
     <h1 class="cname">${esc(c.name)}</h1>
     ${c.intro ? `<p class="dek">${esc(c.intro)}</p>` : ""}
-    <p class="by">Photographs by ${esc(cfg.author || "")} &nbsp;·&nbsp; ${ordered.length} frames${KIT.camera ? `<br>Shot on ${esc([KIT.camera, KIT.lens].filter(Boolean).join(", "))}` : ""}</p>
+    <p class="by">Photographs by ${esc(cfg.author || "")} &nbsp;·&nbsp; ${ordered.length} frames${KIT.camera ? `<br>Shot on ${esc([KIT.camera, KIT.lens].filter(Boolean).join(", "))}` : ""}${nPhone && phones.length && !phones.includes(KIT.camera) ? `<br>+ ${nPhone} on ${esc(phones.join(" & "))}` : ""}</p>
     ${spotifyEmbed(c.spotify) ? `<div class="sound"><p class="sound-lbl">♫ Soundtrack for this issue</p><iframe src="${spotifyEmbed(c.spotify)}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Issue soundtrack"></iframe></div>` : ""}
     <div class="inside">${teaser.map(p => `<a href="#${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[0])}" alt="" loading="lazy"><span>${esc(p.title)}</span></a>`).join("")}</div>
   </div>
