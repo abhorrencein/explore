@@ -18,7 +18,8 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 const monthOf = c => { const m = /^(\d{4})-(\d{2})/.exec(c.month || ""); return m ? `${MON[+m[2] - 1]} ${m[1]}` : ""; };
 const short = c => isBack(c) ? (monthOf(c) || `B${pad(c.issue)}`) : `${U("vol", "Vol.")} ${vol(c.issue)}`;
 const label = c => isBack(c) ? `Back Issue · ${monthOf(c) || `B${pad(c.issue)}`}` : `${U("volume", "Volume")} ${vol(c.issue)}`;
-const mainIssues = countries.filter(c => !isBack(c)), backIssues = countries.filter(isBack).sort((a, b) => (a.month || "").localeCompare(b.month || "") || a.issue - b.issue);
+const isFood = c => c.series === "food", food = countries.find(isFood) || { slug: "food", name: "Field Rations", folder: "Field Rations", photos: [] };
+const mainIssues = countries.filter(c => !isBack(c) && !isFood(c)), backIssues = countries.filter(isBack).sort((a, b) => (a.month || "").localeCompare(b.month || "") || a.issue - b.issue);
 
 // ---------- static assets ----------
 await fs.mkdir("public/assets/vendor", { recursive: true });
@@ -153,6 +154,7 @@ const lightbox = () => `<div class="lb" hidden>
 
 // ---------- country pages ----------
 for (const [ci, c] of countries.entries()) {
+  if (isFood(c)) continue; // the food shelf has its own page
   if (isBack(c)) { // back-issue countries live inside their month's issue; keep /slug as a pointer
     const key = c.month || "undated";
     await fs.mkdir(`public/${c.slug}`, { recursive: true });
@@ -295,6 +297,36 @@ ${lightbox()}
 ${foot}<script src="/assets/site.js?v=${V}" defer></script></body></html>`);
 }
 
+// ---------- Field Rations: the food shelf. One plate per country, all phone, untouched; grouped by country of the dish ----------
+{
+  const order = [...mainIssues, ...backIssues].map(c => c.name);
+  const byC = uniq(food.photos.map(p => p.country || "Somewhere")).sort((a, b) => ((order.indexOf(a) + 1) || 99) - ((order.indexOf(b) + 1) || 99));
+  const flat = byC.flatMap(n => food.photos.filter(p => (p.country || "Somewhere") === n));
+  const data = flat.map((p, i) => ({ id: p.id, n: i + 1, lq: p.lqip, title: p.title, caption: p.caption, location: [p.location, p.country].filter(Boolean).join(", "), hi: hp_(food, p), tech: [phoneLine(p), tech(p)].filter(Boolean).join("  ·  "), src: largest(food, p), full: fullUrl(food, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
+  const ctryHi = n => { const c = countries.find(x => x.name === n && !isFood(x)); return c ? CT(c, "name") : esc(n); };
+  const html = `${head({ title: `Field Rations — ${cfg.siteName}`, desc: "A culinary journey: one national dish (or near enough) per country, shot on the phone.", og: "" })}
+<body class="foodpage">
+${topbar(U("food_h", "Field Rations"))}
+<header class="fr-head">
+  <p class="fr-k">${U("food_k", "New: a culinary journey")}</p>
+  <h1>${U("food_h", "Field Rations")}</h1>
+  <div class="fr-intro">${LB(md(cfg.foodIntro || ""), SITE("foodIntro") && md(SITE("foodIntro")))}</div>
+</header>
+<main class="fr-list">
+${byC.length ? byC.map((n, k) => `<section class="fr-c t${k % 4}" id="${esc(n.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}"><h2><span>${pad(k + 1)}</span>${ctryHi(n)}</h2>
+  <div class="fr-g">${food.photos.filter(p => (p.country || "Somewhere") === n).map(p => `<figure class="fr-p">${pic(food, p, "(min-width:768px) 40vw, 100vw")}<figcaption><b>${PT(food, p, "title")}</b>${p.caption ? `<span>${PT(food, p, "caption")}</span>` : ""}${p.location ? `<i>◉ ${PT(food, p, "location")}</i>` : ""}${devTag(p)}</figcaption></figure>`).join("")}</div></section>`).join("\n")
+  : `<p class="fr-empty">${U("food_empty", "The kitchen's still warming up. First plates land soon.")}</p>`}
+</main>
+<a class="next" href="/">${LOGO}<span><small>${U("back_all", "Back to all issues")}</small><b>${esc(cfg.siteName)}</b></span></a>
+${foot}
+${lightbox()}
+<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
+<script src="/assets/site.js?v=${V}" defer></script>
+</body></html>`;
+  await fs.mkdir("public/food", { recursive: true });
+  await fs.writeFile("public/food/index.html", html);
+}
+
 // ---------- home: 1994 maximalist travel-magazine cover ----------
 const total = mainIssues.reduce((s, c) => s + c.photos.filter(p => !isPhone(p)).length, 0); // Nikon frames only
 const F = cfg;
@@ -350,7 +382,7 @@ const home0 = `${homeHead}
 <body class="mag">
 <header class="mast">
   <a class="logo" href="/"><svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg><span><b>${esc(F.siteName)}</b><small>by ${esc(F.author || "")} — ${L(esc(F.tagline), SITE("tagline"))}</small></span></a>
-  <nav><a href="#issues">${U("nav_volumes", "Volumes")}</a><i>/</i><a href="#intro" class="ur-open">${U("nav_about", "About")}</a><i>/</i><a href="#places">${U("nav_places", "Places")}</a></nav>
+  <nav><a href="#issues">${U("nav_volumes", "Volumes")}</a><i>/</i><a href="#intro" class="ur-open">${U("nav_about", "About")}</a><i>/</i><a href="/food">${U("nav_food", "Food")}</a><i>/</i><a href="#places">${U("nav_places", "Places")}</a></nav>
 </header>
 <div class="teaser"><p>${U("teaser", `<b>${esc(F.siteName)}</b> is a photo journal by ${esc(F.author || "")}, one country at a time.`)}</p><a href="#intro" class="ur-open">${U("teaser_btn", "What on earth is this? ▸")}</a></div>
 <main>
@@ -359,6 +391,7 @@ const home0 = `${homeHead}
 ${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Nothing developed yet.</p>`}
 </div>
 ${(() => { const svg = regionMap(mainIssues, backIssues); return svg ? `<section class="mapsec" id="map"><h2 class="sec">${U("map_h", "The map")}<span>.</span></h2><p class="map-s">${U("map_s", "Everywhere so far, roughly. Yellow: the Volumes, click to go. Pencil hatching: been there before the Nikon. Not to scale, barely to anything.")}</p>${svg}</section>` : ""; })()}
+<section class="food-tease"><a href="/food"><span class="ft-k">${U("food_k", "New: a culinary journey")}</span><b>${U("food_h", "Field Rations")}</b><span class="ft-s">${food.photos.length ? `${uniq(food.photos.map(p => p.country)).length} ${U("food_n", "countries, one plate each, all shot on the phone")}` : U("food_soon", "One plate per country, shot on the phone. The kitchen's warming up.")} ▸</span></a>${food.photos.slice(0, 4).map(p => hp(food, p, "15vw")).join("")}</section>
 <section class="issues next-up"><div class="iss next"><span class="no">${U("vol", "Vol.")} ${vol((mainIssues.at(-1)?.issue || 0) + 1)}</span><b>${U("darkroom", "In the darkroom")}</b><small>${U("next_volume", "Next volume developing")}</small></div></section>
 
 <div class="unravel" id="intro">
@@ -478,5 +511,5 @@ ${foot}
 </body></html>`);
 const base = (cfg.siteUrl || "").replace(/\/$/, "");
 await fs.writeFile("public/robots.txt", `User-agent: *\nDisallow: /admin\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ""}`);
-if (base) await fs.writeFile("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", ...mainIssues.map(c => "/" + c.slug)].map(u => `  <url><loc>${base}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+if (base) await fs.writeFile("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/food", ...mainIssues.map(c => "/" + c.slug)].map(u => `  <url><loc>${base}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`built ${countries.length} countr${countries.length === 1 ? "y" : "ies"}, ${total} photos${dev ? " (dev)" : ""}`);

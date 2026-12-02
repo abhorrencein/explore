@@ -81,7 +81,7 @@ async function loadCountries() {
   if (!S.repo || !S.token) return;
   const list = (await ghJSON(`/contents/content?ref=${S.branch}`, { allow404: true })) || [];
   countries = (await Promise.all(list.filter(f => f.name.endsWith(".json")).map(async f => JSON.parse(await readFile(f.path))))).sort((a, b) => a.issue - b.issue);
-  const opts = countries.map(c => `<option value="${c.slug}">${esc(c.name)}${c.series === "back" ? ` (Back Issue · ${c.month || "undated"})` : ""}</option>`).join("");
+  const opts = countries.map(c => `<option value="${c.slug}">${esc(c.name)}${c.series === "back" ? ` (Back Issue · ${c.month || "undated"})` : c.series === "food" ? " (food · phone)" : ""}</option>`).join("");
   $("#country").innerHTML = opts + `<option value="__new">+ New country…</option>`;
   $("#mCountry").innerHTML = opts;
   if (!countries.length) $("#country").value = "__new";
@@ -312,11 +312,12 @@ async function waitLive(path, needle, log) {
 }
 
 const isBackTarget = () => { const v = $("#country").value; return v === "__new" ? $("#newSeries").value === "back" : countries.find(c => c.slug === v)?.series === "back"; };
+const isFoodTarget = () => countries.find(c => c.slug === $("#country").value)?.series === "food";
 function syncCtry() { // back issues are months: each photo can belong to a different country of that trip
-  const on = isBackTarget(), v = $("#country").value, base = v === "__new" ? countries.find(() => false) : countries.find(c => c.slug === v);
+  const food = isFoodTarget(), on = isBackTarget() || food, v = $("#country").value, base = v === "__new" ? countries.find(() => false) : countries.find(c => c.slug === v);
   const month = v === "__new" ? $("#newMonth").value : base?.month;
-  $("#ctryList").innerHTML = countries.filter(c => c.series === "back" && c.month === month).map(c => `<option value="${esc(c.name)}">`).join("");
-  document.querySelectorAll(".card .ctry").forEach(l => { l.hidden = !on; l.querySelector("input").placeholder = v === "__new" ? ($("#newName").value || "Country") : (base?.name || "Country"); });
+  $("#ctryList").innerHTML = [...new Set(countries.filter(c => food ? c.series !== "food" : c.series === "back" && c.month === month).map(c => c.name))].map(n => `<option value="${esc(n)}">`).join("");
+  document.querySelectorAll(".card .ctry").forEach(l => { l.hidden = !on; l.querySelector("input").placeholder = food ? "Country of the dish" : v === "__new" ? ($("#newName").value || "Country") : (base?.name || "Country"); });
 }
 ["#country", "#newSeries", "#newMonth", "#newName"].forEach(id => $(id).addEventListener("input", syncCtry));
 
@@ -346,7 +347,7 @@ $("#publish").onclick = async () => {
     }
 
     // group photos by country (only back issues can split; volumes are always one country)
-    const back = c.series === "back", groups = new Map([[c.name.toLowerCase(), { c, fresh: [] }]]);
+    const back = c.series === "back", food = c.series === "food", groups = new Map([[c.name.toLowerCase(), { c, fresh: [] }]]);
     let nextNo = Math.max(c.issue, ...countries.filter(x => x.series === "back").map(x => x.issue));
     async function groupFor(name) {
       const key = name.toLowerCase(); if (groups.has(key)) return groups.get(key);
@@ -359,7 +360,7 @@ $("#publish").onclick = async () => {
       }
       groups.set(key, g); return g;
     }
-    const site = back ? JSON.parse(await readFile("site.config.json") || "{}") : {};
+    const site = back || food ? JSON.parse(await readFile("site.config.json") || "{}") : {};
 
     const files = [];
     items.sort((a, b) => (a.exif.taken || "").localeCompare(b.exif.taken || ""));
@@ -376,9 +377,9 @@ $("#publish").onclick = async () => {
       const { outs, ...meta } = img;
       const clean = await stripJpeg(it.file);
       const { taken, coords, ...exif } = it.exif; // capture time and GPS are used locally only (ordering, place name), never published
-      if (back && !exif.camera) Object.assign(exif, { device: "phone", camera: site.backPhone || "Phone", lens: "" }); // exports often lose EXIF
+      if ((back || food) && !exif.camera) Object.assign(exif, { device: "phone", camera: site.backPhone || "Phone", lens: "" }); // exports often lose EXIF
       const v = Date.now().toString(36).slice(-5);
-      g.fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), ...(it.note.trim() ? { note: it.note.trim() } : {}), ...(it.hero ? { hero: true } : {}), v, ...(it.alt ? { alt: it.alt } : {}), ...exif, ...meta, bytes: clean.size });
+      g.fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), ...(it.note.trim() ? { note: it.note.trim() } : {}), ...(it.hero ? { hero: true } : {}), ...(food && (it.ctry || "").trim() ? { country: it.ctry.trim() } : {}), ...(food ? { device: "phone" } : {}), v, ...(it.alt ? { alt: it.alt } : {}), ...exif, ...meta, bytes: clean.size });
       files.push({ path: `originals/${gc.folder}/${it.file.name}`, blob: clean });
       for (const o of outs) files.push({ path: `public/img/${gc.slug}/${imgName({ id, v, ext: img.ext }, o.w)}`, blob: o.blob });
       status(it, "ready to commit", "ok");
@@ -393,7 +394,7 @@ $("#publish").onclick = async () => {
     log("✓ committed — tell Claude in chat and it'll review these");
     items.forEach(i => i.el.classList.add("done"));
     await loadCountries(); $("#country").value = touched[0].c.slug; toggleNew(); syncCtry();
-    await waitLive(back ? `/back/${c.month}` : `/${c.slug}`, sha, log);
+    await waitLive(back ? `/back/${c.month}` : food ? "/food" : `/${c.slug}`, sha, log);
     items.forEach(i => { URL.revokeObjectURL(i.url); i.el.remove(); }); items = []; updateBar();
     btn.textContent = "Publish →";
   } catch (e) {
