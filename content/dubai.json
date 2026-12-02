@@ -1,0 +1,40 @@
+{
+  "name": "Dubai",
+  "folder": "Dubai",
+  "slug": "dubai",
+  "issue": 1,
+  "series": "back",
+  "month": "2023-07",
+  "intro": "Two days of glass, heat and very wide roads.",
+  "photos": [
+    {
+      "id": "img-20230702-235846-339",
+      "file": "IMG_20230702_235846_339.jpg",
+      "title": "Ten Lanes to the Future",
+      "caption": "Sheikh Zayed Road at noon: towers on one side, more towers on the other.",
+      "location": "Sheikh Zayed Road, Dubai",
+      "note": "",
+      "v": "6h079",
+      "camera": "Samsung Galaxy S22 Ultra",
+      "lens": "",
+      "focal": "",
+      "aperture": "",
+      "shutter": "",
+      "iso": "",
+      "coords": null,
+      "w": 4000,
+      "h": 3000,
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
+      "ext": "webp",
+      "color": "#9facb2",
+      "lqip": "data:image/webp;base64,UklGRpgCAABXRUJQVlA4WAoAAAAgAAAAFwAAEQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggqgAAAPAEAJ0BKhgAEgA+0VynTiglI6IoCqkAGgllALDsD2dFT9WibRHbX4NPoQH2AHJ+hAD+uDWWpiJ6bKuw4x1bU9utKtGLg6Ln4bahwvBQEIZItfGhsvK++Fd/9BzopGUIlgzdWvujBu5geR6IXxo5yOGW0zp4fYWYPK27hOGfGax9K6+QtzXyHnw7aBbjBxaYTETQUUzDV7ZmVrgIQME+QbjuXKPRWCo2AAAA",
+      "bytes": 2295119,
+      "device": "phone",
+      "reviewed": true
+    }
+  ]
+}

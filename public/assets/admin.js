@@ -81,7 +81,7 @@ async function loadCountries() {
   if (!S.repo || !S.token) return;
   const list = (await ghJSON(`/contents/content?ref=${S.branch}`, { allow404: true })) || [];
   countries = (await Promise.all(list.filter(f => f.name.endsWith(".json")).map(async f => JSON.parse(await readFile(f.path))))).sort((a, b) => a.issue - b.issue);
-  const opts = countries.map(c => `<option value="${c.slug}">${esc(c.name)}${c.series === "back" ? " (Back Issue)" : ""}</option>`).join("");
+  const opts = countries.map(c => `<option value="${c.slug}">${esc(c.name)}${c.series === "back" ? ` (Back Issue · ${c.month || "undated"})` : ""}</option>`).join("");
   $("#country").innerHTML = opts + `<option value="__new">+ New country…</option>`;
   $("#mCountry").innerHTML = opts;
   if (!countries.length) $("#country").value = "__new";
@@ -233,6 +233,7 @@ function card(item) {
   el.innerHTML = `<div class="thumb"><img src="${item.url}" alt=""><div class="meta">${esc(item.file.name)} · ${(item.file.size / 1048576).toFixed(1)} MB<span class="tech"></span></div></div>
     <div class="f">
       <div class="st"><span class="dot"></span><span class="msg">reading…</span></div>
+      <label class="ctry" hidden>Country — for multi-country back issues <input data-k="ctry" list="ctryList"></label>
       ${FIELDS.map(([k, l, t]) => `<label>${l} ${t === "input" ? `<input data-k="${k}">` : `<textarea data-k="${k}" rows="2"></textarea>`}</label>`).join("")}
       <div class="acts">
         <label class="chk"><input type="checkbox" data-k="hero"> Hero — give it its own spread</label>
@@ -265,8 +266,8 @@ async function addFiles(list) {
   });
   if (rejected.length) alert("Skipped — only JPEG, PNG or WebP:\n" + rejected.join("\n"));
   for (const file of fresh) {
-    const item = { file, title: "", caption: "", location: "", note: "", hero: false, alt: "", gps: "", exif: {}, touched: new Set(), url: URL.createObjectURL(file) };
-    items.push(item); $("#cards").append(card(item)); updateBar();
+    const item = { file, ctry: "", title: "", caption: "", location: "", note: "", hero: false, alt: "", gps: "", exif: {}, touched: new Set(), url: URL.createObjectURL(file) };
+    items.push(item); $("#cards").append(card(item)); updateBar(); syncCtry();
   }
   // develop a few at a time
   const queue = items.filter(i => fresh.includes(i.file));
@@ -312,6 +313,15 @@ async function waitLive(path, needle, log) {
   log("… still deploying. Check back in a minute.");
 }
 
+const isBackTarget = () => { const v = $("#country").value; return v === "__new" ? $("#newSeries").value === "back" : countries.find(c => c.slug === v)?.series === "back"; };
+function syncCtry() { // back issues are months: each photo can belong to a different country of that trip
+  const on = isBackTarget(), v = $("#country").value, base = v === "__new" ? countries.find(() => false) : countries.find(c => c.slug === v);
+  const month = v === "__new" ? $("#newMonth").value : base?.month;
+  $("#ctryList").innerHTML = countries.filter(c => c.series === "back" && c.month === month).map(c => `<option value="${esc(c.name)}">`).join("");
+  document.querySelectorAll(".card .ctry").forEach(l => { l.hidden = !on; l.querySelector("input").placeholder = v === "__new" ? ($("#newName").value || "Country") : (base?.name || "Country"); });
+}
+["#country", "#newSeries", "#newMonth", "#newName"].forEach(id => $(id).addEventListener("input", syncCtry));
+
 $("#publish").onclick = async () => {
   if (!S.token) { // nothing lost: photos stay queued
     document.querySelector('[data-tab=settings]').click();
@@ -324,9 +334,12 @@ $("#publish").onclick = async () => {
     let c, isNew = $("#country").value === "__new";
     if (isNew) {
       const name = $("#newName").value.trim(); if (!name) throw new Error("Give the new country a name.");
-      const s = slug(name);
       const series = $("#newSeries").value, shelf = countries.filter(x => (x.series || "") === series);
-      c = countries.find(x => x.slug === s) || { name, folder: name, slug: s, issue: Math.max(0, ...shelf.map(x => x.issue)) + 1, ...(series ? { series } : {}), ...(series && $("#newMonth").value ? { month: $("#newMonth").value } : {}), intro: $("#newIntro").value.trim(), photos: [] };
+      if (series === "back" && !$("#newMonth").value) throw new Error("Back Issues need the month of travel.");
+      c = { name, folder: name, slug: slug(name), issue: Math.max(0, ...shelf.map(x => x.issue)) + 1, ...(series ? { series } : {}), ...(series ? { month: $("#newMonth").value } : {}), intro: $("#newIntro").value.trim(), photos: [] };
+      const clash = countries.find(x => x.slug === c.slug);
+      if (clash && (clash.series || "") === series && clash.month === c.month) c = JSON.parse(await readFile(`content/${clash.slug}.json`) || "null") || clash;
+      else if (clash) { c.slug = `${c.slug}-${c.month || c.issue}`; c.folder = `${name} ${c.month || ""}`.trim(); }
       c.color ||= PALETTE[(c.issue - 1) % PALETTE.length];
     } else {
       if (!countries.length) { await loadCountries(); throw new Error("Issues weren't loaded on this device yet — they are now. Pick the country at the top, then hit Retry."); }
@@ -334,36 +347,55 @@ $("#publish").onclick = async () => {
       c = JSON.parse(await readFile(`content/${slugSel}.json`) || "null") || structuredClone(countries.find(x => x.slug === slugSel));
     }
 
-    const files = [], fresh = [];
+    // group photos by country (only back issues can split; volumes are always one country)
+    const back = c.series === "back", groups = new Map([[c.name.toLowerCase(), { c, fresh: [] }]]);
+    let nextNo = Math.max(c.issue, ...countries.filter(x => x.series === "back").map(x => x.issue));
+    async function groupFor(name) {
+      const key = name.toLowerCase(); if (groups.has(key)) return groups.get(key);
+      const ex = countries.find(x => x.series === "back" && x.month === c.month && x.name.toLowerCase() === key);
+      let g;
+      if (ex) g = { c: JSON.parse(await readFile(`content/${ex.slug}.json`) || "null") || structuredClone(ex), fresh: [] };
+      else {
+        let sl = slug(name); if (countries.some(x => x.slug === sl) || [...groups.values()].some(x => x.c.slug === sl)) sl = `${sl}-${c.month}`;
+        g = { c: { name, folder: countries.some(x => x.folder === name) ? `${name} ${c.month}` : name, slug: sl, issue: ++nextNo, series: "back", month: c.month, intro: "", photos: [] }, fresh: [] };
+      }
+      groups.set(key, g); return g;
+    }
+    const site = back ? JSON.parse(await readFile("site.config.json") || "{}") : {};
+
+    const files = [];
     items.sort((a, b) => (a.exif.taken || "").localeCompare(b.exif.taken || ""));
     for (const [n, it] of items.entries()) {
       if (it.skip) { log(`  skipped ${it.file.name} (too large)`); continue; }
-      if (c.photos.some(p => p.file === it.file.name)) { log(`  skipped ${it.file.name} (already in ${c.name})`); continue; }
-      log(`processing ${n + 1}/${items.length} · ${it.file.name}`);
+      const g = back && (it.ctry || "").trim() ? await groupFor(it.ctry.trim()) : groups.get(c.name.toLowerCase()), gc = g.c;
+      if (gc.photos.some(p => p.file === it.file.name)) { log(`  skipped ${it.file.name} (already in ${gc.name})`); continue; }
+      log(`processing ${n + 1}/${items.length} · ${it.file.name}${back ? ` → ${gc.name}` : ""}`);
       status(it, "processing…", "busy");
       const img = await processImage(it.file);
       const title = it.title.trim() || stem(it.file.name);
       let id = slug(title) || slug(stem(it.file.name)), k = 2;
-      while ([...c.photos, ...fresh].some(p => p.id === id)) id = `${slug(title)}-${k++}`;
+      while ([...gc.photos, ...g.fresh].some(p => p.id === id)) id = `${slug(title)}-${k++}`;
       const { outs, ...meta } = img;
       const clean = await stripJpeg(it.file);
       const { taken, ...exif } = it.exif; // capture time is used for ordering only, never published
+      if (back && !exif.camera) Object.assign(exif, { device: "phone", camera: site.backPhone || "Phone", lens: "" }); // exports often lose EXIF
       const v = Date.now().toString(36).slice(-5);
-      fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), note: it.note.trim(), ...(it.hero ? { hero: true } : {}), v, ...(it.alt ? { alt: it.alt } : {}), ...exif, ...meta, bytes: clean.size });
-      files.push({ path: `originals/${c.folder}/${it.file.name}`, blob: clean });
-      for (const o of outs) files.push({ path: `public/img/${c.slug}/${imgName({ id, v, ext: img.ext }, o.w)}`, blob: o.blob });
+      g.fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), note: it.note.trim(), ...(it.hero ? { hero: true } : {}), v, ...(it.alt ? { alt: it.alt } : {}), ...exif, ...meta, bytes: clean.size });
+      files.push({ path: `originals/${gc.folder}/${it.file.name}`, blob: clean });
+      for (const o of outs) files.push({ path: `public/img/${gc.slug}/${imgName({ id, v, ext: img.ext }, o.w)}`, blob: o.blob });
       status(it, "ready to commit", "ok");
     }
-    if (!fresh.length) throw new Error("Nothing new to publish.");
-    if (c.series === "back" && c.photos.length + fresh.length > 10) throw new Error(`Back Issues are toasties: max 10 frames per country. ${c.name} has ${c.photos.length}, you're adding ${fresh.length}. Drop ${c.photos.length + fresh.length - 10}.`);
-    c.photos.push(...fresh); // new frames go to the end, in capture order — reorder in Manage
-    files.push({ path: `content/${c.slug}.json`, blob: jsonBlob(c) });
-    log(`committing ${fresh.length} photo${fresh.length > 1 ? "s" : ""} to ${S.repo}…`);
-    const sha = await commit(files, [], `${c.name}: add ${fresh.map(p => p.title).join(", ")}`.slice(0, 200), log);
+    const touched = [...groups.values()].filter(g => g.fresh.length);
+    if (!touched.length) throw new Error("Nothing new to publish.");
+    for (const g of touched) if (g.c.series === "back" && g.c.photos.length + g.fresh.length > 10) throw new Error(`Back Issues are toasties: max 10 frames per country. ${g.c.name} has ${g.c.photos.length}, you're adding ${g.fresh.length}. Drop ${g.c.photos.length + g.fresh.length - 10}.`);
+    for (const g of touched) { g.c.photos.push(...g.fresh); files.push({ path: `content/${g.c.slug}.json`, blob: jsonBlob(g.c) }); }
+    const total = touched.reduce((n, g) => n + g.fresh.length, 0);
+    log(`committing ${total} photo${total > 1 ? "s" : ""} to ${S.repo}…`);
+    const sha = await commit(files, [], `${touched.map(g => g.c.name).join(", ")}: add ${touched.flatMap(g => g.fresh.map(p => p.title)).join(", ")}`.slice(0, 200), log);
     log("✓ committed — now tell Claude in chat: it'll review these and suggest titles, places & heroes");
     items.forEach(i => i.el.classList.add("done"));
-    await loadCountries(); $("#country").value = c.slug; toggleNew();
-    await waitLive(`/${c.slug}`, sha, log);
+    await loadCountries(); $("#country").value = touched[0].c.slug; toggleNew(); syncCtry();
+    await waitLive(back ? `/back/${c.month}` : `/${c.slug}`, sha, log);
     items.forEach(i => { URL.revokeObjectURL(i.url); i.el.remove(); }); items = []; updateBar();
     btn.textContent = "Publish →";
   } catch (e) {

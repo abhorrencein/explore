@@ -1,0 +1,40 @@
+{
+  "name": "Jordan",
+  "folder": "Jordan",
+  "slug": "jordan",
+  "issue": 3,
+  "series": "back",
+  "month": "2023-07",
+  "intro": "One day, one canyon, one very famous facade.",
+  "photos": [
+    {
+      "id": "img-20230721-172259-790",
+      "file": "IMG_20230721_172259_790.jpg",
+      "title": "The Treasury, Finally",
+      "caption": "Al-Khazneh, carved into rose-red sandstone, with the crowd it deserves.",
+      "location": "Petra",
+      "note": "",
+      "v": "6h69i",
+      "camera": "Samsung Galaxy S22 Ultra",
+      "lens": "",
+      "focal": "",
+      "aperture": "",
+      "shutter": "",
+      "iso": "",
+      "coords": null,
+      "w": 1440,
+      "h": 1440,
+      "widths": [
+        960,
+        1440
+      ],
+      "ext": "webp",
+      "color": "#926149",
+      "lqip": "data:image/webp;base64,UklGRs4CAABXRUJQVlA4WAoAAAAgAAAAFwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg4AAAALAFAJ0BKhgAGAA+0VykTqglIyIoCqkAGglAE6ZtECl4T7ostv+T1h0+/xo85K2X3/zkGkb0QAD+cWRJY1SCB/xh62RNPjTUalNGlRUt9NvYiBpYEQxLPGMt/D9HohjeyuMYOXoIChlR9LkbWdPwxYXBI4ugLuEvmg1p9MvooRlQJOrSmBIPr5Z6Ys7pM42/Vs8KBeSEulnYKnEKnz2ecVnH8kV/gM80fO8GXeK4ffhMvwpTWbCxHOQZRS1vuZlasg7MDyJJ3tIDIwtpu2IcIUxVYJX/OrBdQkvLGMZ+nAAA",
+      "bytes": 367168,
+      "device": "phone",
+      "reviewed": true,
+      "cover": true
+    }
+  ]
+}

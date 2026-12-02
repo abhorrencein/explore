@@ -249,8 +249,9 @@ const byMonth = new Map();
 for (const c of backIssues) { const k = c.month || "undated"; byMonth.set(k, [...(byMonth.get(k) || []), c]); }
 const backMags = [...byMonth.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([key, cs]) => {
   const stories = cs.map(c => ({ c, ps: c.photos.slice(0, TOAST) }));
-  const lead = stories[0], cv = lead.ps.find(p => p.cover) || lead.ps.find(p => ar(p) < 1) || lead.ps[0];
-  return { key, stories, cover: { c: lead.c, p: cv }, frames: stories.reduce((n, s) => n + s.ps.length, 0) };
+  const flat = stories.flatMap(s => s.ps.map(p => ({ c: s.c, p })));
+  const pick = flat.find(x => x.p.cover) || flat.find(x => ar(x.p) <= 1.05) || flat[0];
+  return { key, stories, cover: pick, frames: stories.reduce((n, s) => n + s.ps.length, 0) };
 });
 for (const [mi, m] of backMags.entries()) {
   const { c: cc, p: cp } = m.cover, all = m.stories.flatMap(s => s.ps.map(p => ({ c: s.c, p })));
