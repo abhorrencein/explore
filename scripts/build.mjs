@@ -358,20 +358,29 @@ const home = `${homeHead}
 <body class="mag">
 <header class="mast">
   <a class="logo" href="/"><svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg><span><b>${esc(F.siteName)}</b><small>by ${esc(F.author || "")} — ${esc(F.tagline)}</small></span></a>
-  <nav><a href="#issues">Volumes</a><i>/</i><a href="#back-issues">Back</a><i>/</i><a href="#places">Places</a><i>/</i><a href="#about">About</a></nav>
+  <nav><a href="#issues">Volumes</a><i>/</i><a href="#intro" class="ur-open">About</a><i>/</i><a href="#back-issues">Back</a><i>/</i><a href="#places">Places</a></nav>
 </header>
+<div class="teaser"><p><b>${esc(F.siteName)}</b> is a photo journal by ${esc(F.author || "")}, one country at a time.</p><a href="#intro" class="ur-open">What on earth is this? ▸</a></div>
 <main>
 <h1 class="vh">${esc(F.siteName)} — a visual diary by ${esc(F.author || "")}</h1>
+<div id="issues">
+${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Nothing developed yet.</p>`}
+</div>
+<section class="issues next-up"><div class="iss next"><span class="no">Vol. ${vol((mainIssues.at(-1)?.issue || 0) + 1)}</span><b>In the darkroom</b><small>Next volume developing</small></div></section>
+
+<div class="unravel" id="intro">
 ${F.intro ? `<section class="what" id="what">
   <h2 class="what-h">${esc(F.introTitle || "What on earth is this?")}</h2>
+  <p class="what-tease">A long story, folded up. Open it a bit at a time, or skip it and keep looking at the pictures.</p>
   <div class="what-body">${(() => {
     // "[[claude]]" in the intro = where Claude barges in; without it the box sits at the end
     const box = F.sidebar ? `<aside class="artdept"><p class="scratch">${esc(F.sidebarTitle || "Record scratch")}</p>${md(F.sidebar)}</aside>` : "";
     const [a, b] = String(F.intro).split(/\n*\[\[claude\]\]\n*/);
-    return b === undefined ? md(a) + box : md(a) + box + `<div class="resume">${md(b)}</div>`;
+    const stepBox = box.replace('<aside class="artdept"', '<aside class="artdept" data-step');
+    return `<div data-step>${md(a)}</div>` + stepBox + (b === undefined ? "" : `<div class="resume" data-step>${md(b)}</div>`);
   })()}</div>
 </section>` : ""}
-<section class="about" id="about">
+<section class="about" id="about" data-later>
   <h2 class="sec">Hello<span>.</span></h2>
   <p class="hello-stat"><b>${mainIssues.length}</b> ${mainIssues.length === 1 ? "volume" : "volumes"}${backMags.length ? ` · <b>${backMags.length}</b> back` : ""} · <b>${total}</b> frames</p>
   ${(() => { // editor's note in segments: "## Heading" starts one; [[picture]] [[youtube]] [[spotify]] [[gear]] [[shelves]] drop the props in place
@@ -387,21 +396,18 @@ ${F.intro ? `<section class="what" id="what">
     return `<div class="segs">${segs.map((x, i) => {
       const [h, ...rest] = x.split("\n"), used = [];
       const body = md(rest.join("\n").replace(/\[\[(\w+)\]\]/g, "\n\n[[$1]]\n\n")).replace(/<p>\[\[(\w+)\]\]<\/p>/g, (m, k) => { const out = props[k] ? props[k]() : ""; if (out) used.push(k); return out; });
-      return `<section class="seg s${i + 1}${used.length ? " has-" + used.join(" has-") : ""}"><p class="seg-n">${pad(i + 1)}</p><h3>${esc(h.trim())}</h3>${body}</section>`;
+      return `<section data-step class="seg s${i + 1}${used.length ? " has-" + used.join(" has-") : ""}"><p class="seg-n">${pad(i + 1)}</p><h3>${esc(h.trim())}</h3>${body}</section>`;
     }).join("")}</div>`;
   })()}
   ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
-  ${F.versions?.length ? `<div class="colophon">
+  ${F.versions?.length ? `<div class="colophon" data-step>
     <p class="colo-h">Production record</p>
     ${F.versions.map(v => `<div class="ver-e${v.current ? " cur" : ""}"><p class="ver-l"><span>Version ${esc(v.v)}</span><b>${esc(v.name)}</b>${v.current ? `<em>Status: current edition</em>` : ""}</p><div class="ver-t">${md(v.text)}</div></div>`).join("")}
     ${F.changelog?.length ? `<details class="clog"><summary>View change log</summary><ol>${F.changelog.map(([a, b], i) => `<li><span>${pad(i + 1)}</span><p><b>${esc(a)}:</b> ${esc(b)}</p></li>`).join("")}</ol></details>` : ""}
   </div>` : ""}
 </section>
-
-<div id="issues">
-${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Nothing developed yet.</p>`}
+<div class="unravel-ctl"><button type="button" class="ur-next">Unravel it ▸</button><button type="button" class="ur-all">Show everything</button><button type="button" class="ur-fold" hidden>Fold it back up</button><span class="ur-n"></span></div>
 </div>
-<section class="issues next-up"><div class="iss next"><span class="no">Vol. ${vol((mainIssues.at(-1)?.issue || 0) + 1)}</span><b>In the darkroom</b><small>Next volume developing</small></div></section>
 
 <section class="backs" id="back-issues">
   <div class="backs-in">

@@ -204,3 +204,25 @@ if (lb && D.length) {
   stage.addEventListener("pointercancel", end);
   addEventListener("resize", () => !lb.hidden && apply(false));
 }
+
+// ---------- homepage intro: folded by default, unravelled one step at a time ----------
+(function unravel() {
+  const root = document.getElementById("intro"); if (!root) return;
+  const steps = [...root.querySelectorAll("[data-step]")], later = root.querySelector("[data-later]");
+  const next = root.querySelector(".ur-next"), all = root.querySelector(".ur-all"), fold = root.querySelector(".ur-fold"), count = root.querySelector(".ur-n");
+  let n = 0;
+  function render(scrollTo) {
+    steps.forEach((s, i) => s.classList.toggle("shown", i < n));
+    if (later) later.classList.toggle("on", steps.some((s, i) => i < n && later.contains(s)));
+    root.classList.toggle("open", n > 0);
+    next.hidden = n >= steps.length; all.hidden = n >= steps.length; fold.hidden = n === 0;
+    next.textContent = n === 0 ? "Unravel it ▸" : "Read on ▸";
+    count.textContent = n ? `${n} / ${steps.length}` : "";
+    if (scrollTo) scrollTo.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  next.onclick = () => { n = Math.min(steps.length, n + 1); render(steps[n - 1]); };
+  all.onclick = () => { n = steps.length; render(); };
+  fold.onclick = () => { n = 0; render(root); };
+  document.querySelectorAll(".ur-open").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (!n) n = 1; render(root); }));
+  if (location.hash === "#intro" || location.hash === "#about") { n = 1; render(root); } else render();
+})();
