@@ -35,7 +35,7 @@
       "name": "The polish",
       "current": true,
       "when": "Wed 2 Dec 2026, 23:16:15 IST. 5 h 6 min after 2.0, 9 h 52 min after the first commit, on a weeknight, by choice. Requested at 23:09, which tells you everything.",
-      "text": "Same nineties, better manners. The magazine now behaves like something expensive: covers fly into their pages, headlines punch in as you scroll, the paper has grain, and the colour plates slip a few pixels when you hover, the way a cheap print run used to.\n\nEvery Volume plays like a mixtape, with a cassette in the corner whose reels turn as you scroll (sound optional, off by default, synthesised, no files). Link previews are now proper magazine covers. The lightbox loads blurred-then-sharp, lives in the address bar and closes with Back.\n\nStill one person, one Nikon, one AI and an unreasonable amount of attention to things nobody asked about."
+      "text": "Same nineties, better manners. The magazine now behaves like something expensive: covers fly into their pages, headlines punch in as you scroll, the paper has grain, and the colour plates slip a few pixels when you hover, the way a cheap print run used to.\n\nEvery Volume has a Side A and a Side B, with a cassette in the corner whose reels turn as you scroll (sound optional, off by default, synthesised, no files). Link previews are now proper magazine covers. The lightbox loads blurred-then-sharp, lives in the address bar and closes with Back.\n\nStill one person, one Nikon, one AI and an unreasonable amount of attention to things nobody asked about."
     }
   ],
   "changelog": [
@@ -52,8 +52,8 @@
       "paper grain over everything; colour plates slip on hover like a misregistered print."
     ],
     [
-      "The tape",
-      "Side A / Side B / hidden track; J-card tracklists; a cassette deck whose reels turn with the scroll; optional synthesised clunk on every side change."
+      "Side A / Side B",
+      "each Volume splits into loud frames and quiet ones, plus one hidden frame at the end; a contact sheet lists every frame with its shutter speed; a cassette in the corner turns its reels as you scroll, with an optional clunk on every side change."
     ],
     [
       "Stickers",

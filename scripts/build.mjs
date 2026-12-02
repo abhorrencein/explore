@@ -81,22 +81,21 @@ async function ogCard(c, p, name, kicker = `VOLUME ${vol(c.issue)}`, title = c.n
 // 90s colour: every band takes a saturated colour pulled from its photo; greys fall back to a bold palette
 const BOLD = ["#C8102E", "#0047AB", "#00875A", "#E2561B", "#6B1FA8", "#C2185B", "#00798C"];
 const sat = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx ? (mx - mn) / mx : 0; };
-// ---------- the tape: every Volume plays like a 90s mixtape ----------
-const SIDES = [["a", "Side A", "Bangers", "धमाकेदार"], ["b", "Side B", "Slow Jams", "धीमी धुन"], ["hidden", "Hidden Track", "", "छुपा गाना"]];
+// ---------- Side A / Side B: photos first, a wink at cassettes. The words stay photographic (frames, contact sheet). ----------
+const SIDES = [["a", "Side A", "Bangers", "धमाकेदार"], ["b", "Side B", "Slow Jams", "धीमी धुन"], ["hidden", "Hidden Frame", "", "छुपा फ़्रेम"]];
 const sideOf = p => SIDES.some(([k]) => k === p.side) ? p.side : "a";
-const runtime = id => { let h = 7; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `${2 + h % 4}:${String((h >>> 5) % 60).padStart(2, "0")}`; };
 const sideName = k => { const [, en, nick, hi] = SIDES.find(x => x[0] === k); return k === "hidden" ? L(en, hi) : `${L(en, en.replace("Side", "साइड"))} <em>${L(nick, hi)}</em>`; };
-const sideBand = (k, c, n) => k === "a" ? `<div class="side-h s-a"><p><b>${sideName("a")}</b><span>${n} ${U("tracks", "tracks")} · ${U("press_play", "press play")} ▸</span></p></div>`
-  : k === "b" ? `<div class="side-h s-b"><p class="flip">⏏ ${U("flip", "Flip the tape")}</p><p><b>${sideName("b")}</b><span>${n} ${U("tracks", "tracks")}</span></p></div>`
+const sideBand = (k, c, n) => k === "a" ? `<div class="side-h s-a"><p><b>${sideName("a")}</b><span>${n} ${U("frames", "frames")}</span></p></div>`
+  : k === "b" ? `<div class="side-h s-b"><p class="flip">⏏ ${U("flip", "Flip the tape")}</p><p><b>${sideName("b")}</b><span>${n} ${U("frames", "frames")}</span></p></div>`
   : `<div class="side-h s-x"><p class="hush">· · · ${U("silence", "silence")} · · ·</p><p><b>${sideName("hidden")}</b><span>${U("hidden_s", "you stayed till the end. respect.")}</span></p></div>`;
-// the J-card: a cassette insert listing every frame by side. base = "" on the Volume itself, "/slug" from the homepage
+// the contact sheet: every frame in the Volume, by side. base = "" on the Volume itself, "/slug" from the homepage
 const jcard = (c, ps, base) => {
   let n = 0;
-  const list = SIDES.filter(([k]) => k !== "hidden").map(([k]) => { const xs = ps.filter(p => sideOf(p) === k); return xs.length ? `<div class="jc-side"><h3>${sideName(k)}</h3><ol>${xs.map(p => `<li><a href="${base}#${esc(p.id)}"><span>${pad(++n)}</span><b>${PT(c, p, "title")}</b><i>${runtime(p.id)}</i></a></li>`).join("")}</ol></div>` : ""; }).join("");
+  const list = SIDES.filter(([k]) => k !== "hidden").map(([k]) => { const xs = ps.filter(p => sideOf(p) === k); return xs.length ? `<div class="jc-side"><h3>${sideName(k)}</h3><ol>${xs.map(p => `<li><a href="${base}#${esc(p.id)}"><span>${pad(++n)}</span><b>${PT(c, p, "title")}</b><i>${esc(p.shutter || "")}</i></a></li>`).join("")}</ol></div>` : ""; }).join("");
   const hid = ps.some(p => sideOf(p) === "hidden");
-  return `<div class="jcard"><p class="jc-h"><span>${label(c)} · ${CT(c, "name")}</span><span>${ps.length} ${U("tracks", "tracks")}</span></p><details open><summary>${U("tracklist", "Tracklist")}</summary>${list}</details>${hid ? `<p class="jc-x">+ ${L("a hidden track", "एक छुपा गाना")} · ${L("no spoilers", "राज़ है")}</p>` : ""}</div>`;
+  return `<div class="jcard"><p class="jc-h"><span>${label(c)} · ${CT(c, "name")}</span><span>${ps.length} ${U("frames", "frames")}</span></p><details open><summary>${U("contact_sheet", "Contact sheet")}</summary>${list}</details>${hid ? `<p class="jc-x">+ ${L("a hidden frame", "एक छुपा फ़्रेम")} · ${L("no spoilers", "राज़ है")}</p>` : ""}</div>`;
 };
-// a Volume's running order: cover first, then Side A, Side B, hidden track. Phone frames never play in a Volume.
+// a Volume's running order: cover first, then Side A, Side B, the hidden frame. Phone frames never play in a Volume.
 const tapeOrder = c => {
   const cam = c.photos.filter(p => !isPhone(p)), ps = cam.length ? cam : c.photos, cover = ps.find(p => p.cover) || ps[0];
   return [cover, ...SIDES.flatMap(([k]) => ps.filter(p => p !== cover && sideOf(p) === k))];
@@ -313,7 +312,7 @@ const hp = (c, p, sizes, cls = "") => `<div class="hph ${cls}" style="--ar:${ar(
 const settings = p => [p.focal, p.aperture, p.shutter, p.iso && `ISO${p.iso}`].filter(Boolean).join(" &nbsp;");
 
 function coverStory(c, k = 0) {
-  // one Volume = one cover photo + its J-card. Photo, title and Play all open the Volume; each track opens that frame.
+  // one Volume = one cover photo + its J-card. Photo, title and Open all open the Volume; each line of the contact sheet opens that frame.
   const ps0 = c.photos.filter(p => !isPhone(p)).length ? c.photos.filter(p => !isPhone(p)) : c.photos;
   const bg = ps0.find(p => p.cover && ar(p) >= 1.2) || ps0.find(p => p.hero && ar(p) >= 1.25) || ps0.find(p => ar(p) >= 1.25) || ps0[0];
   const ps = tapeOrder(c);
@@ -327,7 +326,7 @@ function coverStory(c, k = 0) {
   </div>
   <div class="cov-tape">
     ${jcard(c, ps, `/${c.slug}`)}
-    <a class="play" href="/${c.slug}">▶ ${U("play", "Play")} ${U("volume", "Volume")} ${vol(c.issue)}</a>
+    <a class="play" href="/${c.slug}">${U("open", "Open")} ${U("volume", "Volume")} ${vol(c.issue)} ▸</a>
   </div>
 </section>`;
 }

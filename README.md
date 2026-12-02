@@ -18,7 +18,7 @@ R.'s photo journal, built as a 1990s National Geographic homage. It's a static s
   - Nikon trips are **Volumes** (issue 1 = Vol. A).
   - Phone-era trips are archived **Back Issues** (`"series": "back"`, `"month": "YYYY-MM"`), reachable only from the bottom of About at `/back`.
   - Phone frames (`"device": "phone"`) never appear in Volumes.
-  - Each Volume plays like a mixtape: `"side": "a"` (Bangers: loud, busy, colour), `"b"` (Slow Jams: quiet, empty, wide) or `"hidden"` (one oddball, played after the silence). No side = Side A. The cover photo opens the tape; the J-card tracklist on the home page and the Volume lists every frame.
+  - Each Volume has sides, a wink at cassettes (the wording stays photographic: frames, contact sheet): `"side": "a"` (Bangers: loud, busy, colour), `"b"` (Slow Jams: quiet, empty, wide) or `"hidden"` (one oddball, shown after a silence). No side = Side A. The cover photo comes first; the contact sheet on the home page and the Volume lists every frame with its shutter speed.
 - `site.config.json`: name, intro, editor's note (`## Heading` segments, `[[youtube]]`-style props), embeds, gear, version history.
 - `originals/`: full-res files. They're not deployed (Vercel's 100 MB limit); the lightbox's 1:1 button loads them from raw.githubusercontent.com, so the repo must stay public.
 - Link previews (`public/og/`) are generated magazine covers. Their text is drawn from `assets-src/Anton-Regular.ttf` (SIL OFL, licence alongside) via opentype.js, so the build needs no system fonts.

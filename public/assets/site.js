@@ -259,7 +259,7 @@ document.querySelectorAll(".lang-t").forEach(b => b.addEventListener("click", ()
 }));
 if (document.documentElement.dataset.lang === "hi") document.documentElement.lang = "hi";
 
-// the J-card folds its tracklist away on phones
+// the contact sheet folds away on phones
 if (matchMedia("(max-width:767px)").matches) document.querySelectorAll(".jcard details").forEach(d => d.open = false);
 
 // ---------- stickers lean toward the cursor, a few pixels at most ----------
