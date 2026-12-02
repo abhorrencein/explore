@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 export const ORIG = "originals";
 export const CONTENT = "content";
 export const IMG = "public/img";
-export const WIDTHS = [960, 1600, 2400];
+export const WIDTHS = [960, 2400];
 export const PALETTE = ["#D9381E", "#1E3FA6", "#0E6B4E", "#C2185B", "#C98A00", "#5B2A86"];
 
 export const cfg = JSON.parse(await fs.readFile("site.config.json", "utf8"));
