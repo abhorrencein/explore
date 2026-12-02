@@ -39,3 +39,9 @@ Vercel's free plan allows 100 MB per deployment, so the originals are **not** de
 1. `npm install`
 2. Create a public GitHub repo and push this folder to it.
 3. On vercel.com: **Add New → Project → import the repo**. The settings are already in `vercel.json`, so just click Deploy.
+
+## Review workflow (no AI key)
+1. Upload in `/admin` → filename becomes the title; add subtitle / place / **Notes for Claude** if you like → Publish.
+2. Tell Claude in chat. Claude pulls this repo, finds photos **without `"reviewed": true`** in `content/*.json`,
+   looks at each original, reads your notes, and proposes title / subtitle / place / hero picks in one batch.
+3. Approve or tweak in one reply → Claude commits the edits and sets `"reviewed": true`.

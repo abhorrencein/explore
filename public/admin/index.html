@@ -28,7 +28,7 @@
     </div>
     <label class="drop" id="drop">
       <input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/heic" multiple hidden>
-      <b>Drop full-res photos here</b><span>or click to choose · the AI develops title, subtitle &amp; place — you edit anything</span>
+      <b>Drop full-res photos here</b><span>or click to choose · filename = title · add what you know, then tell Claude in chat to review</span>
     </label>
     <div id="cards" class="cards"></div>
     <div class="bar-pub" id="pubBar" hidden>
@@ -50,12 +50,11 @@
     </div>
     <div class="row"><label class="grow">Intro — the italic line on the cover <textarea id="mIntro" rows="2"></textarea></label></div>
     <div class="row tools">
-      <button class="ghost" id="mDevAll">✦ AI-develop photos with empty fields</button>
       <span class="note" id="mCount"></span>
       <button class="ghost danger" id="mDelIssue">Delete this issue…</button>
     </div>
     <div id="mList" class="mlist"></div>
-    <div class="bar-pub"><span id="mInfo">Drag or ↑↓ to reorder · ★ cover · ◆ hero (own spread) · ✦ AI</span><button id="mSave" class="go">Save changes →</button></div>
+    <div class="bar-pub"><span id="mInfo">Drag or ↑↓ to reorder · ★ cover · ◆ hero (own spread)</span><button id="mSave" class="go">Save changes →</button></div>
     <pre id="mLog" class="log" hidden></pre>
   </section>
 

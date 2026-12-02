@@ -158,21 +158,6 @@ const placeName = coords => !coords ? Promise.resolve("") : (geoQueue = geoQueue
   } catch { return ""; }
 }));
 
-// ---------------- AI photo editor (/api/develop) ----------------
-let aiState = "unknown"; // unknown | on | off
-async function api(body) {
-  const r = await fetch("/api/develop", { method: "POST", headers: { "content-type": "application/json", Authorization: `Bearer ${S.token}` }, body: JSON.stringify(body) });
-  if (r.status === 501) { aiState = "off"; throw new Error("AI is off — add ANTHROPIC_API_KEY in Vercel"); }
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || `AI ${r.status}`);
-  aiState = "on"; return j;
-}
-async function jpegFrom(src, max = 1280) { // File or URL → small base64 JPEG for the editor
-  const bmp = src instanceof Blob ? await createImageBitmap(src, { imageOrientation: "from-image" }) : await createImageBitmap(await (await fetch(src)).blob());
-  const w = Math.min(max, bmp.width), h = Math.round(bmp.height * w / bmp.width);
-  const c = downscale(bmp, w, h); bmp.close?.();
-  return (await b64(await toBlob(c, "image/jpeg", 0.82)));
-}
 const settingsOf = x => [x.focal, x.aperture, x.shutter, x.iso && `ISO ${x.iso}`].filter(Boolean).join(" · ");
 const countryName = () => $("#country").value === "__new" ? $("#newName").value : countries.find(c => c.slug === $("#country").value)?.name;
 const tidy = t => t ? t.charAt(0).toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? "" : ".") : "";
@@ -185,7 +170,7 @@ const drop = $("#drop");
 drop.addEventListener("drop", e => { e.preventDefault(); addFiles(e.dataTransfer.files); });
 $("#files").onchange = e => { addFiles(e.target.files); e.target.value = ""; };
 
-const FIELDS = [["title", "Title", "input"], ["caption", "Subtitle", "textarea"], ["location", "Where", "input"], ["note", "Your story (optional)", "input"]];
+const FIELDS = [["title", "Title", "input"], ["caption", "Subtitle (optional)", "textarea"], ["location", "Where (optional)", "input"], ["note", "Notes for Claude — the story, what you want (optional)", "textarea"]];
 
 function card(item) {
   const el = document.createElement("div"); el.className = "card"; item.el = el;
@@ -195,14 +180,10 @@ function card(item) {
       ${FIELDS.map(([k, l, t]) => `<label>${l} ${t === "input" ? `<input data-k="${k}">` : `<textarea data-k="${k}" rows="2"></textarea>`}</label>`).join("")}
       <div class="acts">
         <label class="chk"><input type="checkbox" data-k="hero"> Hero — give it its own spread</label>
-        <button class="ghost" data-act="rewrite" title="Rewrite the subtitle from your story">Subtitle from my story</button>
-        <button class="ghost" data-act="develop">✦ Re-develop</button>
       </div>
     </div>
     <button class="ghost x" title="Remove">✕</button>`;
   el.querySelectorAll("[data-k]").forEach(inp => inp.oninput = () => { item[inp.dataset.k] = inp.type === "checkbox" ? inp.checked : inp.value; item.touched.add(inp.dataset.k); });
-  el.querySelector('[data-act="develop"]').onclick = () => develop(item, true);
-  el.querySelector('[data-act="rewrite"]').onclick = () => rewrite(item);
   el.querySelector(".x").onclick = () => { items = items.filter(i => i !== item); el.remove(); updateBar(); };
   return el;
 }
@@ -213,29 +194,12 @@ const fill = (item, k, v, force) => {
 };
 const status = (item, msg, state = "") => { const s = item.el.querySelector(".st"); s.dataset.state = state; s.querySelector(".msg").textContent = msg; };
 
-async function develop(item, force = false) {
+async function develop(item) {
   if (item.file.size > 95 * 1048576) { item.skip = true; return status(item, "too big for GitHub (max ~95 MB) — export a smaller JPEG", "err"); }
-  status(item, "developing…", "busy");
-  try {
-    const out = await api({ mode: "develop", image: await jpegFrom(item.file), filename: item.file.name, country: countryName(),
-      settings: settingsOf(item.exif), gpsPlace: item.gps, story: item.note });
-    fill(item, "title", out.title, force); fill(item, "caption", out.subtitle, force);
-    if (out.location && out.location_confidence !== "low") fill(item, "location", out.location, force);
-    fill(item, "hero", !!out.hero, force); item.alt = out.alt || "";
-    status(item, `developed${out.location && out.location_confidence !== "high" ? ` · place is a ${out.location_confidence}-confidence guess` : ""}`, "ok");
-  } catch (e) {
-    fill(item, "title", titleOf(item.file.name)); fill(item, "location", item.gps);
-    const heic = /heic|heif/i.test(item.file.type + item.file.name);
-    status(item, heic && /decode|source|bitmap/i.test(e.message) ? "this browser can’t read HEIC — export as JPEG (or use Safari)" : e.message, "err");
-  }
+  fill(item, "title", titleOf(item.file.name)); fill(item, "location", item.gps);
+  try { await createImageBitmap(item.file); status(item, "ready", "ok"); }
+  catch { status(item, /heic|heif/i.test(item.file.type + item.file.name) ? "this browser can’t read HEIC — export as JPEG (or use Safari)" : "can’t read this image", "err"); item.skip = true; }
 }
-async function rewrite(item) {
-  if (!item.note.trim()) return status(item, "write your story first", "err");
-  status(item, "rewriting subtitle…", "busy");
-  try { fill(item, "caption", (await api({ mode: "rewrite", title: item.title, place: item.location, story: item.note, country: countryName() })).subtitle, true); status(item, "subtitle rewritten", "ok"); }
-  catch (e) { fill(item, "caption", tidy(item.note), true); status(item, e.message, "err"); }
-}
-
 async function addFiles(list) {
   const fresh = [...list].filter(f => (f.type.startsWith("image/") || /\.(jpe?g|heic)$/i.test(f.name)) && !items.some(i => i.file.name === f.name));
   for (const file of fresh) {
@@ -323,7 +287,7 @@ $("#publish").onclick = async () => {
     files.push({ path: `content/${c.slug}.json`, blob: jsonBlob(c) });
     log(`committing ${fresh.length} photo${fresh.length > 1 ? "s" : ""} to ${S.repo}…`);
     const sha = await commit(files, [], `${c.name}: add ${fresh.map(p => p.title).join(", ")}`.slice(0, 200), log);
-    log("✓ committed");
+    log("✓ committed — now tell Claude in chat: it'll review these and suggest titles, places & heroes");
     items.forEach(i => i.el.classList.add("done"));
     await loadCountries(); $("#country").value = c.slug; toggleNew();
     await waitLive(`/${c.slug}`, sha, log);
@@ -350,10 +314,10 @@ function renderManage() {
       <label>Title <input data-k="title" value="${esc(p.title)}"></label>
       <label>Where <input data-k="location" value="${esc(p.location)}"></label>
       <label class="wide">Subtitle <textarea data-k="caption" rows="2">${esc(p.caption)}</textarea></label>
-      <label class="wide">Your story <input data-k="note" value="${esc(p.note || "")}" placeholder="optional — used when the AI rewrites"></label>
+      <label class="wide">Notes for Claude <input data-k="note" value="${esc(p.note || "")}" placeholder="optional — notes for Claude"></label>
       <span class="wide aimsg"></span>
     </div>
-    <div class="acts"><button class="ghost star" aria-pressed="${!!p.cover}" title="Cover photo">★</button><button class="ghost herob" aria-pressed="${!!p.hero}" title="Hero — gets its own spread">◆</button><button class="ghost aib" title="Let the AI re-develop title, subtitle and place">✦</button><button class="ghost delb" title="Delete">✕</button></div>
+    <div class="acts"><button class="ghost star" aria-pressed="${!!p.cover}" title="Cover photo">★</button><button class="ghost herob" aria-pressed="${!!p.hero}" title="Hero — gets its own spread">◆</button><button class="ghost delb" title="Delete">✕</button></div>
   </div>`).join("");
   const list = $("#mList");
   list.querySelectorAll(".mrow").forEach(row => {
@@ -365,17 +329,6 @@ function renderManage() {
     row.querySelector(".up").onclick = () => move(-1); row.querySelector(".dn").onclick = () => move(1);
     row.querySelector(".star").onclick = () => { M.photos.forEach(x => delete x.cover); p().cover = true; markDirty(); list.querySelectorAll(".star").forEach(s => s.setAttribute("aria-pressed", s.closest(".mrow") === row)); };
     row.querySelector(".herob").onclick = e => { const x = p(); x.hero = !x.hero; markDirty(); e.currentTarget.setAttribute("aria-pressed", x.hero); };
-    row.querySelector(".aib").onclick = async () => {
-      const x = p(), msg = row.querySelector(".aimsg"); msg.textContent = "developing…";
-      try {
-        const out = await api({ mode: "develop", image: await jpegFrom(`/img/${M.slug}/${x.id}-${x.widths[Math.min(1, x.widths.length - 1)]}.${ext(x)}`), filename: x.file,
-          country: M.name, settings: settingsOf(x), story: x.note });
-        const set = (k, v) => { if (!v) return; x[k] = v; row.querySelector(`[data-k="${k}"]`).value = v; };
-        set("title", out.title); set("caption", out.subtitle); if (out.location_confidence !== "low") set("location", out.location);
-        if (out.alt) x.alt = out.alt;
-        markDirty(); msg.textContent = `✓ developed${out.hero ? " · AI suggests making this a hero ◆" : ""} — review, then Save`;
-      } catch (e) { msg.textContent = "✗ " + e.message; }
-    };
     row.querySelector(".delb").onclick = () => { const id = row.dataset.id; deleted.has(id) ? deleted.delete(id) : deleted.add(id); row.classList.toggle("del"); markDirty(); };
     row.ondragstart = () => row.classList.add("dragging");
     row.ondragend = () => { row.classList.remove("dragging"); const order = [...list.children].map(r => r.dataset.id); M.photos.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); };
@@ -391,11 +344,6 @@ $("#mColor").oninput = e => { if (M) { M.color = e.target.value; markDirty(); } 
 $("#mName").oninput = e => { if (M) { M.name = e.target.value; markDirty(); } };
 $("#mIssue").oninput = e => { if (M) { M.issue = Math.max(1, +e.target.value || 1); markDirty(); } };
 $("#mCountry").onchange = () => { if (dirty && !confirm("Discard unsaved changes to this issue?")) { $("#mCountry").value = M.slug; return; } renderManage(); };
-$("#mDevAll").onclick = async () => {
-  const rows = [...document.querySelectorAll(".mrow")].filter(r => { const x = M.photos.find(p => p.id === r.dataset.id); return x && (!x.caption || !x.location); });
-  if (!rows.length) return alert("Every photo already has a subtitle and place.");
-  for (const r of rows) await r.querySelector(".aib").onclick();
-};
 $("#mDelIssue").onclick = async () => {
   if (!M) return;
   if (prompt(`This deletes the whole ${M.name} issue — every photo and original. Type the issue name to confirm.`) !== M.name) return;
