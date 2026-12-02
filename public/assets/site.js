@@ -4,6 +4,71 @@ document.querySelectorAll(".ph img").forEach(i => {
   i.complete ? on() : (i.addEventListener("load", on), i.addEventListener("error", on));
 });
 
+// ---------- full-screen essay layout ----------
+// Packs photos into rows whose combined aspect ratio matches THIS screen, so every row spans
+// the full width and fills the height. Heroes get a row (the whole screen) to themselves.
+(function essay() {
+  const root = document.querySelector(".essay"); if (!root) return;
+  const tiles = [...root.querySelectorAll(".tile")];
+  const RULE = 6;
+  let lastW = 0, lastH = 0;
+  const arOf = t => +t.dataset.ar;
+  const sum = r => r.reduce((s, t) => s + arOf(t), 0);
+  function layout(force) {
+    const W = root.clientWidth, bar = document.querySelector(".top")?.offsetHeight || 0, H = innerHeight - bar;
+    if (!force && W === lastW && Math.abs(H - lastH) < 140) return; // ignore iOS toolbar wobble
+    lastW = W; lastH = H;
+    const mobile = W < 700, capH = mobile ? 0 : (W < 1100 ? 78 : 86);
+    const avail = H - capH - RULE, target = W / avail;
+    // greedy packing toward the screen's own aspect ratio
+    const rows = []; let cur = [];
+    for (const t of tiles) {
+      t.classList.remove("sideways", "flip"); t.style.width = ""; t.style.removeProperty("--pw"); t.querySelector(".ph").style.removeProperty("height"); t.querySelector(".ph").style.removeProperty("aspect-ratio");
+      if (t.classList.contains("hero")) { if (cur.length) rows.push(cur); rows.push([t]); cur = []; continue; }
+      cur.push(t);
+      const s = sum(cur);
+      if (s >= target * 0.92) { rows.push(cur); cur = []; } // overshoot is fine: the row just gets a bit shorter, still full width
+    }
+    if (cur.length) rows.push(cur);
+    root.replaceChildren();
+    let heroN = 0;
+    rows.forEach(r => {
+      const row = document.createElement("div"); row.className = "erow";
+      row.style.setProperty("--bg", (r.find(t => t.classList.contains("hero")) || r[0]).dataset.bg);
+      row.style.setProperty("--caph", capH + "px");
+      const t0 = r[0];
+      if (r.length === 1 && t0.classList.contains("hero")) {
+        row.classList.add("solo-hero");
+        const a = arOf(t0), full = H - RULE, pw = Math.min(W, full * a);
+        if (!mobile && W - pw >= 300) { // photo at full screen height, title in the colour beside it
+          t0.classList.add("sideways"); t0.classList.toggle("flip", heroN % 2 === 1);
+          t0.style.width = W + "px"; t0.style.setProperty("--pw", pw + "px");
+        } else {
+          const cap = mobile ? H * 0.92 : avail;
+          if (a > 1 && W / a > cap && W / a / cap <= 1.45) { // nearly fits: go full width, trim a sliver top/bottom
+            t0.style.width = W + "px"; t0.querySelector(".ph").style.cssText += `;aspect-ratio:auto;height:${Math.floor(cap)}px`;
+          } else t0.style.width = Math.min(W, cap * a) + "px";
+        }
+        heroN++;
+      } else {
+        const natural = (W - (r.length - 1) * RULE) / sum(r), cap = mobile ? H * 0.86 : avail;
+        if (r.length === 1 && natural > cap && natural / cap <= 1.4 && arOf(t0) > 1) {
+          // lone landscape a little too tall for the screen: run it full width, trim top/bottom slightly
+          t0.style.width = W + "px"; t0.querySelector(".ph").style.cssText += `;aspect-ratio:auto;height:${Math.floor(cap)}px`;
+        } else {
+          const h = Math.min(cap, natural);
+          r.forEach(t => t.style.width = Math.floor(h * arOf(t)) + "px");
+        }
+      }
+      r.forEach(t => row.append(t));
+      root.append(row);
+    });
+  }
+  layout(true);
+  let raf; addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => layout(false)); });
+  addEventListener("orientationchange", () => setTimeout(() => layout(true), 250));
+})();
+
 const D = JSON.parse(document.getElementById("data")?.textContent || "[]");
 const lb = document.querySelector(".lb");
 if (lb && D.length) {

@@ -142,7 +142,10 @@ for (const [ci, c] of countries.entries()) {
   const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
   const [cover, ...rest] = ordered;
   const teaser = rest.slice(0, 6);
-  const story = sequence(rest).map((sp, k) => renderSpread(c, sp, k, k + 2, c.name)).join("\n");
+  const story = rest.map((p, k) => `<figure class="tile${p.hero ? " hero" : ""}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${band(p, k + 1)}">
+  ${pic(c, p, "100vw")}
+  <figcaption><h3>${esc(p.title)}</h3>${p.caption ? `<p class="sub">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></figcaption>
+</figure>`).join("\n");
   const next = countries[(ci + 1) % countries.length];
   const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, tech: tech(p),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
@@ -165,7 +168,7 @@ ${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
   </div>
 </header>
 
-<main class="story">
+<main class="essay">
 ${story}
 </main>
 
