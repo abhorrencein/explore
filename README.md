@@ -45,3 +45,9 @@ Vercel's free plan allows 100 MB per deployment, so the originals are **not** de
 2. Tell Claude in chat. Claude pulls this repo, finds photos **without `"reviewed": true`** in `content/*.json`,
    looks at each original, reads your notes, and proposes title / subtitle / place / hero picks in one batch.
 3. Approve or tweak in one reply → Claude commits the edits and sets `"reviewed": true`.
+
+## Proof Desk (review app)
+After an upload, Claude writes a drafts file and runs `node scripts/proofs.mjs drafts.json /home/claude/proofs`,
+then republishes the Proof Desk artifact (https://claude.ai/artifact/Q8ZS1Bas5fGuoFhfNRi8DD, slug bb5061c6-b57e-4737-bb62-bfe1d299a248)
+with the new queue.json + 960px images. R. answers and signs off there; "Send to Claude" stores everything in the artifact's db
+(`proofs/<batch>__<slug>__<id>`, `batches/<batch>`). Claude reads it with db_query and commits the final titles/captions/places.
