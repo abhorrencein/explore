@@ -147,16 +147,24 @@ const placeName = coords => !coords ? Promise.resolve("") : (geoQueue = geoQueue
   } catch { return ""; }
 }));
 
-async function writeCaption(item) {
-  const note = item.note.trim(); if (!note) return "";
-  const country = $("#country").value === "__new" ? $("#newName").value : countries.find(c => c.slug === $("#country").value)?.name;
-  try {
-    const r = await fetch("/api/caption", { method: "POST", headers: { "content-type": "application/json", Authorization: `Bearer ${S.token}` },
-      body: JSON.stringify({ title: item.title, place: item.location, note, country, taken: item.exif.taken }) });
-    if (r.ok) { const j = await r.json(); if (j.caption) return j.caption; }
-  } catch {}
-  return note.charAt(0).toUpperCase() + note.slice(1) + (/[.!?]$/.test(note) ? "" : ".");
+// ---------------- AI photo editor (/api/develop) ----------------
+let aiState = "unknown"; // unknown | on | off
+async function api(body) {
+  const r = await fetch("/api/develop", { method: "POST", headers: { "content-type": "application/json", Authorization: `Bearer ${S.token}` }, body: JSON.stringify(body) });
+  if (r.status === 501) { aiState = "off"; throw new Error("AI is off — add ANTHROPIC_API_KEY in Vercel"); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `AI ${r.status}`);
+  aiState = "on"; return j;
 }
+async function jpegFrom(src, max = 1280) { // File or URL → small base64 JPEG for the editor
+  const bmp = src instanceof Blob ? await createImageBitmap(src, { imageOrientation: "from-image" }) : await createImageBitmap(await (await fetch(src)).blob());
+  const w = Math.min(max, bmp.width), h = Math.round(bmp.height * w / bmp.width);
+  const c = downscale(bmp, w, h); bmp.close?.();
+  return (await b64(await toBlob(c, "image/jpeg", 0.82)));
+}
+const settingsOf = x => [x.focal, x.aperture, x.shutter, x.iso && `ISO ${x.iso}`].filter(Boolean).join(" · ");
+const countryName = () => $("#country").value === "__new" ? $("#newName").value : countries.find(c => c.slug === $("#country").value)?.name;
+const tidy = t => t ? t.charAt(0).toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? "" : ".") : "";
 
 // ---------------- upload cards ----------------
 let items = [];
@@ -166,36 +174,70 @@ const drop = $("#drop");
 drop.addEventListener("drop", e => { e.preventDefault(); addFiles(e.dataTransfer.files); });
 $("#files").onchange = e => { addFiles(e.target.files); e.target.value = ""; };
 
-async function addFiles(list) {
-  for (const file of [...list].filter(f => f.type.startsWith("image/") || /\.(jpe?g|heic)$/i.test(f.name))) {
-    if (items.some(i => i.file.name === file.name)) continue;
-    const item = { file, title: titleOf(file.name), location: "", note: "", caption: "", exif: {}, url: URL.createObjectURL(file) };
-    items.push(item);
-    const el = document.createElement("div"); el.className = "card"; item.el = el;
-    el.innerHTML = `<div><img src="${item.url}" alt=""><div class="meta">${esc(file.name)}<br>${(file.size / 1048576).toFixed(1)} MB<span class="tech"></span></div></div>
-      <div class="f">
-        <label>Title <input data-k="title" value="${esc(item.title)}" placeholder="Name this frame"></label>
-        <label>Where? <input data-k="location" placeholder="looking up GPS…"></label>
-        <label>What's the story? <input data-k="note" placeholder="one line — enter to write the caption"></label>
-        <label>Subtitle <span class="capwrap"><textarea data-k="caption" placeholder="a short line under the title — edit freely"></textarea><button class="ghost" data-re>Rewrite</button></span></label>
-        <span class="st"></span>
+const FIELDS = [["title", "Title", "input"], ["caption", "Subtitle", "textarea"], ["location", "Where", "input"], ["note", "Your story (optional)", "input"]];
+
+function card(item) {
+  const el = document.createElement("div"); el.className = "card"; item.el = el;
+  el.innerHTML = `<div class="thumb"><img src="${item.url}" alt=""><div class="meta">${esc(item.file.name)} · ${(item.file.size / 1048576).toFixed(1)} MB<span class="tech"></span></div></div>
+    <div class="f">
+      <div class="st"><span class="dot"></span><span class="msg">reading…</span></div>
+      ${FIELDS.map(([k, l, t]) => `<label>${l} ${t === "input" ? `<input data-k="${k}">` : `<textarea data-k="${k}" rows="2"></textarea>`}</label>`).join("")}
+      <div class="acts">
+        <label class="chk"><input type="checkbox" data-k="hero"> Hero — give it its own spread</label>
+        <button class="ghost" data-act="rewrite" title="Rewrite the subtitle from your story">Subtitle from my story</button>
+        <button class="ghost" data-act="develop">✦ Re-develop</button>
       </div>
-      <button class="ghost x" title="Remove">✕</button>`;
-    el.querySelectorAll("[data-k]").forEach(inp => inp.oninput = () => item[inp.dataset.k] = inp.value);
-    const gen = async () => { const t = el.querySelector("[data-k=caption]"); t.placeholder = "writing…"; item.caption = t.value = await writeCaption(item); t.placeholder = "a short line under the title — edit freely"; };
-    el.querySelector("[data-k=note]").addEventListener("change", gen);
-    el.querySelector("[data-re]").onclick = e => { e.preventDefault(); gen(); };
-    el.querySelector(".x").onclick = () => { items = items.filter(i => i !== item); el.remove(); updateBar(); };
-    $("#cards").append(el); updateBar();
-    readExif(file).then(async ex => {
-      item.exif = ex;
-      el.querySelector(".tech").innerHTML = "<br>" + esc([ex.camera, ex.focal, ex.aperture, ex.shutter, ex.iso && `ISO ${ex.iso}`, ex.taken.replace("T", " ").slice(0, 16)].filter(Boolean).join(" · "));
-      const loc = el.querySelector("[data-k=location]");
-      const guess = await placeName(ex.coords);
-      if (!loc.value) { loc.value = item.location = guess; }
-      loc.placeholder = "e.g. Tiong Bahru, Singapore";
-    });
+    </div>
+    <button class="ghost x" title="Remove">✕</button>`;
+  el.querySelectorAll("[data-k]").forEach(inp => inp.oninput = () => { item[inp.dataset.k] = inp.type === "checkbox" ? inp.checked : inp.value; item.touched.add(inp.dataset.k); });
+  el.querySelector('[data-act="develop"]').onclick = () => develop(item, true);
+  el.querySelector('[data-act="rewrite"]').onclick = () => rewrite(item);
+  el.querySelector(".x").onclick = () => { items = items.filter(i => i !== item); el.remove(); updateBar(); };
+  return el;
+}
+const fill = (item, k, v, force) => {
+  if (v == null || (!force && item.touched.has(k))) return;
+  item[k] = v; const inp = item.el.querySelector(`[data-k="${k}"]`);
+  inp.type === "checkbox" ? (inp.checked = !!v) : (inp.value = v);
+};
+const status = (item, msg, state = "") => { const s = item.el.querySelector(".st"); s.dataset.state = state; s.querySelector(".msg").textContent = msg; };
+
+async function develop(item, force = false) {
+  status(item, "developing…", "busy");
+  try {
+    const out = await api({ mode: "develop", image: await jpegFrom(item.file), filename: item.file.name, country: countryName(),
+      settings: settingsOf(item.exif), gpsPlace: item.gps, story: item.note });
+    fill(item, "title", out.title, force); fill(item, "caption", out.subtitle, force);
+    if (out.location && out.location_confidence !== "low") fill(item, "location", out.location, force);
+    fill(item, "hero", !!out.hero, force); item.alt = out.alt || "";
+    status(item, `developed${out.location && out.location_confidence !== "high" ? ` · place is a ${out.location_confidence}-confidence guess` : ""}`, "ok");
+  } catch (e) {
+    fill(item, "title", titleOf(item.file.name)); fill(item, "location", item.gps);
+    status(item, e.message, "err");
   }
+}
+async function rewrite(item) {
+  if (!item.note.trim()) return status(item, "write your story first", "err");
+  status(item, "rewriting subtitle…", "busy");
+  try { fill(item, "caption", (await api({ mode: "rewrite", title: item.title, place: item.location, story: item.note, country: countryName() })).subtitle, true); status(item, "subtitle rewritten", "ok"); }
+  catch (e) { fill(item, "caption", tidy(item.note), true); status(item, e.message, "err"); }
+}
+
+async function addFiles(list) {
+  const fresh = [...list].filter(f => (f.type.startsWith("image/") || /\.(jpe?g|heic)$/i.test(f.name)) && !items.some(i => i.file.name === f.name));
+  for (const file of fresh) {
+    const item = { file, title: "", caption: "", location: "", note: "", hero: false, alt: "", gps: "", exif: {}, touched: new Set(), url: URL.createObjectURL(file) };
+    items.push(item); $("#cards").append(card(item)); updateBar();
+  }
+  // develop a few at a time
+  const queue = items.filter(i => fresh.includes(i.file));
+  const worker = async () => { for (let it; (it = queue.shift());) {
+    it.exif = await readExif(it.file);
+    it.el.querySelector(".tech").innerHTML = "<br>" + esc(settingsOf(it.exif));
+    it.gps = await placeName(it.exif.coords);
+    await develop(it);
+  } };
+  await Promise.all([worker(), worker(), worker()]);
 }
 const updateBar = () => { $("#pubBar").hidden = !items.length; $("#pubInfo").textContent = `${items.length} photo${items.length === 1 ? "" : "s"} ready`; };
 
@@ -249,19 +291,18 @@ $("#publish").onclick = async () => {
     for (const [n, it] of items.entries()) {
       if (c.photos.some(p => p.file === it.file.name)) { log(`  skipped ${it.file.name} (already in ${c.name})`); continue; }
       log(`processing ${n + 1}/${items.length} · ${it.file.name}`);
-      it.el.querySelector(".st").textContent = "processing…";
+      status(it, "processing…", "busy");
       const img = await processImage(it.file);
       const title = it.title.trim() || stem(it.file.name);
       let id = slug(title) || slug(stem(it.file.name)), k = 2;
       while ([...c.photos, ...fresh].some(p => p.id === id)) id = `${slug(title)}-${k++}`;
-      if (!it.caption && it.note) it.caption = await writeCaption(it);
       const { outs, ...meta } = img;
       const clean = await stripJpeg(it.file);
       const { taken, ...exif } = it.exif; // capture time is used for ordering only, never published
-      fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), note: it.note.trim(), ...exif, ...meta, bytes: clean.size });
+      fresh.push({ id, file: it.file.name, title, caption: it.caption.trim(), location: it.location.trim(), note: it.note.trim(), ...(it.hero ? { hero: true } : {}), ...(it.alt ? { alt: it.alt } : {}), ...exif, ...meta, bytes: clean.size });
       files.push({ path: `originals/${c.folder}/${it.file.name}`, blob: clean });
       for (const o of outs) files.push({ path: `public/img/${c.slug}/${id}-${o.w}.${img.ext}`, blob: o.blob });
-      it.el.querySelector(".st").textContent = "ready";
+      status(it, "ready to commit", "ok");
     }
     if (!fresh.length) throw new Error("Nothing new to publish.");
     c.photos.push(...fresh); // new frames go to the end, in capture order — reorder in Manage
@@ -293,9 +334,11 @@ function renderManage() {
     <div class="f">
       <label>Title <input data-k="title" value="${esc(p.title)}"></label>
       <label>Where <input data-k="location" value="${esc(p.location)}"></label>
-      <label class="wide">Caption <textarea data-k="caption">${esc(p.caption)}</textarea></label>
+      <label class="wide">Subtitle <textarea data-k="caption" rows="2">${esc(p.caption)}</textarea></label>
+      <label class="wide">Your story <input data-k="note" value="${esc(p.note || "")}" placeholder="optional — used when the AI rewrites"></label>
+      <span class="wide aimsg"></span>
     </div>
-    <div class="acts"><button class="ghost star" aria-pressed="${!!p.cover}" title="Cover photo">★</button><button class="ghost herob" aria-pressed="${!!p.hero}" title="Hero — gets its own spread">◆</button><button class="ghost delb" title="Delete">✕</button></div>
+    <div class="acts"><button class="ghost star" aria-pressed="${!!p.cover}" title="Cover photo">★</button><button class="ghost herob" aria-pressed="${!!p.hero}" title="Hero — gets its own spread">◆</button><button class="ghost aib" title="Let the AI re-develop title, subtitle and place">✦</button><button class="ghost delb" title="Delete">✕</button></div>
   </div>`).join("");
   const list = $("#mList");
   list.querySelectorAll(".mrow").forEach(row => {
@@ -303,6 +346,17 @@ function renderManage() {
     row.querySelectorAll("[data-k]").forEach(i => i.oninput = () => p()[i.dataset.k] = i.value);
     row.querySelector(".star").onclick = () => { M.photos.forEach(x => delete x.cover); p().cover = true; list.querySelectorAll(".star").forEach(s => s.setAttribute("aria-pressed", s.closest(".mrow") === row)); };
     row.querySelector(".herob").onclick = e => { const x = p(); x.hero = !x.hero; e.currentTarget.setAttribute("aria-pressed", x.hero); };
+    row.querySelector(".aib").onclick = async () => {
+      const x = p(), msg = row.querySelector(".aimsg"); msg.textContent = "developing…";
+      try {
+        const out = await api({ mode: "develop", image: await jpegFrom(`/img/${M.slug}/${x.id}-${x.widths[Math.min(1, x.widths.length - 1)]}.${ext(x)}`), filename: x.file,
+          country: M.name, settings: settingsOf(x), story: x.note });
+        const set = (k, v) => { if (!v) return; x[k] = v; row.querySelector(`[data-k="${k}"]`).value = v; };
+        set("title", out.title); set("caption", out.subtitle); if (out.location_confidence !== "low") set("location", out.location);
+        if (out.alt) x.alt = out.alt;
+        msg.textContent = `✓ developed${out.hero ? " · AI suggests making this a hero ◆" : ""} — review, then Save`;
+      } catch (e) { msg.textContent = "✗ " + e.message; }
+    };
     row.querySelector(".delb").onclick = () => { const id = row.dataset.id; deleted.has(id) ? deleted.delete(id) : deleted.add(id); row.classList.toggle("del"); };
     row.ondragstart = () => row.classList.add("dragging");
     row.ondragend = () => { row.classList.remove("dragging"); const order = [...list.children].map(r => r.dataset.id); M.photos.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); };

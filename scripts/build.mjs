@@ -89,19 +89,19 @@ function renderSpread(c, sp, k, page, head) {
   const [p, q] = sp.items, flip = (k % 2 ? "flip" : "") + (p && ar(p) < 0.95 ? " tall" : "");
   const folio = `<span class="folio ${page % 2 ? "r" : "l"}">${page % 2 ? `${esc(head)} &nbsp; ${page}` : `${page} &nbsp; ${esc(cfg.siteName)}`}</span>`;
   switch (sp.type) {
-    case "hero": return `<section class="spread hero ${flip}" style="--bg:${band(p, k)}">
+    case "hero": return `<section class="spread hero ${flip}" style="--bg:${band(p, k)};--ar:${ar(p).toFixed(4)}">
   ${fig(c, p, "(min-width: 900px) 62vw, 100vw", "main")}
   <div class="col">
     ${p.location ? `<p class="kicker">${esc(p.location)}</p>` : ""}
     <h2>${esc(p.title)}</h2>
     ${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}
     ${tech(p) ? `<p class="tech">${esc(tech(p))}</p>` : ""}
-    ${q ? `<div class="inset">${fig(c, q, "(min-width: 900px) 28vw, 100vw")}${lead(q)}</div>` : ""}
+    ${q ? `<div class="inset">${fig(c, q, "(min-width: 900px) 20vw, 50vw")}<div class="txt">${lead(q)}</div></div>` : ""}
   </div>${folio}</section>`;
     case "bleed": return `<section class="spread bleed">
   ${fig(c, p, "100vw", "main")}
   <div class="box"><h2>${esc(p.title)}</h2>${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></div>${folio}</section>`;
-    case "solo": return `<section class="spread solo ${flip}">
+    case "solo": return `<section class="spread solo ${flip}" style="--ar:${ar(p).toFixed(4)};background:${band(p, k + 3)}">
   ${fig(c, p, "(min-width: 900px) 58vw, 100vw", "main")}
   <div class="col"><h3>${esc(p.title)}</h3>${p.caption ? `<p class="dek">${esc(p.caption)}</p>` : ""}${p.location ? `<p class="kicker">${esc(p.location)}</p>` : ""}${tech(p) ? `<p class="tech">${esc(tech(p))}</p>` : ""}</div>${folio}</section>`;
     default: { // pair / trio: equal heights, captions set in columns beneath
@@ -151,7 +151,7 @@ for (const [ci, c] of countries.entries()) {
 <body>
 ${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
 
-<header class="cover" style="--bg:${band(cover, 0)}">
+<header class="cover" style="--bg:${band(cover, 0)};--car:${ar(cover).toFixed(4)}">
   <div class="cv-main">
     <div class="frame" style="--ar:${ar(cover).toFixed(4)}">${pic(c, cover, "(min-width: 900px) 55vw, 100vw", true)}</div>
     <div class="cv-cap"><h3>${esc(cover.title)}</h3>${cover.caption ? `<p class="sub">${esc(cover.caption)}</p>` : ""}${cover.location ? `<p class="meta"><span class="loc">${esc(cover.location)}</span></p>` : ""}</div>

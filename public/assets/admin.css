@@ -53,3 +53,19 @@
   .card{grid-template-columns:1fr}.card img{width:100%;height:220px}
   .mrow{grid-template-columns:1fr}.mrow .grip{display:none}.mrow img{width:100%;height:180px}.mrow .f{grid-template-columns:1fr}.mrow .acts{flex-direction:row}
 }
+
+.card .thumb img{width:170px;height:170px}
+.card .st{display:flex;align-items:center;gap:.5rem;font:500 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.card .st .dot{width:.55rem;height:.55rem;border-radius:50%;background:#bbb}
+.card .st[data-state=busy] .dot{background:var(--y);animation:pulse 1s infinite}
+.card .st[data-state=ok] .dot{background:#1a9e4b}
+.card .st[data-state=err] .dot{background:#d2341c}
+.card .st[data-state=err]{color:#b3261e}
+@keyframes pulse{50%{opacity:.3}}
+.card .acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.adm label.chk{flex-direction:row;align-items:center;gap:.45rem;margin-right:auto;color:var(--ink)}
+.adm label.chk input{width:auto}
+.mrow .aimsg{font:.72rem var(--mono);color:var(--soft)}
+.adm .mini{justify-content:flex-start}
+.adm .mini .brand{margin-right:auto}
+.adm .mini .tab{font:500 .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:.35rem .3rem}
