@@ -20,6 +20,7 @@ const monthOf = c => { const m = /^(\d{4})-(\d{2})/.exec(c.month || ""); return 
 const short = c => isBack(c) ? (monthOf(c) || `B${pad(c.issue)}`) : `${U("vol", "Vol.")} ${vol(c.issue)}`;
 const label = c => isBack(c) ? `Back Issue · ${monthOf(c) || `B${pad(c.issue)}`}` : `${U("volume", "Volume")} ${vol(c.issue)}`;
 const isFood = c => c.series === "food", food0 = countries.find(isFood) || { slug: "food", name: "Foods from Around the World", folder: "Foods from Around the World", photos: [] };
+const roundish = n => n >= 100 ? Math.floor(n / 100) * 100 + "+" : n; // a growing count, never a precise one
 const food = { ...food0, photos: food0.photos.filter(p => p.reviewed && !p.dup) }; // a dish appears once it's identified: never a filename as a title
 const mainIssues = countries.filter(c => !isBack(c) && !isFood(c)), backIssues = countries.filter(isBack).sort((a, b) => (a.month || "").localeCompare(b.month || "") || a.issue - b.issue);
 
@@ -304,7 +305,7 @@ ${foot}<script src="/assets/site.js?v=${V}" defer></script></body></html>`);
   const flat = [...food.photos].sort((a, b) => a.file.localeCompare(b.file)); // dishes first, in the order we ate them
   const hiName = n => n && (HI.ui?.[`fc_${n}`] || HI.countries?.[countries.find(x => x.name === n && !isFood(x))?.slug]?.name || n);
   const uniqD = flat.filter((p, i) => flat.findIndex(q => q.title === p.title) === i); // one card per dish; repeats live on in the record
-  const data = uniqD.map((p, i) => ({ id: p.id, n: i + 1, lq: p.lqip, title: p.title, caption: p.caption, location: [p.origin && `Origin: ${p.origin}`, p.location ? `Had at ${[p.location, p.country].filter(Boolean).join(", ")}` : `Had somewhere in ${p.country || "the world"}`].filter(Boolean).join("  ·  "), hi: { ...hp_(food, p), location: [hp_(food, p).origin && `मूल: ${hp_(food, p).origin}`, `खाया: ${hp_(food, p).location || hiName(p.country) + " में कहीं"}`].filter(Boolean).join("  ·  ") }, tech: "", src: largest(food, p), full: fullUrl(food, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
+  const data = uniqD.map((p, i) => ({ id: p.id, n: i + 1, lq: p.lqip, title: p.title, caption: p.caption, location: [p.origin && `Origin: ${p.origin}`, p.location ? `Had at ${[p.location, p.country].filter(Boolean).join(", ")}` : `Had somewhere in ${p.country || "the world"}`].filter(Boolean).join("  ·  "), hi: { ...hp_(food, p), location: [hp_(food, p).origin && `मूल: ${hp_(food, p).origin}`, `खाया: ${hp_(food, p).location || hiName(p.country) + " में कहीं"}`].filter(Boolean).join("  ·  ") }, tech: "", src: largest(food, p), full: p.crop ? "" : fullUrl(food, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
   // "Had at Venue, City (Country)" or "Had somewhere in Country"
   const COURSES = [["starter", "Starters & Snacks", "शुरुआत और चखना"], ["main", "Mains", "मुख्य पकवान"], ["sweet", "Sweets", "मिठाइयाँ"], ["drink", "Drinks", "पेय"]];
   const hadAt = p => p.location ? L(`at ${esc(p.location)}${p.country && !p.location.includes(p.country) ? `, ${esc(p.country)}` : ""}`, `${hp_(food, p).location ? esc(hp_(food, p).location) : esc(p.location)}${p.country && !p.location.includes(p.country) ? `, ${esc(hiName(p.country))}` : ""} में`)
@@ -315,7 +316,7 @@ ${foot}<script src="/assets/site.js?v=${V}" defer></script></body></html>`);
 ${topbar(U("food_h", "Foods from Around the World"))}
 <header class="fr-head">
   <h1>${U("food_h", "Foods from Around the World")}</h1>
-  <p class="fr-count"><b>${uniqD.length}</b> ${U("food_dishes", "dishes & drinks, so far")}</p>
+  <p class="fr-count"><b>${roundish(uniqD.length)}</b> ${U("food_dishes", "dishes & drinks, so far")}</p>
   <details class="fr-about"><summary>${U("food_what", "What is this?")}</summary>${LB(md(cfg.foodIntro || ""), SITE("foodIntro") && md(SITE("foodIntro")))}</details>
 </header>
 <main class="fr-wall" id="wall">
@@ -410,7 +411,7 @@ const home0 = `${homeHead}
 ${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Nothing developed yet.</p>`}
 </div>
 ${(() => { const svg = cfg.showMaps && regionMap(mainIssues, backIssues); return svg ? `<section class="mapsec" id="map"><h2 class="sec">${U("map_h", "The map")}<span>.</span></h2><p class="map-s">${U("map_s", "Everywhere so far, roughly. Yellow: the Volumes, click to go. Pencil hatching: been there before the Nikon. Not to scale, barely to anything.")}</p>${svg}</section>` : ""; })()}
-<section class="food-tease"><a href="/food"><span class="ft-k">${U("food_k", "New: a culinary journey")}</span><b>${U("food_h", "Foods from Around the World")}</b><span class="ft-s">${food.photos.length ? `${new Set(food.photos.map(p => p.title)).size} ${U("food_dishes", "dishes & drinks, so far")}` : U("food_soon", "Whatever we ate, wherever we were, shot on the phone. The kitchen's warming up.")} ▸</span></a>${food.photos.slice(0, 4).map(p => hp(food, p, "15vw")).join("")}</section>
+<section class="food-tease"><a href="/food"><span class="ft-k">${U("food_k", "New: a culinary journey")}</span><b>${U("food_h", "Foods from Around the World")}</b><span class="ft-s">${food.photos.length ? `${roundish(new Set(food.photos.map(p => p.title)).size)} ${U("food_dishes", "dishes & drinks, so far")}` : U("food_soon", "Whatever we ate, wherever we were, shot on the phone. The kitchen's warming up.")} ▸</span></a>${food.photos.slice(0, 4).map(p => hp(food, p, "15vw")).join("")}</section>
 <section class="issues next-up"><div class="iss next"><span class="no">${U("vol", "Vol.")} ${vol((mainIssues.at(-1)?.issue || 0) + 1)}</span><b>${U("darkroom", "In the darkroom")}</b><small>${U("next_volume", "Next volume developing")}</small></div></section>
 
 <div class="unravel" id="intro">

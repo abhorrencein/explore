@@ -31,3 +31,6 @@ R.'s photo journal, built as a 1990s National Geographic homage. It's a static s
 
 ## Proof Desk (optional)
 For a big batch, Claude can load new photos onto the Proof Desk artifact (`scripts/proofs.mjs`) for sign-off. Otherwise, review happens in chat. There are no scheduled jobs and no CI.
+
+### Splitting multi-dish photos
+`scripts/crops.json` lists a box per dish (fractions of the upright photo) plus parents to hide or face-crop. `node scripts/crop.mjs` cuts each dish into its own entry (no 1:1 original link) and is safe to re-run. The wall counts dishes as "100+", never a precise number.
