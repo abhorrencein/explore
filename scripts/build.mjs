@@ -259,7 +259,7 @@ ${latest ? coverStory(latest) : `<p class="empty">Nothing developed yet.</p>`}
   <div class="side">
     <p class="stat"><b>${countries.length}</b>${countries.length === 1 ? "issue" : "issues"}</p>
     <p class="stat"><b>${total}</b>frames</p>
-    ${spotifyEmbed(F.spotify) ? `<div class="sound"><p class="sound-lbl">♫ Travel soundtrack</p><iframe src="${spotifyEmbed(F.spotify)}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Travel soundtrack"></iframe></div>` : ""}
+    ${spotifyEmbed(F.spotify) ? `<div class="sound"><p class="sound-lbl">♫ ${esc(F.spotifyLabel || "Travel soundtrack")}</p><iframe src="${spotifyEmbed(F.spotify)}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Travel soundtrack"></iframe></div>` : ""}
     ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
   </div>
 </section>
