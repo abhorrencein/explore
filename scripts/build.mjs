@@ -8,6 +8,7 @@ import { cfg, loadCountries, esc, pad, ORIG, vivid, md, spotifyEmbed, youtubeEmb
 const dev = process.argv.includes("--dev");
 const countries = (await loadCountries()).filter(c => c.photos.length);
 // two shelves: numbered Issues (the Nikon) and Back Issues (phone-era trips)
+const V = (process.env.VERCEL_GIT_COMMIT_SHA || String(Date.now())).slice(0, 8); // cache-buster for css/js
 const isBack = c => c.series === "back";
 // Nikon volumes are lettered (1 → A); back issues go by the month of the trip ("2023-03" → Mar 2023)
 const vol = n => { let s = ""; for (n = Math.max(1, n); n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
@@ -142,7 +143,7 @@ const head = ({ title, desc, og }) => `<!doctype html>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M17 3H3v34h14" fill="none" stroke="#F4EF32" stroke-width="5"/></svg>')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/issue.css">
+<link rel="stylesheet" href="/assets/site.css?v=${V}"><link rel="stylesheet" href="/assets/issue.css?v=${V}">
 </head>`;
 
 const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${LOGO}<span>${esc(cfg.siteName)}</span></a><span class="right">${right}</span></nav>`;
@@ -234,7 +235,7 @@ ${cliff}
 ${foot}
 ${lightbox}
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=${V}" defer></script>
 </body></html>`;
   await fs.mkdir(`public/${c.slug}`, { recursive: true });
   await fs.writeFile(`public/${c.slug}/index.html`, html);
@@ -286,7 +287,7 @@ ${m.stories.map(({ c, ps }, k) => `<section class="toast t${k % 3}" id="${esc(c.
 ${foot}
 ${lightbox}
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=${V}" defer></script>
 </body></html>`;
   await fs.mkdir(`public/back/${m.key}`, { recursive: true });
   await fs.writeFile(`public/back/${m.key}/index.html`, html);
@@ -308,7 +309,7 @@ ${homeOg ? `<meta property="og:image" content="${abs(homeOg)}"><meta name="twitt
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M17 3H3v34h14" fill="none" stroke="#F4EF32" stroke-width="5"/></svg>')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/site.css?v=${V}"><link rel="stylesheet" href="/assets/home.css?v=${V}">
 </head>`;
 
 const hp = (c, p, sizes, cls = "") => `<div class="hph ${cls}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[Math.min(1, p.widths.length - 1)])}" srcset="${srcset(c, p)}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.title)}" loading="lazy" decoding="async"></div>`;
@@ -426,7 +427,7 @@ ${F.intro ? `<section class="what" id="what">
 </section>
 </main>
 <footer class="foot"><span>${esc(F.siteName)} by ${esc(F.author || "")}</span><span>${esc(F.tagline)}</span><span class="ver">Version ${esc(String(F.version || "1.0"))} — officially official</span></footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=${V}" defer></script>
 </body></html>`;
 await fs.writeFile("public/index.html", home);
 
