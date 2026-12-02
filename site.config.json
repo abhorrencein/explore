@@ -1,7 +1,8 @@
 {
-  "siteName": "LVX",
-  "tagline": "Photographs, filed by country",
+  "siteName": "Individual Geographic",
+  "tagline": "Photographs from wherever I wander",
   "volume": "I",
   "fullResBase": "https://raw.githubusercontent.com/abhorrencein/explore/main/originals/",
-  "captionModel": "claude-haiku-5-5"
+  "captionModel": "claude-haiku-5-5",
+  "author": "LVX"
 }

@@ -2,13 +2,16 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { existsSync } from "node:fs";
-import { cfg, loadCountries, esc, pad, roman, ORIG } from "./lib.mjs";
+import { cfg, loadCountries, esc, pad, ORIG } from "./lib.mjs";
 
 const dev = process.argv.includes("--dev");
 const countries = (await loadCountries()).filter(c => c.photos.length);
 
 // ---------- static assets from node_modules ----------
 const FONTS = {
+  "garamond.woff2": "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2",
+  "garamond-italic.woff2": "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2",
+  "jost.woff2": "@fontsource-variable/jost/files/jost-latin-wght-normal.woff2",
   "fraunces.woff2": "@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2",
   "fraunces-italic.woff2": "@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2",
   "newsreader.woff2": "@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2",
@@ -39,13 +42,16 @@ function pic(c, p, sizes, eager = false) {
    alt="${esc(p.title)}${p.location ? `, ${esc(p.location)}` : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 }
 
-const cap = (p, n) => `<figcaption>
-  <p><b>${pad(n)} · ${esc(p.title)}.</b> ${p.caption ? esc(p.caption) : ""}${p.location ? ` <span class="loc">${esc(p.location)}</span>` : ""}</p>
-  ${tech(p) ? `<p class="tech">${esc(tech(p))}</p>` : ""}
+const LOGO = `<svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg>`;
+
+const cap = p => `<figcaption>
+  <h3>${esc(p.title)}</h3>
+  ${p.caption ? `<p class="sub">${esc(p.caption)}</p>` : ""}
+  <p class="meta">${p.location ? `<span class="loc">${esc(p.location)}</span>` : ""}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p>
 </figcaption>`;
 
-// Pack photos into justified rows of 2–3 (never 1), by aspect ratio
-function rows(photos, target = 2.7) {
+// Pack photos into rows of 2–3 (never 1), by aspect ratio
+function rows(photos, target = 2.6) {
   const out = []; let row = [];
   for (const p of photos) {
     row.push(p);
@@ -56,11 +62,11 @@ function rows(photos, target = 2.7) {
   return out;
 }
 
-function renderRow(c, row, num, cls = "") {
+const renderRow = (c, row, i) => {
   const sum = row.reduce((s, p) => s + ar(p), 0);
-  return `<section class="row ${cls}" style="--sum:${sum.toFixed(3)}">${row.map(p =>
-    `<figure style="--ar:${ar(p).toFixed(4)}">${pic(c, p, `(min-width: 760px) ${Math.round(100 * ar(p) / sum)}vw, 100vw`, cls === "lead")}${cap(p, num(p))}</figure>`).join("")}</section>`;
-}
+  return `<section class="row r${i % 3}" style="--sum:${sum.toFixed(3)}">${row.map(p =>
+    `<figure id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}">${pic(c, p, `(min-width: 760px) ${Math.round(100 * ar(p) / sum)}vw, 100vw`)}${cap(p)}</figure>`).join("")}</section>`;
+};
 
 const head = ({ title, desc, og }) => `<!doctype html>
 <html lang="en"><head>
@@ -68,12 +74,13 @@ const head = ({ title, desc, og }) => `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${og ? `<meta property="og:image" content="${og}">` : ""}
-<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M17 3H3v34h14" fill="none" stroke="#FFC800" stroke-width="5"/></svg>')}">
+<link rel="preload" href="/assets/fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>`;
 
-const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${esc(cfg.siteName)}</a><span>${right}</span></nav>`;
-const foot = `<footer class="foot"><span>${esc(cfg.siteName)} — ${esc(cfg.tagline)}</span><span>Vol. ${esc(cfg.volume)}</span></footer>`;
+const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${LOGO}<span>${esc(cfg.siteName)}</span></a><span class="right">${right}</span></nav>`;
+const foot = `<footer class="foot"><span>${esc(cfg.siteName)}</span><span>Photographs by ${esc(cfg.author || "")}</span></footer>`;
 const lightbox = `<div class="lb" hidden>
   <div class="lb-top"><span class="lb-n"></span><div class="lb-btns">
     <button data-a="full">Full resolution</button><button data-a="prev" aria-label="Previous">←</button><button data-a="next" aria-label="Next">→</button><button data-a="close" aria-label="Close">✕</button>
@@ -86,52 +93,38 @@ const lightbox = `<div class="lb" hidden>
 for (const [ci, c] of countries.entries()) {
   const ordered = [...c.photos];
   const ci0 = ordered.findIndex(p => p.cover);
-  if (ci0 > 0) ordered.unshift(...ordered.splice(ci0, 1)); // cover opens the story
+  if (ci0 > 0) ordered.unshift(...ordered.splice(ci0, 1));
   const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
-  const num = p => numOf.get(p.id);
-
-  const lead = ordered.slice(0, Math.min(2, ordered.length));
-  const body = rows(ordered.slice(lead.length));
-  const places = uniq(ordered.map(area));
-
-  // giant place headers every two rows
-  let story = "";
-  body.forEach((r, i) => {
-    if (i % 2 === 0) {
-      const names = uniq([...r, ...(body[i + 1] || [])].map(area));
-      if (names.length) story += `<h2 class="chapter"><span class="rn">${roman(i / 2 + 1)}</span>${names.map(esc).join(" <i>·</i> ")}</h2>`;
-    }
-    story += renderRow(c, r, num);
-  });
-
+  const [cover, ...rest] = ordered;
+  const teaser = rest.slice(0, 4);
+  const story = rows(rest).map((r, i) => renderRow(c, r, i)).join("\n");
   const next = countries[(ci + 1) % countries.length];
-  const data = ordered.map(p => ({ id: p.id, n: num(p), title: p.title, caption: p.caption, location: p.location, tech: tech(p),
+  const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, tech: tech(p),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
-  const cams = uniq(ordered.map(p => p.camera)), lenses = uniq(ordered.map(p => p.lens));
 
-  const html = `${head({ title: `${c.name} — ${cfg.siteName}`, desc: c.intro || `Photographs from ${c.name}`, og: src(c, lead[0], lead[0].widths[Math.min(1, lead[0].widths.length - 1)]) })}
+  const html = `${head({ title: `${c.name} — ${cfg.siteName}`, desc: c.intro || `Photographs from ${c.name}`, og: src(c, cover, cover.widths[Math.min(1, cover.widths.length - 1)]) })}
 <body>
-${topbar(`No. ${pad(c.issue)} · ${ordered.length} frames`)}
+${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
 
-<header class="opener">
-  <div class="spread" style="--sum:${lead.reduce((s, p) => s + ar(p), 0).toFixed(3)}">
-    ${lead.map(p => `<figure style="--ar:${ar(p).toFixed(4)}">${pic(c, p, `${Math.round(100 / lead.length)}vw`, true)}</figure>`).join("")}
+<header class="cover">
+  <div class="cv-main">
+    <div class="frame" style="--ar:${ar(cover).toFixed(4)}">${pic(c, cover, "(min-width: 900px) 55vw, 100vw", true)}</div>
+    <div class="cv-cap"><h3>${esc(cover.title)}</h3>${cover.caption ? `<p class="sub">${esc(cover.caption)}</p>` : ""}${cover.location ? `<p class="meta"><span class="loc">${esc(cover.location)}</span></p>` : ""}</div>
   </div>
-  <h1 class="title" style="--len:${c.name.length}">${esc(c.name)}</h1>
+  <div class="cv-side">
+    <p class="issue">Issue ${pad(c.issue)}</p>
+    <h1 class="cname">${esc(c.name)}</h1>
+    ${c.intro ? `<p class="dek">${esc(c.intro)}</p>` : ""}
+    <p class="by">Photographs by ${esc(cfg.author || "")} &nbsp;·&nbsp; ${ordered.length} frames</p>
+    <div class="inside">${teaser.map(p => `<a href="#${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[0])}" alt="" loading="lazy"><span>${esc(p.title)}</span></a>`).join("")}</div>
+  </div>
 </header>
-
-<section class="dek">
-  <p class="kicker">No. ${pad(c.issue)} — ${places.slice(0, 4).map(esc).join(", ") || esc(cfg.tagline)}</p>
-  ${c.intro ? `<p class="lede">${esc(c.intro)}</p>` : ""}
-  <p class="byline">Photographs by ${esc(cfg.siteName)}${cams.length ? ` <span>· ${esc(cams.join(", "))}${lenses.length ? `, ${esc(lenses.join(", "))}` : ""}</span>` : ""}</p>
-  <div class="leadcaps">${lead.map(p => cap(p, num(p))).join("")}</div>
-</section>
 
 <main class="story">
 ${story}
 </main>
 
-<a class="next" href="${countries.length > 1 ? `/${next.slug}` : "/"}"><span>${countries.length > 1 ? `Next — No. ${pad(next.issue)}` : "Back to"}</span><b>${esc(countries.length > 1 ? next.name : "Contents")} →</b></a>
+<a class="next" href="${countries.length > 1 ? `/${next.slug}` : "/"}">${LOGO}<span><small>${countries.length > 1 ? `Next — Issue ${pad(next.issue)}` : "Back to all issues"}</small><b>${esc(countries.length > 1 ? next.name : cfg.siteName)}</b></span></a>
 ${foot}
 ${lightbox}
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
@@ -143,25 +136,31 @@ ${lightbox}
 
 // ---------- home ----------
 const total = countries.reduce((s, c) => s + c.photos.length, 0);
-const entries = countries.map((c, i) => {
-  const picks = [...c.photos.filter(p => p.cover), ...c.photos.filter(p => !p.cover)].slice(0, 3);
-  const sum = picks.reduce((s, p) => s + ar(p), 0);
-  return `<a class="entry" href="/${c.slug}">
-  <h2 class="title" style="--len:${c.name.length}">${esc(c.name)}</h2>
-  <div class="strip" style="--sum:${sum.toFixed(3)}">${picks.map(p => `<figure style="--ar:${ar(p).toFixed(4)}">${pic(c, p, `${Math.round(100 * ar(p) / sum)}vw`, i === 0)}</figure>`).join("")}</div>
-  <p class="e-meta"><span>No. ${pad(c.issue)}</span><span>${c.photos.length} frames</span><span class="go">Open the roll →</span></p>
+const issues = countries.map((c, i) => {
+  const ordered = [...c.photos.filter(p => p.cover), ...c.photos.filter(p => !p.cover)];
+  const [cover, ...more] = ordered; const strip = more.slice(0, 3);
+  const sum = strip.reduce((s, p) => s + ar(p), 0);
+  return `<a class="issue-card" href="/${c.slug}">
+  <div class="frame" style="--ar:${ar(cover).toFixed(4)}">${pic(c, cover, "(min-width: 900px) 45vw, 100vw", i === 0)}</div>
+  <div class="ic-txt">
+    <p class="issue">Issue ${pad(c.issue)} &nbsp;·&nbsp; ${c.photos.length} frames</p>
+    <h2 class="cname">${esc(c.name)}</h2>
+    ${c.intro ? `<p class="dek">${esc(c.intro)}</p>` : ""}
+    <div class="strip" style="--sum:${sum.toFixed(3)}">${strip.map(p => `<figure style="--ar:${ar(p).toFixed(4)}">${pic(c, p, "20vw")}<figcaption><h3>${esc(p.title)}</h3></figcaption></figure>`).join("")}</div>
+    <span class="go">Read the issue →</span>
+  </div>
 </a>`;
 }).join("\n");
 
-const home = `${head({ title: `${cfg.siteName} — ${cfg.tagline}`, desc: cfg.tagline })}
+const home = `${head({ title: cfg.siteName, desc: cfg.tagline })}
 <body class="home">
-${topbar(`Vol. ${esc(cfg.volume)} · ${countries.length} ${countries.length === 1 ? "country" : "countries"} · ${total} frames`)}
 <header class="masthead">
-  <h1 class="mh">${esc(cfg.siteName)}</h1>
-  <p class="tag">${esc(cfg.tagline)}</p>
+  ${LOGO}
+  <div><h1 class="mh">${esc(cfg.siteName).replace(" ", "<br>")}</h1>
+  <p class="tag">${esc(cfg.tagline)} &nbsp;—&nbsp; photographs by ${esc(cfg.author || "")}</p></div>
 </header>
 <main class="contents">
-  ${entries || `<p class="empty">Nothing developed yet.</p>`}
+  ${issues || `<p class="empty">Nothing developed yet.</p>`}
 </main>
 ${foot}
 <script src="/assets/site.js" defer></script>

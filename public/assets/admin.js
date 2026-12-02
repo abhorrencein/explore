@@ -177,12 +177,12 @@ async function addFiles(list) {
         <label>Title <input data-k="title" value="${esc(item.title)}" placeholder="Name this frame"></label>
         <label>Where? <input data-k="location" placeholder="looking up GPS…"></label>
         <label>What's the story? <input data-k="note" placeholder="one line — enter to write the caption"></label>
-        <label>Caption <span class="capwrap"><textarea data-k="caption" placeholder="written from your story — edit freely"></textarea><button class="ghost" data-re>Rewrite</button></span></label>
+        <label>Subtitle <span class="capwrap"><textarea data-k="caption" placeholder="a short line under the title — edit freely"></textarea><button class="ghost" data-re>Rewrite</button></span></label>
         <span class="st"></span>
       </div>
       <button class="ghost x" title="Remove">✕</button>`;
     el.querySelectorAll("[data-k]").forEach(inp => inp.oninput = () => item[inp.dataset.k] = inp.value);
-    const gen = async () => { const t = el.querySelector("[data-k=caption]"); t.placeholder = "writing…"; item.caption = t.value = await writeCaption(item); t.placeholder = "written from your story — edit freely"; };
+    const gen = async () => { const t = el.querySelector("[data-k=caption]"); t.placeholder = "writing…"; item.caption = t.value = await writeCaption(item); t.placeholder = "a short line under the title — edit freely"; };
     el.querySelector("[data-k=note]").addEventListener("change", gen);
     el.querySelector("[data-re]").onclick = e => { e.preventDefault(); gen(); };
     el.querySelector(".x").onclick = () => { items = items.filter(i => i !== item); el.remove(); updateBar(); };

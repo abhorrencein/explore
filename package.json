@@ -8,7 +8,9 @@
     "dev": "node scripts/build.mjs --dev && serve public -l 3000"
   },
   "devDependencies": {
+    "@fontsource-variable/eb-garamond": "^5.3.0",
     "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/jost": "^5.3.0",
     "@fontsource-variable/newsreader": "^5.3.0",
     "@fontsource/dm-mono": "^5.3.0",
     "exifr": "^7.1.3",

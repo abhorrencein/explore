@@ -1,6 +1,6 @@
 .adm .mini{gap:1rem}
-.adm .mini .tab{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:.3rem .2rem;cursor:pointer;color:#9a9488}
-.adm .mini .tab[aria-pressed=true]{color:#fff;border-bottom:2px solid var(--accent)}
+.adm .mini .tab{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:.3rem .2rem;cursor:pointer;color:var(--soft)}
+.adm .mini .tab[aria-pressed=true]{color:var(--ink);border-bottom:3px solid var(--y)}
 .adm main{padding:0 var(--gut) 8rem;max-width:1400px;margin:0 auto}
 .adm .h{font:italic 800 clamp(3rem,8vw,6.5rem)/.9 var(--display);color:var(--theme);letter-spacing:-.035em;margin:2.5rem 0 1.8rem;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
 .adm label{display:flex;flex-direction:column;gap:.3rem;font:.68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
