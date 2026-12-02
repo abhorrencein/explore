@@ -21,5 +21,11 @@ const s = {
   redesigns: arg("redesigns") ?? old.redesigns ?? 6,
   binned: arg("binned") ?? old.binned ?? 5,
 };
+// napkin maths for the "fuel bill": ~11 model calls behind every Claude commit (reading, building, testing, screenshotting),
+// each a long, mostly cached agentic context at ~1–5 Wh (public per-query estimates are ~0.24–0.34 Wh for a short chat,
+// ~2.5 Wh at 10k input tokens). Water: Google's disclosed 0.26 mL per 0.24 Wh of data-centre cooling, ≈1.1 mL per Wh.
+s.calls = Math.round(byClaude * 11);
+s.kwh = [+(s.calls * 1 / 1000).toFixed(1), +(s.calls * 5 / 1000).toFixed(1)];
+s.litres = [+(s.kwh[0] * 1.1).toFixed(1), +(s.kwh[1] * 1.1).toFixed(1)];
 fs.writeFileSync("stats.json", JSON.stringify(s, null, 2) + "\n");
 console.log(s);

@@ -381,6 +381,15 @@ ${F.intro ? `<section class="what" id="what">
     <p class="tk">${U("tally_k", "The making of")}</p>
     <h3>${U("tally_h", "It took all this")}</h3>
     <ul>${tiles.map(([v, l, lh, s, sh]) => `<li><b>${esc(String(v))}</b><span>${L(esc(l), esc(lh))}</span><small>${L(esc(s), esc(sh))}</small></li>`).join("")}</ul>
+    ${st.kwh ? `<div class="fuel">
+      <p class="tk">${U("fuel_k", "The fuel bill (napkin maths)")}</p>
+      <ul>
+        <li><b>~${n(st.calls)}</b><span>${U("fuel_calls", "AI model calls")}</span><small>${U("fuel_calls_s", "every read, build, test and screenshot")}</small></li>
+        <li><b>${st.kwh[0]}–${st.kwh[1]} kWh</b><span>${U("fuel_kwh", "of electricity")}</span><small>${U("fuel_kwh_s", "roughly a geyser running for one to three hours")}</small></li>
+        <li><b>${st.litres[0]}–${st.litres[1]} L</b><span>${U("fuel_l", "of cooling water")}</span><small>${U("fuel_l_s", "a few bottles' worth, evaporated for vanity. Worth it.")}</small></li>
+      </ul>
+      <p class="fn">${U("fuel_fn", `Estimate, not a meter reading: model calls × 1–5 Wh each (a short chatbot prompt is ~0.24–0.34 Wh per <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noopener">Google</a> and <a href="https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use" target="_blank" rel="noopener">Epoch AI</a>; long agentic contexts cost more), water at Google's ~1.1 mL per Wh for data-centre cooling. Vercel builds are a rounding error.`)}</p>
+    </div>` : ""}
     <p class="tu">${U("tally_u", "Last updated")} ${esc(when)} IST</p>
   </section>`;
   })()}

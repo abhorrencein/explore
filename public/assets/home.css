@@ -392,3 +392,14 @@ html.js .unravel:not(.open) .what-body{display:none}
 .tally .tu{margin-top:var(--s3);font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:1199px){.tally ul{grid-template-columns:repeat(2,minmax(0,1fr))}.tally li:nth-child(5n){border-right:2px solid var(--blk)}.tally li:nth-child(2n){border-right:0}}
 @media (max-width:767px){.mag .tally{padding:var(--s4)}.tally li b{font-size:40px}}
+.tally .fuel{margin-top:var(--s5);background:var(--blk);color:var(--pap);border:3px solid var(--blk);padding:var(--s4)}
+.tally .fuel .tk{color:var(--acid)}
+.tally .fuel ul{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--s3)}
+.tally .fuel li{border-color:rgba(247,243,233,.35)}
+.tally .fuel li:nth-child(3n){border-right:0}
+.tally .fuel li b{color:var(--acid);-webkit-text-stroke:0}
+.mag .tally .fuel li small{color:var(--pap)}
+.tally .fn{margin-top:var(--s3);font:400 12px/1.5 var(--f-mono);color:rgba(247,243,233,.8);max-width:110ch}
+.tally .fn a{color:var(--acid)}
+@media (max-width:767px){.tally .fuel ul{grid-template-columns:1fr}.tally .fuel li{border-right:0 !important}}
+.mag .tally li small span{font:inherit;text-transform:none;letter-spacing:0}

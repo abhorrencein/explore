@@ -52,7 +52,15 @@
   "field_report_label": "मैदानी रिपोर्ट",
   "tally_k": "परदे के पीछे",
   "tally_h": "इतना सब लगा, तब जाकर",
-  "tally_u": "आख़िरी बार अपडेट"
+  "tally_u": "आख़िरी बार अपडेट",
+  "fuel_k": "बिजली-पानी का बिल (मोटा-मोटा हिसाब)",
+  "fuel_calls": "AI मॉडल कॉल",
+  "fuel_calls_s": "हर पढ़ाई, बिल्ड, जाँच और स्क्रीनशॉट",
+  "fuel_kwh": "बिजली",
+  "fuel_kwh_s": "मोटे तौर पर एक गीज़र का एक से तीन घंटे चलना",
+  "fuel_l": "ठंडक के लिए पानी",
+  "fuel_l_s": "कुछ बोतलों भर, शौक़ की भेंट चढ़ा। पूरा वसूल।",
+  "fuel_fn": "यह अंदाज़ा है, मीटर की रीडिंग नहीं: मॉडल कॉल × हर कॉल पर 1–5 Wh (छोटे चैटबॉट सवाल पर ~0.24–0.34 Wh, <a href=\"https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference\" target=\"_blank\" rel=\"noopener\">Google</a> और <a href=\"https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use\" target=\"_blank\" rel=\"noopener\">Epoch AI</a> के मुताबिक़; लंबे एजेंटिक संदर्भ ज़्यादा खाते हैं), पानी Google के ~1.1 mL प्रति Wh के हिसाब से। Vercel के बिल्ड तो बस राउंडिंग की ग़लती हैं।"
  },
  "site": {
   "tagline": "मेरे Nikon कैमरे के साथ घुमक्कड़ी की वाइब-कोडेड चित्र-डायरी। रंग-ढंग में बीते नब्बे के दशक की याद।",
