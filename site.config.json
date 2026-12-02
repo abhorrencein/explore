@@ -1,8 +1,8 @@
 {
   "siteName": "Individual Geographic",
-  "tagline": "Photographs from wherever I wander",
+  "tagline": "A vibe coded visual diary of my adventures with my Nikon",
   "volume": "I",
   "fullResBase": "https://raw.githubusercontent.com/abhorrencein/explore/main/originals/",
   "captionModel": "claude-haiku-5-5",
-  "author": "LVX"
+  "author": "R."
 }

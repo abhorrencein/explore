@@ -212,3 +212,4 @@ figure{min-width:0}
 @media (max-width:700px){
   .tile figcaption{padding:.55rem .8rem .8rem}
 }
+.by-r{font:italic 500 clamp(1.4rem,3vw,2.6rem)/1 var(--display);color:var(--y);margin-top:.35rem}

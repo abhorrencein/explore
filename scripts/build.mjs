@@ -124,7 +124,7 @@ const head = ({ title, desc, og }) => `<!doctype html>
 </head>`;
 
 const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${LOGO}<span>${esc(cfg.siteName)}</span></a><span class="right">${right}</span></nav>`;
-const foot = `<footer class="foot"><span>${esc(cfg.siteName)}</span><span>Photographs by ${esc(cfg.author || "")}</span></footer>`;
+const foot = `<footer class="foot"><span>${esc(cfg.siteName)} by ${esc(cfg.author || "")}</span><span>${esc(cfg.tagline)}</span></footer>`;
 const lightbox = `<div class="lb" hidden>
   <div class="lb-top"><span class="lb-n"></span><div class="lb-btns">
     <button data-a="full">Full resolution</button><button data-a="prev" aria-label="Previous">←</button><button data-a="next" aria-label="Next">→</button><button data-a="close" aria-label="Close">✕</button>
@@ -205,7 +205,7 @@ const home = `${head({ title: cfg.siteName, desc: cfg.tagline })}
 <header class="masthead">
   ${LOGO}
   <div><h1 class="mh">${esc(cfg.siteName).replace(" ", "<br>")}</h1>
-  <p class="tag">${esc(cfg.tagline)} &nbsp;—&nbsp; photographs by ${esc(cfg.author || "")}</p></div>
+  <p class="by-r">by ${esc(cfg.author || "")}</p><p class="tag">${esc(cfg.tagline)}</p></div>
 </header>
 <main class="contents">
   ${issues || `<p class="empty">Nothing developed yet.</p>`}
