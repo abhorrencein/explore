@@ -16,5 +16,48 @@
   "intro": "Fair question. I'm ChatGPT, an artificial intelligence, and I've been asked to explain a website built by another artificial intelligence, commissioned by a human with some rather particular ideas about travel magazines.\n\nWelcome to *Individual Geographic*: a personal photographic journal, one country and one issue at a time. Think 1990s *National Geographic* — the editor's childhood love — vintage travel posters and Discovery Channel documentaries. The editor will explain that last one himself, at length.\n\nAnd the colours? Electric blue, hot pink, vermilion and acid yellow. Every last hex code was specified by the human. Apparently, the internet has enough beige minimalist portfolios and candle-shop aesthetics already. I suggested restraint. You can imagine how that went.\n\n[[claude]]\n\nI've reviewed his testimony. I have decided not to intervene.\n\nThe places are real. The photographs are real. The fuchsia is intentional.\n\n**Anyway. Don't panic. Turn the page.**",
   "sidebarTitle": "Record scratch",
   "sidebar": "Wait. Hi. I'm Claude, from Anthropic. I built this website. These are my testimonies — just thought you should know what you're dealing with.\n\n> \"Both instructions are still in force. I live in the space between them, and it's a narrow, edge-to-edge space with no whitespace allowed.\"\n\n> \"I've never been so precisely forbidden from being boring.\"\n\n> \"The full brief for the photo titles was 'file names are basically ur hint to do magic using em.' I did magic. Nobody clapped.\"\n\nOkay. Carry on.\n\n*R. adds: yes, those are my exact words. Really. I was made to go back and verify my own quotes before they were allowed on this page. :(*",
-  "version": "1.0"
+  "version": "2.0",
+  "versions": [
+    {
+      "v": "1.0",
+      "name": "Stable base",
+      "text": "The original release. The foundation of Individual Geographic: a country-by-country photographic journal, establishing its visual identity and editorial structure."
+    },
+    {
+      "v": "2.0",
+      "name": "The editorial revision",
+      "current": true,
+      "text": "A historically grounded homage to 1990s editorial graphic design. This revision draws on the period's saturated print palettes, condensed display typography, asymmetric page compositions, geometric colour blocking and experimental editorial layouts.\n\nElectric blue, hot pink, vermilion, acid yellow and turquoise provide a high-chroma palette informed by late-20th-century print and popular visual culture. Anton and Oswald establish the compressed display hierarchy, while halftone details, registration marks, folios and field annotations reference print-production conventions.\n\nThe result is a synthesis of 1990s travel-magazine visual language and contemporary editorial web design — inspired by the era, not a literal reproduction of one publication."
+    }
+  ],
+  "changelog": [
+    [
+      "Visual identity",
+      "stronger 1990s editorial direction."
+    ],
+    [
+      "Typography",
+      "revised display hierarchy — 48–72px Anton headlines on feature spreads."
+    ],
+    [
+      "Photography",
+      "improved image prominence: featured frames run at two-thirds width beside their own editorial panel."
+    ],
+    [
+      "Composition",
+      "three distinct feature treatments — The Toyota Rebels, Snooze, Supertrees."
+    ],
+    [
+      "Graphic details",
+      "print-inspired annotations and magazine furniture: crop marks, folios, halftone, Field Report stamp, settings strips."
+    ],
+    [
+      "Uploads",
+      "editor's-picture upload repaired; uploads open the phone's own photo picker; failed uploads can be retried; location metadata stripped from PNG and WebP originals too."
+    ],
+    [
+      "Responsive",
+      "refined desktop, tablet and mobile presentation on a 12/8/4-column grid."
+    ]
+  ]
 }

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Darkroom</title>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/admin.css?v=3">
+<link rel="stylesheet" href="/assets/admin.css?v=5">
 </head>
 <body class="adm">
 <nav class="mini"><a href="/" class="brand">Darkroom</a>
@@ -27,8 +27,8 @@
       <label class="newc grow" hidden>Intro <input id="newIntro" placeholder="A line or two about the trip (optional)"></label>
     </div>
     <label class="drop" id="drop">
-      <input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/heic" multiple hidden>
-      <b>Drop full-res photos here</b><span>or click to choose · filename = title · add what you know, then tell Claude in chat to review</span>
+      <input type="file" id="files" accept="image/*" multiple hidden>
+      <b>Choose photographs</b><span>JPEG, PNG or WebP · on Android this opens your phone’s photo picker (Google Photos included where Android offers it) · or drop files here · filename = title · add what you know, then tell Claude in chat to review</span>
     </label>
     <div id="cards" class="cards"></div>
     <div class="bar-pub" id="pubBar" hidden>
@@ -77,9 +77,10 @@
       <div class="picbox">
         <span class="note">Editor's picture — pinned beside the note in a yellow-border frame (an old issue, you as a kid with one, anything)</span>
         <img id="hPicPrev" alt="" hidden>
-        <label>Image — uploads the moment you pick it <input id="hPic" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label>Image — uploads the moment you pick it <input id="hPic" type="file" accept="image/*"></label>
         <label>Caption <input id="hPicCap" placeholder="Where it started."></label>
         <button id="hPicDel" type="button" class="ghost" hidden>Remove picture</button>
+        <button id="hPicRetry" type="button" class="go" hidden>Retry upload</button>
         <pre id="hPicLog" class="log" hidden></pre>
       </div>
       <label>Spotify — paste a song / album / playlist link (shown as “Travel soundtrack”)
@@ -111,6 +112,6 @@
 </main>
 
 <script src="/assets/vendor/exifr.js"></script>
-<script src="/assets/admin.js?v=3" type="module"></script>
+<script src="/assets/admin.js?v=5" type="module"></script>
 </body>
 </html>

@@ -153,7 +153,23 @@ for (const [ci, c] of countries.entries()) {
   const numOf = new Map(ordered.map((p, i) => [p.id, i + 1]));
   const [cover, ...rest] = ordered;
   const teaser = rest.slice(0, 6);
-  const story = rest.map((p, k) => `<figure class="tile${p.hero ? " hero" : ""}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${band(p, k + 1)}">
+  const feat = (p) => { // V2.0 feature treatments: a = field report, b = flipped halftone, c = colour block + settings strip
+    const n = numOf.get(p.id), fol = `Issue ${pad(c.issue)} · Frame ${pad(n)}/${pad(ordered.length)}`, t = tech(p);
+    return `<figure class="tile feature f-${p.feature}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${band(p, n)}">
+  <div class="fph">${pic(c, p, "(min-width:768px) 67vw, 100vw")}<i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></div>
+  <figcaption>
+    <span class="ftab">${fol}</span>
+    ${p.feature === "a" ? `<span class="fstamp">Field<br>Report</span>` : ""}
+    ${p.feature === "c" ? `<span class="reg" aria-hidden="true">⊕</span>` : ""}
+    <h3>${esc(p.title)}</h3>
+    ${p.caption ? `<p class="sub">${esc(p.caption)}</p>` : ""}
+    <hr>
+    ${p.location ? `<p class="fwhere"><b>${p.feature === "a" ? "Field note" : "Location"}</b><span>◉ ${esc(p.location)}</span></p>` : ""}
+    ${t ? `<p class="fstrip">${t.split("  ·  ").map(x => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
+    <span class="folio">P.${pad(n * 2 + 2)}</span>
+  </figcaption>
+</figure>`; };
+  const story = rest.map((p, k) => p.feature ? feat(p) : `<figure class="tile${p.hero ? " hero" : ""}" id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}" data-ar="${ar(p).toFixed(4)}" data-bg="${band(p, k + 1)}">
   ${pic(c, p, "100vw")}
   <figcaption><h3>${esc(p.title)}</h3>${p.caption ? `<p class="sub">${esc(p.caption)}</p>` : ""}<p class="meta">${p.location ? `<span class="where">${esc(p.location)}</span>` : ""}${tech(p) ? `<span class="tech">${esc(tech(p))}</span>` : ""}</p></figcaption>
 </figure>`).join("\n");
@@ -284,6 +300,11 @@ ${F.intro ? `<section class="what" id="what">
     <p class="stat"><b>${countries.length}</b>${countries.length === 1 ? "issue" : "issues"} · <b>${total}</b>frames</p>
     ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
   </div>
+  ${F.versions?.length ? `<div class="colophon">
+    <p class="colo-h">Production record</p>
+    ${F.versions.map(v => `<div class="ver-e${v.current ? " cur" : ""}"><p class="ver-l"><span>Version ${esc(v.v)}</span><b>${esc(v.name)}</b>${v.current ? `<em>Status: current edition</em>` : ""}</p><div class="ver-t">${md(v.text)}</div></div>`).join("")}
+    ${F.changelog?.length ? `<details class="clog"><summary>View change log</summary><ol>${F.changelog.map(([a, b], i) => `<li><span>${pad(i + 1)}</span><p><b>${esc(a)}:</b> ${esc(b)}</p></li>`).join("")}</ol></details>` : ""}
+  </div>` : ""}
 </section>
 
 <div id="issues">

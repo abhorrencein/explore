@@ -57,7 +57,8 @@
       "color": "#546662",
       "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoYABAAPtFcpkyoJSOiMAgBABoJaACdABeeFiB2jlNWRpKAAPzGZyOMlXM0I8B37nhB8QqLVtBT9HNfvlKz87Madla9kKZouTU+AQw97CTqzesG+CDESmwIYjzQWbMtDF7Ua/+EFQ/H+qtZIlj7xPJiRyPFO8Baw5K+2ywwySf4U4y41IAAAA==",
       "bytes": 21446797,
-      "reviewed": true
+      "reviewed": true,
+      "feature": "c"
     },
     {
       "id": "little-india-deepavali",
@@ -113,7 +114,8 @@
       "lqip": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAAAQBQCdASoYABQAPtFepU6oJSMiKAqpABoJQAECBc65LhX5UvSDWDxjimewH1vtSQCYAPvRwDNUv3GLRmgpkcIk/08UuEBsWegj9Hdsakc6CE/r7Dc+A8lYR2OPHgtWy5dMCEnXabbfIXDBCf24eACZB89J47wB5ZD9r/0YxSZ6wSY+fc/iwVJlAAUPci6pa23+N9NQlyNtJAjQiJSviK5mC15sa0duRozfat/22ULzn6BD4GQdrgaxQk1gyRrALosnBo2DRMcrm/blxX8bvCw9tl/VvXeaXtuuFH+LC2vvng3g7eWAE7mFEsFWPjtN3774zdMtsAA=",
       "bytes": 18034076,
       "hero": true,
-      "reviewed": true
+      "reviewed": true,
+      "feature": "b"
     },
     {
       "id": "baby-in-the-world",

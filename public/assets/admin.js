@@ -6,7 +6,7 @@ const PALETTE = ["#D9381E", "#1E3FA6", "#0E6B4E", "#C2185B", "#C98A00", "#5B2A86
 const slug = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const isCam = s => /^(img|dsc|dscf|dscn|_dsc|_mg|pxl|gopr|dji|p\d{3}|r\d{3}|l\d{3})[_-]?\d+/i.test(s);
 const stem = f => f.replace(/\.[^.]+$/, "");
-const titleOf = f => isCam(stem(f)) ? "" : stem(f).replace(/^\d+[\s._-]+/, "").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
+const titleOf = f => isCam(stem(f)) || /^[\d\s._-]+$/.test(stem(f)) ? "" : stem(f).replace(/^\d+[\s._-]+/, "").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // image file name; "v" busts the year-long CDN cache if a photo is ever re-uploaded under the same name
 const imgName = (p, w) => `${p.id}${p.v ? "-" + p.v : ""}-${w}.${p.ext || "webp"}`;
@@ -83,7 +83,34 @@ $("#country").onchange = toggleNew;
 // ---------------- metadata stripping (lossless) ----------------
 // Drops EXIF/XMP (APP1) and IPTC (APP13) segments from a JPEG without re-encoding.
 // Keeps ICC colour profile. Re-inserts a minimal EXIF holding only Orientation.
+async function stripMeta(file) {
+  const b = new Uint8Array(await file.arrayBuffer());
+  const dv = new DataView(b.buffer), str = (o, n) => String.fromCharCode(...b.subarray(o, o + n));
+  if (b[0] === 0x89 && str(1, 3) === "PNG") { // drop eXIf/text/time chunks
+    const keep = [b.subarray(0, 8)];
+    for (let i = 8; i + 8 <= b.length;) {
+      const len = dv.getUint32(i), type = str(i + 4, 4), end = i + 12 + len;
+      if (!/^(eXIf|tEXt|iTXt|zTXt|tIME)$/.test(type)) keep.push(b.subarray(i, end));
+      i = end;
+    }
+    return new Blob(keep, { type: "image/png" });
+  }
+  if (str(0, 4) === "RIFF" && str(8, 4) === "WEBP") { // drop EXIF/XMP chunks, clear VP8X flags
+    const keep = [];
+    for (let i = 12; i + 8 <= b.length;) {
+      const id = str(i, 4), len = dv.getUint32(i + 4, true), end = i + 8 + len + (len & 1);
+      if (id === "VP8X") { const c = b.slice(i, end); c[8] &= ~0x0C; keep.push(c); }
+      else if (id !== "EXIF" && id !== "XMP ") keep.push(b.subarray(i, end));
+      i = end;
+    }
+    const size = keep.reduce((n, c) => n + c.length, 4), head = new Uint8Array(12);
+    head.set(b.subarray(0, 12)); new DataView(head.buffer).setUint32(4, size, true);
+    return new Blob([head, ...keep], { type: "image/webp" });
+  }
+  return file;
+}
 async function stripJpeg(file) {
+  if (!/jpe?g$/i.test(file.type) && !/\.jpe?g$/i.test(file.name)) return stripMeta(file);
   if (!/jpe?g$/i.test(file.type) && !/\.jpe?g$/i.test(file.name)) return file;
   const b = new Uint8Array(await file.arrayBuffer());
   if (b[0] !== 0xFF || b[1] !== 0xD8) return file;
@@ -205,7 +232,13 @@ async function develop(item) {
   catch { status(item, /heic|heif/i.test(item.file.type + item.file.name) ? "this browser can’t read HEIC — export as JPEG (or use Safari)" : "can’t read this image", "err"); item.skip = true; }
 }
 async function addFiles(list) {
-  const fresh = [...list].filter(f => (f.type.startsWith("image/") || /\.(jpe?g|heic)$/i.test(f.name)) && !items.some(i => i.file.name === f.name));
+  const OK = /^image\/(jpeg|png|webp)$/i, okName = /\.(jpe?g|png|webp)$/i, rejected = [];
+  const fresh = [...list].filter(f => {
+    if (items.some(i => i.file.name === f.name && i.file.size === f.size)) return false;
+    if (OK.test(f.type) || (!f.type && okName.test(f.name))) return true;
+    rejected.push(`${f.name} (${/heic|heif/i.test(f.type + f.name) ? "HEIC — export as JPEG" : f.type || "unknown type"})`); return false;
+  });
+  if (rejected.length) alert("Skipped — only JPEG, PNG or WebP:\n" + rejected.join("\n"));
   for (const file of fresh) {
     const item = { file, title: "", caption: "", location: "", note: "", hero: false, alt: "", gps: "", exif: {}, touched: new Set(), url: URL.createObjectURL(file) };
     items.push(item); $("#cards").append(card(item)); updateBar();
@@ -300,7 +333,12 @@ $("#publish").onclick = async () => {
     await loadCountries(); $("#country").value = c.slug; toggleNew();
     await waitLive(`/${c.slug}`, sha, log);
     items.forEach(i => { URL.revokeObjectURL(i.url); i.el.remove(); }); items = []; updateBar();
-  } catch (e) { log("✗ " + e.message); }
+    btn.textContent = "Publish →";
+  } catch (e) {
+    log("✗ " + e.message + " — nothing was saved. Your photos are still here: hit Retry.");
+    items.forEach(i => !i.skip && status(i, "not saved — retry", "err"));
+    btn.textContent = "Retry publish →";
+  }
   btn.disabled = false;
 };
 
@@ -389,7 +427,12 @@ $("#mSave").onclick = async () => {
     const slugNow = M.slug;
     await loadCountries(); $("#mCountry").value = slugNow; renderManage();
     await waitLive(`/${slugNow}`, sha, log);
-  } catch (e) { log("✗ " + e.message); }
+    btn.textContent = "Publish →";
+  } catch (e) {
+    log("✗ " + e.message + " — nothing was saved. Your photos are still here: hit Retry.");
+    items.forEach(i => !i.skip && status(i, "not saved — retry", "err"));
+    btn.textContent = "Retry publish →";
+  }
   btn.disabled = false;
 };
 
@@ -441,11 +484,15 @@ async function savePic() {
     files.push({ path: "site.config.json", blob: new Blob([JSON.stringify(fresh, null, 2) + "\n"]) });
     const sha = await commit(files, dels, PIC.remove ? "Homepage: remove editor's picture" : "Homepage: editor's picture", log);
     CFG.editorPic = fresh.editorPic; PIC = { file: null, remove: false }; $("#hPic").value = ""; showPic();
-    log("✓ uploaded"); await waitLive("/", sha, log);
-  } catch (e) { log("✗ " + (e?.message || e)); console.error(e); }
+    $("#hPicRetry").hidden = true; log("✓ uploaded"); await waitLive("/", sha, log);
+  } catch (e) {
+    log("✗ " + (e?.message || e) + " — not saved; the current picture stays on the site.");
+    $("#hPicRetry").hidden = false; console.error(e);
+  }
   finally { $("#hPic").disabled = false; }
 }
 $("#hPicCap").addEventListener("input", markDirty);
+$("#hPicRetry").onclick = () => savePic();
 ["hName", "hAuthor", "hTag", "hBio", "hLinks", "hSpot", "hYt", "hSpotL", "hYtL", "hIntroT", "hIntro", "hSideT", "hSide"].forEach(id => $("#" + id).addEventListener("input", () => { markDirty(); if (id === "hBio") $("#hPrev").innerHTML = md($("#hBio").value); }));
 $("#hSave").onclick = async () => {
   const logEl = $("#hLog"); logEl.hidden = false; logEl.innerHTML = ""; const log = m => { logEl.innerHTML += m + "\n"; };

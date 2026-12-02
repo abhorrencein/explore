@@ -18,13 +18,13 @@ document.querySelectorAll(".ph img").forEach(i => {
     const W = root.clientWidth, bar = document.querySelector(".top")?.offsetHeight || 0, H = innerHeight - bar;
     if (!force && W === lastW && Math.abs(H - lastH) < 140) return; // ignore iOS toolbar wobble
     lastW = W; lastH = H;
-    const mobile = W < 700, capH = mobile ? 0 : (W < 1100 ? 78 : 86);
+    const mobile = W < 768, capH = mobile ? 0 : (W < 1100 ? 78 : 86);
     const avail = H - capH - RULE, target = W / avail;
     // greedy packing toward the screen's own aspect ratio
     const rows = []; let cur = [];
     for (const t of tiles) {
       t.classList.remove("sideways", "flip"); t.style.width = ""; t.style.removeProperty("--pw"); t.querySelector(".ph").style.removeProperty("height"); t.querySelector(".ph").style.removeProperty("aspect-ratio");
-      if (t.classList.contains("hero")) { if (cur.length) rows.push(cur); rows.push([t]); cur = []; continue; }
+      if (t.classList.contains("feature") || t.classList.contains("hero")) { if (cur.length) rows.push(cur); rows.push([t]); cur = []; continue; }
       cur.push(t);
       const s = sum(cur);
       if (s >= target * 0.92) { rows.push(cur); cur = []; } // overshoot is fine: the row just gets a bit shorter, still full width
@@ -37,6 +37,13 @@ document.querySelectorAll(".ph img").forEach(i => {
       row.style.setProperty("--bg", (r.find(t => t.classList.contains("hero")) || r[0]).dataset.bg);
       row.style.setProperty("--caph", capH + "px");
       const t0 = r[0];
+      if (t0.classList.contains("feature")) { // 8/12 photo + 4/12 panel (5/8 + 3/8 on tablet), stacked on mobile
+        row.classList.add("feat-row");
+        const a = arOf(t0), pw = mobile ? W : Math.round(W * (W >= 1200 ? 8 / 12 : 5 / 8));
+        const ph = Math.min(pw / a, mobile ? H * 0.86 : H - RULE);
+        t0.style.width = W + "px"; t0.style.setProperty("--pw", pw + "px"); t0.style.setProperty("--ph", Math.floor(ph) + "px");
+        row.append(t0); root.append(row); return;
+      }
       if (r.length === 1 && t0.classList.contains("hero")) {
         row.classList.add("solo-hero");
         const a = arOf(t0), full = H - RULE, pw = Math.min(W, full * a);

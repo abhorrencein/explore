@@ -46,3 +46,77 @@ html{font-family:var(--body)}
 .cname{font-size:clamp(2.6rem,19cqi,9.5rem)}
 .inside a{overflow:hidden;container-type:inline-size}
 .inside span{font-size:clamp(.62rem,11cqi,.85rem);overflow-wrap:anywhere;hyphens:auto}
+
+/* ===== V2.0 feature spreads — three treatments, one system ===== */
+.erow.feat-row{display:block;background:#111;border-top:3px solid #111}
+.tile.feature{display:grid !important;grid-template-columns:var(--pw) minmax(0,1fr);background:none;position:relative}
+.tile.feature .fph{position:relative;height:var(--ph);overflow:hidden}
+.tile.feature .fph .ph{height:100%;aspect-ratio:auto}
+.tile.feature .fph img{width:100%;height:100%;object-fit:cover}
+.tile.feature figcaption{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;
+  padding:clamp(20px,2.6vw,40px);min-height:0;color:#111;border-left:3px solid #111;overflow:visible}
+.tile.feature h3{font:400 clamp(48px,4.8vw,72px)/.88 var(--display);text-transform:uppercase;letter-spacing:-.015em}
+.tile.feature .sub{font:italic 400 clamp(16px,1.25vw,19px)/1.32 var(--serif);opacity:1;max-width:30ch}
+.tile.feature hr{border:0;border-top:3px solid #111;margin:4px 0}
+.ftab{align-self:flex-start;background:var(--y);color:#111;border:2px solid #111;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 8px}
+.fwhere{display:flex;flex-direction:column;gap:4px;font:500 12px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.fwhere b{font:600 11px/1 var(--head);letter-spacing:.16em}
+.fstrip{display:flex;flex-wrap:wrap;gap:0;font:500 11px/1 var(--mono);letter-spacing:.04em;border:2px solid #111;align-self:flex-start}
+.fstrip span{padding:6px 8px;border-right:2px solid #111;white-space:nowrap}
+.fstrip span:last-child{border-right:0}
+.tile.feature .folio{position:absolute;top:clamp(16px,2vw,28px);right:clamp(16px,2vw,28px);font:500 11px/1 var(--mono);letter-spacing:.12em}
+/* registration / crop marks on the photo corners */
+.crop{position:absolute;width:22px;height:22px;pointer-events:none;border:0 solid rgba(255,255,255,.85)}
+.crop.tl{top:10px;left:10px;border-top-width:2px;border-left-width:2px}
+.crop.tr{top:10px;right:10px;border-top-width:2px;border-right-width:2px}
+.crop.bl{bottom:10px;left:10px;border-bottom-width:2px;border-left-width:2px}
+.crop.br{bottom:10px;right:10px;border-bottom-width:2px;border-right-width:2px}
+
+/* A — Field Report (The Toyota Rebels): photo left, vermilion panel, stamp across the seam */
+.f-a figcaption{background:#F04424}
+.f-a .fstamp{position:absolute;top:clamp(56px,6vw,84px);left:-30px;background:#F4EF32;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111;
+  font:400 22px/.9 var(--display);text-transform:uppercase;padding:8px 10px;transform:rotate(-7deg);z-index:2}
+.f-a .fstrip{background:#F7F3E9}
+
+/* B — Snooze: panel first, hot pink with a halftone patch, yellow headline */
+.tile.feature.f-b{grid-template-columns:minmax(0,1fr) var(--pw)}
+.f-b figcaption{order:-1;background:#F5228D;border-left:0;border-right:3px solid #111}
+.f-b figcaption::before{content:"";position:absolute;right:0;top:0;width:58%;height:46%;
+  background:radial-gradient(rgba(17,17,17,.38) 1.6px,transparent 2.1px) 0 0/9px 9px;pointer-events:none}
+.f-b h3{color:#F4EF32;text-shadow:4px 4px 0 #111;position:relative}
+.f-b .folio{color:#111}
+.f-b .fstrip{background:#F4EF32}
+
+/* C — Supertrees: turquoise panel, acid block bleeding into the seam, black settings strip */
+.f-c figcaption{background:#20C9C3}
+.f-c figcaption::before{content:"";position:absolute;left:-3px;top:0;width:34%;height:16px;background:#F4EF32;border-bottom:3px solid #111}
+.f-c .reg{position:absolute;bottom:clamp(14px,1.6vw,22px);right:clamp(14px,1.6vw,22px);font:400 22px/1 var(--mono);opacity:.75}
+.f-c .fstrip{background:#111;color:#F7F3E9;border-color:#111}
+.f-c .fstrip span{border-color:#F7F3E9}
+.f-c .ftab{background:#F7F3E9}
+
+/* tablet: 5/8 photo + 3/8 panel */
+@media (min-width:768px) and (max-width:1199px){
+  .tile.feature h3{font-size:clamp(36px,4.4vw,48px)}
+  .f-a .fstamp{font-size:18px;left:-22px}
+}
+/* mobile: photo first, panel underneath, nothing over the photo */
+@media (max-width:767px){
+  .tile.feature,.tile.feature.f-b{display:block !important}
+  .tile.feature .fph{height:var(--ph)}
+  .tile.feature figcaption{border-left:0;border-right:0;border-top:3px solid #111;padding:20px 16px 24px;gap:12px}
+  .f-b figcaption{order:0}
+  .tile.feature h3{font-size:clamp(32px,10vw,42px)}
+  .f-a .fstamp{position:static;align-self:flex-start;transform:rotate(-3deg);font-size:18px}
+  .tile.feature .folio{top:20px;right:16px;left:auto}
+  .fstrip{align-self:stretch}
+  .crop{width:16px;height:16px}
+}
+.ftab{margin-bottom:auto}
+.tile.feature figcaption > *{position:relative;z-index:1}
+.f-a .fstamp{position:absolute}
+.tile.feature .folio{position:absolute}
+@media (max-width:767px){.f-a .fstamp{position:static}.f-c .reg{display:none}.f-b figcaption::before{width:50%;height:38%}}
+/* long words in narrow sideways-hero panels shrink instead of clipping */
+.tile.sideways figcaption{container-type:inline-size}
+.tile.sideways h3{font-size:min(clamp(2.6rem,5.4vw,6.4rem),21cqi);overflow-wrap:break-word}
