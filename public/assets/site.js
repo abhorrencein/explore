@@ -240,7 +240,10 @@ if (lb && D.length) {
   fold.onclick = () => { n = 0; render(root); };
   document.querySelectorAll(".ur-open").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (!n) n = 1; render(root); }));
   // contents: jump to any part, unfolding everything up to it
-  const jump = id => { const el = document.getElementById(id), i = steps.indexOf(el); if (i < 0) return false; n = Math.max(n, i + 1); render(el); return true; };
+  const jump = id => { const el = document.getElementById(id), i = steps.indexOf(el); if (i < 0) return false; n = Math.max(n, i + 1); render(el); el.tabIndex = -1; el.focus({ preventScroll: true }); return true; };
+  // every part ends with a way back up to the contents
+  const toc = root.querySelector(".toc");
+  if (toc) { toc.id = "contents"; steps.forEach(st => { const a = document.createElement("a"); a.href = "#contents"; a.className = "to-toc"; a.innerHTML = '<span class="l-en">↑ Contents</span><span class="l-hi" lang="hi">↑ फ़ेहरिस्त</span>'; a.onclick = e => { e.preventDefault(); toc.scrollIntoView({ behavior: "smooth", block: "start" }); }; st.append(a); }); }
   root.querySelectorAll(".toc-a").forEach(a => a.addEventListener("click", e => { if (jump(a.hash.slice(1))) { e.preventDefault(); history.replaceState(null, "", a.hash); } }));
   if (location.hash === "#intro" || location.hash === "#about") { n = 1; render(root); }
   else if (!(location.hash.startsWith("#ab-") && jump(location.hash.slice(1)))) render();

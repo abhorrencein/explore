@@ -334,7 +334,7 @@ function coverStory(c, k = 0) {
 
 const places = mainIssues.flatMap(c => uniq(c.photos.map(area)).map(a => ({ a, c, p: c.photos.find(p => area(p) === a && sideOf(p) !== "hidden") || c.photos.find(p => area(p) === a) }))); // never spoil the hidden track
 const tocOf = html => { const xs = [...html.matchAll(/id="(ab-[^"]+)" data-toc="([^"|]*)\|([^"]*)"/g)];
-  return xs.length ? `<nav class="toc" aria-label="Contents"><p class="toc-k">${U("toc_k", "Contents")} <small>${U("toc_s", "jump straight to the bit you want")}</small></p><ol>${xs.map(([, id, en, hi], i) => `<li><a href="#${id}" class="toc-a"><span class="tn">${pad(i + 1)}</span>${L(en, hi)}</a></li>`).join("")}</ol></nav>` : ""; };
+  return xs.length ? `<nav class="toc" aria-label="Contents"><p class="toc-k">${U("toc_k", "Contents")}</p><p class="toc-s">${U("what_tease", "A long story, folded up. Jump to any part, unravel it in order below, or skip it and keep looking at the pictures.")}</p><ol>${xs.map(([, id, en, hi], i) => `<li><a href="#${id}" class="toc-a"><span class="tn">${pad(i + 1)}</span>${L(en, hi)}</a></li>`).join("")}</ol></nav>` : ""; };
 const home0 = `${homeHead}
 <body class="mag">
 <header class="mast">
@@ -352,7 +352,6 @@ ${mainIssues.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Not
 <div class="unravel" id="intro">
 ${F.intro ? `<section class="what" id="what">
   <h2 class="what-h">${L(esc(F.introTitle || "What on earth is this?"), SITE("introTitle") && esc(SITE("introTitle")))}</h2>
-  <p class="what-tease">${U("what_tease", "A long story, folded up. Open it a bit at a time, or skip it and keep looking at the pictures.")}</p>
   <!--TOC-->
   <div class="what-body">${(() => {
     // "[[claude]]" in the intro = where Claude barges in; without it the box sits at the end
@@ -385,7 +384,7 @@ ${F.intro ? `<section class="what" id="what">
         if (j % 2) { const out = props[part] ? props[part]() : ""; if (out) used.push(part); return out; }
         return part.trim() ? LB(md(part), hi.length === en.length && hi[j].trim() && md(hi[j])) : "";
       }).join("");
-      return `<section data-step id="ab-${i + 1}" data-toc="${esc(h.trim())}|${esc((hh || h).trim())}" class="seg s${i + 1}${used.length ? " has-" + used.join(" has-") : ""}"><p class="seg-n">${pad(i + 1)}</p><h3>${L(esc(h.trim()), hh && esc(hh.trim()))}</h3>${body}</section>`;
+      return `<section data-step id="ab-${h.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}" data-toc="${esc(h.trim())}|${esc((hh || h).trim())}" class="seg s${i + 1}${used.length ? " has-" + used.join(" has-") : ""}"><p class="seg-n">${pad(i + 1)}</p><h3>${L(esc(h.trim()), hh && esc(hh.trim()))}</h3>${body}</section>`;
     }).join("")}</div>`;
   })()}
   ${(() => { // "It took all this": stats.json (git history, refreshed by scripts/stats.mjs) + live counts from content and code
@@ -451,7 +450,10 @@ ${backMags.length ? `<section class="archive" id="ab-drawer" data-toc="The botto
 ${foot}
 <script src="/assets/site.js?v=${V}" defer></script>
 </body></html>`;
-const home = home0.replace("<!--TOC-->", tocOf(home0));
+// segment cards carry the same number as their line in the contents, so "06" means the same thing everywhere
+let tocN = 0;
+const home = home0.replace(/id="ab-[^"]+" data-toc="[^"]*"[^>]*>(?:<p class="seg-n">\d+<\/p>)?/g, m => { tocN++; return m.replace(/(<p class="seg-n">)\d+/, (_, x) => x + pad(tocN)); })
+  .replace("<!--TOC-->", tocOf(home0));
 await fs.writeFile("public/index.html", home);
 
 await fs.writeFile("public/404.html", `${homeHead}

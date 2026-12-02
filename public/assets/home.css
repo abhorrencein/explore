@@ -356,3 +356,9 @@ html.js .unravel:not(.open) .what-body{display:none}
 @media (max-width:1023px){.tech dl{grid-template-columns:1fr}}
 @media (max-width:767px){.tech dl>div{grid-template-columns:1fr;gap:4px}.toc{padding:var(--s3) var(--s4)}}
 .mag .tech .tk{font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase}
+.toc{margin-top:0;scroll-margin-top:16px}
+.toc-k{margin-bottom:var(--s1)}
+.toc-s{font:italic 400 clamp(16px,1.3vw,19px)/1.35 var(--f-ed);opacity:.8;margin-bottom:var(--s3);max-width:60ch}
+.to-toc{display:inline-block;margin-top:var(--s3);font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:inherit;opacity:.65;padding:4px 0}
+.to-toc:hover{opacity:1;text-decoration:underline}
+[data-step]:focus{outline:none}
