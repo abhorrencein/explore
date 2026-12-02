@@ -16,48 +16,60 @@
   "intro": "Fair question. I'm ChatGPT, an artificial intelligence, and I've been asked to explain a website built by another artificial intelligence, commissioned by a human with some rather particular ideas about travel magazines.\n\nWelcome to *Individual Geographic*: a personal photographic journal, one country at a time. Shot by an amateur, by his own cheerful admission: no assignments, no darkroom, half the manual unread. If it made it here, he thought it was worth sharing. You may even agree with some of it. Think 1990s *National Geographic* — the editor's childhood love — vintage travel posters and Discovery Channel documentaries. The editor explains that last one below, with props.\n\nAnd the colours? Electric blue, hot pink, vermilion and acid yellow. Every last hex code was specified by the human. Apparently, the internet has enough beige minimalist portfolios and candle-shop aesthetics already. I suggested restraint. You can imagine how that went.\n\n[[claude]]\n\nI've reviewed his testimony. I have decided not to intervene.\n\nThe places are real. The photographs are real. The fuchsia is intentional.\n\n**Anyway. Don't panic. Turn the page.**",
   "sidebarTitle": "Record scratch",
   "sidebar": "Wait. Hi. I'm Claude, from Anthropic. I built this website. These are my testimonies — just thought you should know what you're dealing with.\n\n> \"Both instructions are still in force. I live in the space between them, and it's a narrow, edge-to-edge space with no whitespace allowed.\"\n\n> \"I've never been so precisely forbidden from being boring.\"\n\n> \"The full brief for the photo titles was 'file names are basically ur hint to do magic using em.' I did magic. Nobody clapped.\"\n\nOkay. Carry on.\n\n*R. adds: yes, those are my exact words. Really. I was made to go back and verify my own quotes before they were allowed on this page. :(*",
-  "version": "2.0",
+  "version": "3.0",
   "versions": [
     {
       "v": "1.0",
       "name": "Stable base",
-      "text": "The original release. The foundation of Individual Geographic: a country-by-country photographic journal, establishing its visual identity and editorial structure."
+      "text": "The original release. The foundation of Individual Geographic: a country-by-country photographic journal, establishing its visual identity and editorial structure.",
+      "when": "Wed 2 Dec 2026, 17:43:17 IST. First commit at 13:24:01, so 4 h 19 min from nothing to \"stable\". Weather: irrelevant. Chai count: unrecorded, regrettably."
     },
     {
       "v": "2.0",
       "name": "The editorial revision",
+      "text": "A historically grounded homage to 1990s editorial graphic design. This revision draws on the period's saturated print palettes, condensed display typography, asymmetric page compositions, geometric colour blocking and experimental editorial layouts.\n\nElectric blue, hot pink, vermilion, acid yellow and turquoise provide a high-chroma palette informed by late-20th-century print and popular visual culture. Anton and Oswald establish the compressed display hierarchy, while halftone details, registration marks, folios and field annotations reference print-production conventions.\n\nThe result is a synthesis of 1990s travel-magazine visual language and contemporary editorial web design — inspired by the era, not a literal reproduction of one publication.",
+      "when": "Wed 2 Dec 2026, 18:09:44 IST. 26 min 27 s after 1.0. Nobody was pacing themselves."
+    },
+    {
+      "v": "3.0",
+      "name": "The polish",
       "current": true,
-      "text": "A historically grounded homage to 1990s editorial graphic design. This revision draws on the period's saturated print palettes, condensed display typography, asymmetric page compositions, geometric colour blocking and experimental editorial layouts.\n\nElectric blue, hot pink, vermilion, acid yellow and turquoise provide a high-chroma palette informed by late-20th-century print and popular visual culture. Anton and Oswald establish the compressed display hierarchy, while halftone details, registration marks, folios and field annotations reference print-production conventions.\n\nThe result is a synthesis of 1990s travel-magazine visual language and contemporary editorial web design — inspired by the era, not a literal reproduction of one publication."
+      "when": "Wed 2 Dec 2026, 23:16:15 IST. 5 h 6 min after 2.0, 9 h 52 min after the first commit, on a weeknight, by choice. Requested at 23:09, which tells you everything.",
+      "text": "Same nineties, better manners. The magazine now behaves like something expensive: covers fly into their pages, headlines punch in as you scroll, the paper has grain, and the colour plates slip a few pixels when you hover, the way a cheap print run used to.\n\nEvery Volume plays like a mixtape, with a cassette in the corner whose reels turn as you scroll (sound optional, off by default, synthesised, no files). Link previews are now proper magazine covers. The lightbox loads blurred-then-sharp, lives in the address bar and closes with Back.\n\nStill one person, one Nikon, one AI and an unreasonable amount of attention to things nobody asked about."
     }
   ],
   "changelog": [
     [
-      "Visual identity",
-      "stronger 1990s editorial direction."
+      "Page turns",
+      "the cover photo and title fly from the homepage into the Volume and back (view transitions)."
     ],
     [
-      "Typography",
-      "revised display hierarchy — 48–72px Anton headlines on feature spreads."
+      "Type",
+      "headlines punch in as you scroll; the masthead byline and intro strip are now big enough to read across a room."
     ],
     [
-      "Photography",
-      "improved image prominence: featured frames run at two-thirds width beside their own editorial panel."
+      "Print feel",
+      "paper grain over everything; colour plates slip on hover like a misregistered print."
     ],
     [
-      "Composition",
-      "three distinct feature treatments — The Toyota Rebels, Snooze, Supertrees."
+      "The tape",
+      "Side A / Side B / hidden track; J-card tracklists; a cassette deck whose reels turn with the scroll; optional synthesised clunk on every side change."
     ],
     [
-      "Graphic details",
-      "print-inspired annotations and magazine furniture: crop marks, folios, halftone, Field Report stamp, settings strips."
+      "Stickers",
+      "labels lean a few pixels toward your cursor, as if half-peeled."
     ],
     [
-      "Uploads",
-      "editor's-picture upload repaired; uploads open the phone's own photo picker; failed uploads can be retried; location metadata stripped from PNG and WebP originals too."
+      "Lightbox",
+      "blurred placeholder while loading; the open photo is in the URL (#!photo), so links open straight to it and Back closes it; swipe on phones."
     ],
     [
-      "Responsive",
-      "refined desktop, tablet and mobile presentation on a 12/8/4-column grid."
+      "Link previews",
+      "generated magazine covers: yellow border, masthead, Volume sticker, title in Anton."
+    ],
+    [
+      "Housekeeping",
+      "one rule for clicks (shadow = link), fewer routes to the same page, spacing tidied."
     ]
   ],
   "backNote": "**Taken before I eloped with my Z5II.** Older trips, shot on whatever phone was in my pocket: rougher, smaller, filed here because the places were real even if the sensor wasn't. The Nikon knows about these. She's fine with it. Mostly.",

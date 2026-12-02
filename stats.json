@@ -1,22 +1,22 @@
 {
-  "updated": "2026-12-02T16:03:42.625Z",
+  "updated": "2026-12-02T17:46:08.951Z",
   "days": 1,
-  "hours": 8.1,
-  "commits": 78,
-  "byClaude": 64,
+  "hours": 9.7,
+  "commits": 83,
+  "byClaude": 69,
   "byYou": 14,
-  "deploys": 81,
-  "linesAdded": 9186,
-  "linesDeleted": 3232,
-  "redesigns": 6,
+  "deploys": 87,
+  "linesAdded": 9460,
+  "linesDeleted": 3454,
+  "redesigns": 7,
   "binned": 5,
-  "calls": 704,
+  "calls": 759,
   "kwh": [
-    0.7,
-    3.5
+    0.8,
+    3.8
   ],
   "litres": [
-    0.8,
-    3.9
+    0.9,
+    4.2
   ]
 }

@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import sharp from "sharp";
+import opentype from "opentype.js";
 import { cfg, HI, loadCountries, esc, pad, ORIG, vivid, md, spotifyEmbed, youtubeEmbed } from "./lib.mjs";
 
 const dev = process.argv.includes("--dev");
@@ -51,10 +52,31 @@ const tech = p => [!isPhone(p) && p.camera !== KIT.camera && p.camera, !isPhone(
 const ar = p => p.w / p.h;
 const abs = u => (cfg.siteUrl || "").replace(/\/$/, "") + u;
 await fs.mkdir("public/og", { recursive: true });
-async function ogCard(c, p, name) { // JPEG works everywhere link previews do (WhatsApp, iMessage, X, LinkedIn)
+// link previews are generated magazine covers: the photo inside a yellow border, masthead, Volume sticker, the title in Anton.
+// Text is drawn as vector paths (opentype.js + the bundled OFL Anton), so the build machine needs no fonts installed.
+const ANTON = opentype.parse(readFileSync("assets-src/Anton-Regular.ttf").buffer);
+const tpath = (t, x, y, size) => ANTON.getPath(t, x, y, size).toPathData(1);
+const twidth = (t, size) => ANTON.getAdvanceWidth(t, size);
+async function ogCard(c, p, name, kicker = `VOLUME ${vol(c.issue)}`, title = c.name) {
   const from = "public" + src(c, p, p.widths[Math.min(1, p.widths.length - 1)]);
-  try { await sharp(from).resize(1200, 630, { fit: "cover", position: "attention" }).jpeg({ quality: 82 }).toFile(`public/og/${name}.jpg`); return `/og/${name}.jpg`; }
-  catch { return src(c, p, p.widths[Math.min(1, p.widths.length - 1)]); }
+  try {
+    const W = 1200, H = 630, B = 18, T = title.toUpperCase(), K = kicker.toUpperCase();
+    const ts = Math.min(200, (W - 2 * B - 110) / twidth(T, 1)), kx = 58, ky = H - B - 40 - ts * 0.86;
+    const ks = 34, kw = twidth(K, ks) + 36, ms = 44, mw = twidth("INDIVIDUAL GEOGRAPHIC", ms) + 96;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#g)"/>
+<rect x="${B / 2}" y="${B / 2}" width="${W - B}" height="${H - B}" fill="none" stroke="#F4EF32" stroke-width="${B}"/>
+<g transform="translate(${B + 22} ${B + 18}) rotate(-2)"><rect width="${mw}" height="74" fill="#F4EF32" stroke="#111" stroke-width="4"/>
+<path d="M44 14H22v46h22" fill="none" stroke="#111" stroke-width="7"/><path d="${tpath("INDIVIDUAL GEOGRAPHIC", 62, 56, ms)}" fill="#111"/></g>
+<g transform="translate(${kx - 10} ${ky - 62}) rotate(-4)"><rect width="${kw}" height="54" fill="#F04424" stroke="#111" stroke-width="4"/><path d="${tpath(K, 18, 43, ks)}" fill="#111"/></g>
+<g transform="rotate(-3 ${kx} ${H - B - 40})">
+<path d="${tpath(T, kx + 11, H - B - 29, ts)}" fill="#111"/><path d="${tpath(T, kx + 7, H - B - 33, ts)}" fill="#F4EF32"/>
+<path d="${tpath(T, kx, H - B - 40, ts)}" fill="#F5228D" stroke="#111" stroke-width="4" paint-order="stroke"/></g>
+</svg>`;
+    await sharp(from).resize(W, H, { fit: "cover", position: "attention" }).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 84 }).toFile(`public/og/${name}.jpg`);
+    return `/og/${name}.jpg`;
+  } catch (e) { console.warn("og", name, e.message); return src(c, p, p.widths[Math.min(1, p.widths.length - 1)]); }
 }
 // 90s colour: every band takes a saturated colour pulled from its photo; greys fall back to a bold palette
 const BOLD = ["#C8102E", "#0047AB", "#00875A", "#E2561B", "#6B1FA8", "#C2185B", "#00798C"];
@@ -79,6 +101,10 @@ const tapeOrder = c => {
   const cam = c.photos.filter(p => !isPhone(p)), ps = cam.length ? cam : c.photos, cover = ps.find(p => p.cover) || ps[0];
   return [cover, ...SIDES.flatMap(([k]) => ps.filter(p => p !== cover && sideOf(p) === k))];
 };
+// a little cassette in the corner of every Volume: reels turn as you scroll, the label shows the side you're on.
+// Sound is off until you ask for it (one synthesised clunk per side change; no audio files).
+const reel = x => `<g class="reel" style="transform-origin:${x}px 38px"><circle cx="${x}" cy="38" r="13" fill="#F7F3E9" stroke="#111" stroke-width="3"/><path d="M${x} 27v22M${x - 9.5} 32.5l19 11M${x - 9.5} 43.5l19-11" stroke="#111" stroke-width="3"/><circle cx="${x}" cy="38" r="4" fill="#111"/></g>`;
+const DECK = `<div class="deck"><svg viewBox="0 0 140 86" aria-hidden="true"><rect x="2" y="2" width="136" height="82" rx="8" fill="#111"/><rect x="12" y="10" width="116" height="20" fill="#F4EF32"/><text class="deck-side" x="20" y="25" font-family="Anton,Impact,sans-serif" font-size="15" fill="#111">SIDE A</text><rect x="26" y="26" width="88" height="24" rx="12" fill="#2a2a2a"/>${reel(44)}${reel(96)}<path d="M30 84l8-14h64l8 14" fill="#2a2a2a"/></svg><button type="button" class="deck-snd" aria-pressed="false">${L("Sound off", "आवाज़ बंद")}</button></div>`;
 const bgOf = (p, i) => p.color && sat(p.color) > 0.22 ? vivid(p.color, 0.37, 0.8) : BOLD[i % BOLD.length];
 
 function pic(c, p, sizes, eager = false) {
@@ -121,7 +147,7 @@ const lightbox = () => `<div class="lb" hidden>
   <div class="lb-top"><span class="lb-n"></span><div class="lb-btns">
     <button data-a="full">${U("lb_full", "Full resolution")}</button><button data-a="prev" aria-label="Previous">←</button><button data-a="next" aria-label="Next">→</button><button data-a="close" aria-label="Close">✕</button>
   </div></div>
-  <div class="lb-stage"><img alt="" draggable="false"><span class="lb-load"></span></div>
+  <div class="lb-stage"><span class="lb-blur"></span><img alt="" draggable="false"><span class="lb-load"></span></div>
   <div class="lb-cap"></div>
 </div>`;
 
@@ -162,7 +188,7 @@ for (const [ci, c] of countries.entries()) {
 </figure>`;
   const story = SIDES.map(([k]) => { const ps = rest.map((p, i) => [p, i]).filter(([p]) => sideOf(p) === k); return ps.length ? sideBand(k, c, ps.length + (k === sideOf(cover) ? 1 : 0)) + ps.map(([p, i]) => tileOf(p, i)).join("\n") : ""; }).join("\n");
   const shelf = isBack(c) ? backIssues : mainIssues, next = shelf[(shelf.indexOf(c) + 1) % shelf.length];
-  const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), title: p.title, caption: p.caption, location: p.location, hi: hp_(c, p), tech: [phoneLine(p), tech(p)].filter(Boolean).join("  ·  "),
+  const data = ordered.map(p => ({ id: p.id, n: numOf.get(p.id), lq: p.lqip, title: p.title, caption: p.caption, location: p.location, hi: hp_(c, p), tech: [phoneLine(p), tech(p)].filter(Boolean).join("  ·  "),
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
 
   const og = await ogCard(c, cover, c.slug);
@@ -172,12 +198,12 @@ ${topbar(`${label(c)} &nbsp;·&nbsp; ${CT(c, "name")}`)}
 
 <header class="cover" id="${esc(cover.id)}" style="--bg:${bgOf(cover, 0)};--car:${ar(cover).toFixed(4)}">
   <div class="cv-main">
-    <div class="frame" style="--ar:${ar(cover).toFixed(4)}">${pic(c, cover, "(min-width: 900px) 55vw, 100vw", true)}</div>
+    <div class="frame" style="--ar:${ar(cover).toFixed(4)};view-transition-name:vt-ph-${c.slug}">${pic(c, cover, "(min-width: 900px) 55vw, 100vw", true)}</div>
     <div class="cv-cap"><h3>${PT(c, cover, "title")}</h3>${cover.caption ? `<p class="sub">${PT(c, cover, "caption")}</p>` : ""}${cover.location ? `<p class="meta"><span class="loc">${PT(c, cover, "location")}</span></p>` : ""}</div>
   </div>
   <div class="cv-side">
     <p class="issue">${label(c)}${isBack(c) ? ` <span class="era">Phone era</span>` : ""}</p>
-    <h1 class="cname">${CT(c, "name")}</h1>
+    <h1 class="cname" style="view-transition-name:vt-t-${c.slug}">${CT(c, "name")}</h1>
     ${c.intro ? `<p class="dek">${CT(c, "intro")}</p>` : ""}
     <p class="by">${U("photos_by", `Photographs by ${esc(cfg.author || "")}`)} &nbsp;·&nbsp; ${frames} ${U("frames", "frames")}${KIT.camera ? `<br>${U("shot_on", "Shot on")} ${esc([KIT.camera, KIT.lens].filter(Boolean).join(", "))}` : ""}</p>
     ${spotifyEmbed(c.spotify) ? `<div class="sound"><p class="sound-lbl">♫ Soundtrack for this ${isBack(c) ? "back issue" : "volume"}</p><iframe src="${spotifyEmbed(c.spotify)}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Issue soundtrack"></iframe></div>` : ""}
@@ -188,6 +214,7 @@ ${topbar(`${label(c)} &nbsp;·&nbsp; ${CT(c, "name")}`)}
 <main class="essay">
 ${story}
 </main>
+${DECK}
 
 <a class="next" href="${shelf.length > 1 ? `/${next.slug}` : "/"}">${LOGO}<span><small>${shelf.length > 1 ? `${U("next", "Next")} — ${label(next)}` : U("back_all", "Back to all issues")}</small><b>${shelf.length > 1 ? CT(next, "name") : esc(cfg.siteName)}</b></span></a>
 ${foot}
@@ -222,7 +249,7 @@ for (const [mi, m] of backMags.entries()) {
     src: largest(c, p), full: fullUrl(c, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
   const bpic = (c, p, sizes, eager) => pic(c, p, sizes, eager).replace(`data-id="${esc(p.id)}"`, `data-id="${esc(c.slug)}--${esc(p.id)}"`);
   const next = backMags[(mi + 1) % backMags.length];
-  const og = await ogCard(cc, cp, `back-${m.key}`);
+  const og = await ogCard(cc, cp, `back-${m.key}`, `BACK ISSUE · ${monthLong(m.key)}`, m.stories.map(x => x.c.name).join(" · "));
   const html = `${head({ title: `Back Issue · ${monthLong(m.key)} — ${cfg.siteName}`, desc: `In this issue: ${m.stories.map(s => s.c.name).join(", ")}`, og })}
 <body class="backmag">
 ${topbar(`Back Issue &nbsp;·&nbsp; ${monthLong(m.key)} &nbsp;·&nbsp; ${digest(m.stories.length)}`)}
@@ -267,7 +294,7 @@ ${foot}<script src="/assets/site.js?v=${V}" defer></script></body></html>`);
 const total = mainIssues.reduce((s, c) => s + c.photos.filter(p => !isPhone(p)).length, 0); // Nikon frames only
 const F = cfg;
 const latest = mainIssues.at(-1) || countries.at(-1);
-const homeOg = latest ? await ogCard(latest, latest.photos.find(p => p.cover && p.w / p.h >= 1.2) || latest.photos.find(p => p.w / p.h >= 1.25) || latest.photos[0], "home") : "";
+const homeOg = latest ? await ogCard(latest, latest.photos.find(p => p.cover && p.w / p.h >= 1.2) || latest.photos.find(p => p.w / p.h >= 1.25) || latest.photos[0], "home", `VOLUMES A–${vol(latest.issue)}`, cfg.siteName) : "";
 const homeHead = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><script>document.documentElement.classList.add("js");try{if(localStorage.getItem("ig-lang")==="hi")document.documentElement.dataset.lang="hi"}catch(e){}</script>
@@ -294,8 +321,8 @@ function coverStory(c, k = 0) {
 <section class="cov way${k % 2}" id="issue-${pad(c.issue)}">
   <div class="cov-art">
     <span class="tag-issue">${U("volume", "Volume")} ${vol(c.issue)}</span>
-    <h2 class="cov-title"><a href="/${c.slug}">${CT(c, "name")}</a></h2>
-    <a class="cov-photo" href="/${c.slug}" aria-label="${esc(c.name)}">${hp(c, bg, "(min-width: 900px) 64vw, 100vw", "big")}<span class="cov-cap"><b>${PT(c, bg, "title")}</b>${bg.location ? `<span>◉ ${PT(c, bg, "location")}</span>` : ""}<span class="cs">${settings(bg)}</span></span></a>
+    <h2 class="cov-title" style="view-transition-name:vt-t-${c.slug}"><a href="/${c.slug}">${CT(c, "name")}</a></h2>
+    <a class="cov-photo" href="/${c.slug}" aria-label="${esc(c.name)}"${bg === ps[0] ? ` style="view-transition-name:vt-ph-${c.slug}"` : ""}>${hp(c, bg, "(min-width: 900px) 64vw, 100vw", "big")}<span class="cov-cap"><b>${PT(c, bg, "title")}</b>${bg.location ? `<span>◉ ${PT(c, bg, "location")}</span>` : ""}<span class="cs">${settings(bg)}</span></span></a>
     ${c.intro ? `<p class="cov-deck"><span>${CT(c, "intro")}</span></p>` : ""}
   </div>
   <div class="cov-tape">
@@ -397,7 +424,7 @@ ${F.intro ? `<section class="what" id="what">
   ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
   ${F.versions?.length ? `<div class="colophon" data-step>
     <p class="colo-h">${U("prod_record", "Production record")}</p>
-    ${F.versions.map((v, i) => { const h = SITE("versions")?.[i] || {}; return `<div class="ver-e${v.current ? " cur" : ""}"><p class="ver-l"><span>${U("version", "Version")} ${esc(v.v)}</span><b>${L(esc(v.name), h.name && esc(h.name))}</b>${v.current ? `<em>${U("status_current", "Status: current edition")}</em>` : ""}</p><div class="ver-t">${LB(md(v.text), h.text && md(h.text))}</div></div>`; }).join("")}
+    ${F.versions.map((v, i) => { const h = SITE("versions")?.[i] || {}; return `<div class="ver-e${v.current ? " cur" : ""}"><p class="ver-l"><span>${U("version", "Version")} ${esc(v.v)}</span><b>${L(esc(v.name), h.name && esc(h.name))}</b>${v.current ? `<em>${U("status_current", "Status: current edition")}</em>` : ""}</p>${v.when ? `<p class="ver-w">${L(esc(v.when), h.when && esc(h.when))}</p>` : ""}<div class="ver-t">${LB(md(v.text), h.text && md(h.text))}</div></div>`; }).join("")}
     ${F.changelog?.length ? `<details class="clog"><summary>${U("view_log", "View change log")}</summary><ol>${F.changelog.map(([a, b], i) => { const [ha, hb] = SITE("changelog")?.[i] || []; return `<li><span>${pad(i + 1)}</span><p>${L(`<b>${esc(a)}:</b> ${esc(b)}`, ha && `<b>${esc(ha)}:</b> ${esc(hb)}`)}</p></li>`; }).join("")}</ol></details>` : ""}
   </div>` : ""}
 </section>

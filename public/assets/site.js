@@ -132,12 +132,23 @@ if (lb && D.length) {
     const hi = document.documentElement.dataset.lang === "hi", h = (hi && p.hi) || {}, T = k => h[k] || p[k];
     $(".lb-n").textContent = `${pad(p.n)} / ${pad(D.length)} · ${hi ? "स्क्रॉल, चुटकी या क्लिक से ज़ूम — फिर खींचकर घुमाइए" : "scroll, pinch or click to zoom — drag to move"}`;
     $(".lb-cap").innerHTML = `<span class="t">${esc(T("title"))}</span>${p.caption ? `<span class="c">${esc(T("caption"))}</span>` : ""}<span class="tech">${esc([T("location"), p.tech].filter(Boolean).join("  —  "))}</span>`;
-    img.alt = p.title; img.src = p.src; load.textContent = "";
+    img.alt = p.title; load.textContent = "";
+    // blur-up: the tiny placeholder fills the frame until the real photo has arrived
+    stage.style.setProperty("--lq", p.lq ? `url(${p.lq})` : "none");
+    stage.classList.add("wait"); const t0 = token;
+    img.onload = () => t0 === token && stage.classList.remove("wait");
+    img.src = p.src; if (img.complete) stage.classList.remove("wait");
     fullBtn.hidden = !p.full; fullBtn.textContent = `1:1 original${p.mb ? ` · ${p.mb} MB` : ""}`;
     s = 1; apply(false);
+    // the open photo lives in the address bar (#!id): share it, reload it, and Back closes it
+    const at = `#!${p.id}`;
+    if (lb.hidden) history.pushState({ lb: 1 }, "", at); else history.replaceState({ lb: 1 }, "", at);
     lb.hidden = false; document.body.style.overflow = "hidden";
   }
-  const close = () => { token++; lb.hidden = true; document.body.style.overflow = ""; };
+  const shut = () => { token++; lb.hidden = true; document.body.style.overflow = ""; };
+  const close = () => { if (history.state?.lb) history.back(); else { shut(); history.replaceState(null, "", `#${D[cur].id}`); } };
+  addEventListener("popstate", () => { if (!lb.hidden && !location.hash.startsWith("#!")) shut(); });
+  if (location.hash.startsWith("#!")) { const i = D.findIndex(p => p.id === decodeURIComponent(location.hash.slice(2))); if (i > -1) { history.replaceState(null, "", `#${D[i].id}`); show(i); } }
   document.addEventListener("langchange", () => { if (!lb.hidden) show(cur); });
 
   function oneToOne() {
@@ -243,3 +254,44 @@ if (document.documentElement.dataset.lang === "hi") document.documentElement.lan
 
 // the J-card folds its tracklist away on phones
 if (matchMedia("(max-width:767px)").matches) document.querySelectorAll(".jcard details").forEach(d => d.open = false);
+
+// ---------- stickers lean toward the cursor, a few pixels at most ----------
+if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) {
+  const st = [...document.querySelectorAll(".tag-issue,.cov-deck span,.logo,.side-h .flip,.jc-h")];
+  let raf = 0, mx = 0, my = 0;
+  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; raf ||= requestAnimationFrame(() => {
+    raf = 0;
+    for (const el of st) {
+      const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) continue;
+      const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2), d = Math.hypot(dx, dy), k = Math.max(0, 1 - d / 700) * 7 / (d || 1);
+      el.style.setProperty("--dx", (dx * k).toFixed(1) + "px"); el.style.setProperty("--dy", (dy * k).toFixed(1) + "px");
+    }
+  }); }, { passive: true });
+}
+
+// ---------- the deck: shows which side is playing; optional clunk on every side change ----------
+(function deck() {
+  const dk = document.querySelector(".deck"); if (!dk) return;
+  const label = dk.querySelector(".deck-side"), btn = dk.querySelector(".deck-snd"), bands = [...document.querySelectorAll(".side-h")];
+  let on = false, ac = null, side = "";
+  try { on = localStorage.getItem("ig-sound") === "on"; } catch {}
+  const paint = () => { btn.setAttribute("aria-pressed", on); btn.innerHTML = on ? '<span class="l-en">Sound on</span><span class="l-hi" lang="hi">आवाज़ चालू</span>' : '<span class="l-en">Sound off</span><span class="l-hi" lang="hi">आवाज़ बंद</span>'; };
+  function clunk() { // a tape deck's mechanical clunk: a falling thump plus a burst of hiss
+    if (!on) return;
+    ac ||= new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "square"; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(38, t + .12);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .17);
+    const n = ac.createBufferSource(), buf = ac.createBuffer(1, ac.sampleRate * .08, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const f = ac.createBiquadFilter(), ng = ac.createGain(); f.type = "highpass"; f.frequency.value = 2400; ng.gain.value = .12;
+    n.buffer = buf; n.connect(f).connect(ng).connect(ac.destination); n.start(t + .01);
+  }
+  btn.onclick = () => { on = !on; try { localStorage.setItem("ig-sound", on ? "on" : "off"); } catch {} paint(); clunk(); };
+  const check = () => {
+    let s = "SIDE A";
+    for (const b of bands) if (b.getBoundingClientRect().top < innerHeight * .5) s = b.classList.contains("s-b") ? "SIDE B" : b.classList.contains("s-x") ? "HIDDEN" : "SIDE A";
+    if (s !== side) { if (side) clunk(); side = s; label.textContent = s; }
+  };
+  paint(); check(); addEventListener("scroll", () => requestAnimationFrame(check), { passive: true });
+})();

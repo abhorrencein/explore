@@ -226,3 +226,43 @@ html[data-lang=hi] h1 [lang=hi],html[data-lang=hi] h2 [lang=hi],html[data-lang=h
   .jcard details>summary::after{content:"▾"}
   .jcard details[open]>summary::after{content:"▴"}
 }
+
+/* ===================== V3.0 — the polish ===================== */
+/* print grain: a whisper of paper over everything except the lightbox */
+html::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.08;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* misregistration: on hover the colour plates slip a couple of pixels, like a cheap 90s print run */
+.cov-photo .hph,.essay .tile .ph,.prints a .hph{transition:filter .18s}
+@media (hover:hover){
+  .cov-photo:hover .hph,.essay .tile:hover .ph{filter:drop-shadow(4px 0 0 rgba(245,34,141,.75)) drop-shadow(-4px 1px 0 rgba(32,201,195,.75))}
+}
+/* page-to-page: the cover photo and title fly into place */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* stickers lean toward the cursor (set by site.js) */
+.tag-issue,.cov-deck span,.logo,.side-h .flip,.jc-h{translate:var(--dx,0) var(--dy,0);transition:translate .25s ease-out}
+/* scroll-driven type: headlines punch in as they arrive; the J-card slides out of its case */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .cov-title,.side-h b,.what-h,.sec,.next b{animation:punch linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .cov .jcard{animation:tape-in linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  .reel{animation:spin linear both;animation-timeline:scroll(root)}
+}}
+@keyframes punch{from{scale:.72;translate:-24px 40px;opacity:.2}to{scale:1;translate:0 0;opacity:1}}
+@keyframes tape-in{from{translate:70px 0;rotate:7deg;opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
+@keyframes spin{to{rotate:2160deg}}
+/* the deck: bottom-left on Volume pages */
+.deck{position:fixed;left:clamp(10px,2vw,24px);bottom:clamp(10px,2vw,24px);z-index:60;display:flex;flex-direction:column;align-items:flex-start;gap:6px;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.35))}
+.deck svg{width:clamp(92px,8vw,124px);height:auto;display:block}
+.deck-snd{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:#F7F3E9;color:#111;border:2px solid #111;padding:5px 7px;cursor:pointer}
+.deck-snd[aria-pressed=true]{background:#F4EF32}
+body:has(.lb:not([hidden])) .deck{display:none}
+@media (max-width:767px){.deck svg{width:78px}}
+/* lightbox: a blurred placeholder fills the frame while the photo loads */
+.lb-blur{position:absolute;inset:0 1.2rem;background:var(--lq) center/contain no-repeat;filter:blur(22px);opacity:0;transition:opacity .2s;pointer-events:none}
+.lb-stage.wait .lb-blur{opacity:1}
+.lb-stage img{transition:opacity .25s}
+.lb-stage.wait img{opacity:0}
+/* production record timestamps */
+.ver-w{font:500 .72rem/1.5 var(--mono);letter-spacing:.06em;opacity:.8;margin:.2rem 0 .6rem}
+main,.essay,.next{overflow-x:clip}
