@@ -499,5 +499,81 @@
       22.1,
       58.75
     ]
+  },
+  "fold": {
+    "box": [
+      56.55,
+      21.75,
+      59.75,
+      24.15
+    ],
+    "order": [
+      "Muscat",
+      "Road to Wadi Bani Khalid",
+      "Wahiba Sands",
+      "Nizwa Souq",
+      "Nizwa Fort",
+      "Jebel Shams"
+    ],
+    "spots": {
+      "Muscat": {
+        "icon": "dome",
+        "dx": -150,
+        "dy": -20,
+        "label": "Muscat"
+      },
+      "Nizwa Souq": {
+        "icon": "pots",
+        "dx": 110,
+        "dy": -10,
+        "label": "Nizwa Souq"
+      },
+      "Nizwa Fort": {
+        "icon": "fort",
+        "dx": -40,
+        "dy": 120,
+        "label": "Nizwa Fort"
+      },
+      "Jebel Shams": {
+        "icon": "peaks",
+        "dx": -30,
+        "dy": -120,
+        "label": "Jebel Shams"
+      },
+      "Road to Wadi Bani Khalid": {
+        "icon": "palm",
+        "dx": 40,
+        "dy": -140,
+        "label": "Wadi Bani Khalid"
+      },
+      "Wahiba Sands": {
+        "icon": "dunes",
+        "dx": -150,
+        "dy": 10,
+        "label": "Wahiba Sands"
+      }
+    },
+    "seas": [
+      {
+        "name": "Gulf of Oman",
+        "lon": 59.0,
+        "lat": 23.85,
+        "r": -18
+      }
+    ],
+    "notes": [
+      {
+        "text": "HAJAR MOUNTAINS (LUMPY)",
+        "lon": 57.75,
+        "lat": 23.62,
+        "r": -10
+      },
+      {
+        "text": "↓ REST OF OMAN. WE DIDN'T GO.",
+        "lon": 57.45,
+        "lat": 22.3,
+        "r": -3
+      }
+    ]
   }
 }
