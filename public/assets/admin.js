@@ -136,8 +136,9 @@ async function readExif(file) {
   const d = x.DateTimeOriginal || x.CreateDate;
   const p2 = n => String(n).padStart(2, "0");
   return {
-    camera: model.toLowerCase().startsWith(make.toLowerCase().split(" ")[0]) ? model : [make, model].filter(Boolean).join(" "),
-    lens: (x.LensModel || "").trim(),
+    camera: (model.toLowerCase().startsWith(make.toLowerCase().split(" ")[0]) ? model : [make, model].filter(Boolean).join(" "))
+      .replace(/^NIKON\s+/i, "Nikon ").replace(/_2$/, "II").replace(/_3$/, "III"),
+    lens: (x.LensModel || "").trim().replace(/NIKKOR/g, "Nikkor").replace(/(\d)-(\d)/g, "$1–$2").replace(/\s+VR$/, ""),
     focal: x.FocalLength ? `${Math.round(x.FocalLength)}mm` : "",
     aperture: x.FNumber ? `ƒ/${x.FNumber}` : "",
     shutter: !x.ExposureTime ? "" : x.ExposureTime >= 1 ? `${+x.ExposureTime.toFixed(1)}s` : `1/${Math.round(1 / x.ExposureTime)}`,
@@ -385,15 +386,15 @@ async function loadSite() {
   if (!S.token) return;
   CFG = JSON.parse(await readFile("site.config.json") || "{}");
   $("#hName").value = CFG.siteName || ""; $("#hAuthor").value = CFG.author || ""; $("#hTag").value = CFG.tagline || "";
-  $("#hBio").value = CFG.bio || ""; $("#hSpot").value = CFG.spotify || ""; $("#hLinks").value = (CFG.links || []).map(l => `${l.label} | ${l.url}`).join("\n");
+  $("#hBio").value = CFG.bio || ""; $("#hSpot").value = CFG.spotify || ""; $("#hYt").value = CFG.youtube || ""; $("#hSpotL").value = CFG.spotifyLabel || ""; $("#hYtL").value = CFG.youtubeLabel || ""; $("#hLinks").value = (CFG.links || []).map(l => `${l.label} | ${l.url}`).join("\n");
   $("#hPrev").innerHTML = md(CFG.bio);
 }
-["hName", "hAuthor", "hTag", "hBio", "hLinks", "hSpot"].forEach(id => $("#" + id).addEventListener("input", () => { markDirty(); if (id === "hBio") $("#hPrev").innerHTML = md($("#hBio").value); }));
+["hName", "hAuthor", "hTag", "hBio", "hLinks", "hSpot", "hYt", "hSpotL", "hYtL"].forEach(id => $("#" + id).addEventListener("input", () => { markDirty(); if (id === "hBio") $("#hPrev").innerHTML = md($("#hBio").value); }));
 $("#hSave").onclick = async () => {
   const logEl = $("#hLog"); logEl.hidden = false; logEl.innerHTML = ""; const log = m => { logEl.innerHTML += m + "\n"; };
   try {
     const fresh = JSON.parse(await readFile("site.config.json") || "{}"); // keep keys this form doesn't touch
-    Object.assign(fresh, { siteName: $("#hName").value.trim() || fresh.siteName, author: $("#hAuthor").value.trim(), tagline: $("#hTag").value.trim(), bio: $("#hBio").value.trim(), spotify: $("#hSpot").value.trim(),
+    Object.assign(fresh, { siteName: $("#hName").value.trim() || fresh.siteName, author: $("#hAuthor").value.trim(), tagline: $("#hTag").value.trim(), bio: $("#hBio").value.trim(), spotify: $("#hSpot").value.trim(), youtube: $("#hYt").value.trim(), spotifyLabel: $("#hSpotL").value.trim(), youtubeLabel: $("#hYtL").value.trim(),
       links: $("#hLinks").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(([a, b]) => a && /^https?:\/\//.test(b || "")).map(([label, url]) => ({ label, url })) });
     const sha = await commit([{ path: "site.config.json", blob: new Blob([JSON.stringify(fresh, null, 2) + "\n"]) }], [], "Homepage: update bio & details", log);
     dirty = false; log("✓ saved"); await waitLive("/", sha, log);

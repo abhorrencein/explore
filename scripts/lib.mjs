@@ -58,3 +58,6 @@ export const md = t => String(t || "").trim().split(/\n\s*\n/).filter(Boolean).m
 
 // any open.spotify.com track/album/playlist/episode link → embed URL
 export const spotifyEmbed = url => { const m = String(url || "").match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/); return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator` : ""; };
+
+// youtube.com/watch?v=ID, youtu.be/ID, /shorts/ID → privacy-friendly embed URL
+export const youtubeEmbed = url => { const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/); return m ? `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0` : ""; };

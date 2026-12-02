@@ -184,3 +184,19 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 .mag .sound{background:var(--lime);border:var(--rule);box-shadow:6px 6px 0 var(--blk);padding:var(--s3);transform:rotate(-1.5deg);color:var(--blk)}
 .sound-lbl{font:700 13px/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;margin-bottom:var(--s2)}
 .mag .sound iframe{display:block;border-radius:12px}
+
+/* intro first, then the issues in order */
+.mag .about .side{grid-column:9/13}
+.mag .bio{grid-column:1/9}
+.mag .about .stat{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}
+.mag .about .stat b{display:inline;font-size:clamp(44px,4.4vw,72px)}
+.tv .vid{aspect-ratio:16/9;border:2px solid var(--blk);background:#000}
+.tv .vid iframe{width:100%;height:100%;display:block}
+.mag .sound.tv{background:var(--acid);transform:rotate(1.2deg)}
+.cov.way1{background-color:var(--blue)}
+.cov.way1 .exifbar,.cov.way1 .cov-deck span{background:var(--pap)}
+.essay-strip.way1{background-color:var(--lime)}
+.issues.next-up{padding:var(--s7) var(--m);background:var(--verm)}
+.issues.next-up .iss{max-width:520px;transform:rotate(-1deg)}
+.cov + .essay-strip + .cov{border-top:none}
+@media (max-width:1100px){.mag .about .side{grid-column:1/-1;flex-direction:column}}

@@ -2,7 +2,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { existsSync } from "node:fs";
-import { cfg, loadCountries, esc, pad, ORIG, vivid, md, spotifyEmbed } from "./lib.mjs";
+import { cfg, loadCountries, esc, pad, ORIG, vivid, md, spotifyEmbed, youtubeEmbed } from "./lib.mjs";
 
 const dev = process.argv.includes("--dev");
 const countries = (await loadCountries()).filter(c => c.photos.length);
@@ -203,7 +203,7 @@ const homeHead = `<!doctype html>
 const hp = (c, p, sizes, cls = "") => `<div class="hph ${cls}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[Math.min(1, p.widths.length - 1)])}" srcset="${srcset(c, p)}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.title)}" loading="lazy" decoding="async"></div>`;
 const settings = p => [p.focal, p.aperture, p.shutter, p.iso && `ISO${p.iso}`].filter(Boolean).join(" &nbsp;");
 
-function coverStory(c) {
+function coverStory(c, k = 0) {
   const ps = c.photos, used = new Set();
   const take = (...tests) => { for (const t of tests) { const p = ps.find(q => !used.has(q.id) && t(q)); if (p) { used.add(p.id); return p; } } return null; };
   const bg = take(p => p.cover && ar(p) >= 1.2, p => p.hero && ar(p) >= 1.25, p => ar(p) >= 1.25, () => true);
@@ -215,7 +215,7 @@ function coverStory(c) {
   const cam = mostCommon(ps.map(p => p.camera));
   const deck = c.intro || areas.slice(0, 3).join(" · ");
   return `
-<section class="cov" style="--bg-img:${band(bg, 0)}">
+<section class="cov way${k % 2}" id="issue-${pad(c.issue)}">
   <a class="cov-photo" href="/${c.slug}">${hp(c, bg, "(min-width: 900px) 70vw, 100vw", "big")}</a>
   <span class="tag-issue">Issue No.${pad(c.issue)}</span>
   <h2 class="cov-title"><a href="/${c.slug}">${esc(c.name)}</a></h2>
@@ -231,7 +231,7 @@ function coverStory(c) {
   <div class="film">${film.map(p => `<a href="/${c.slug}#${esc(p.id)}">${hp(c, p, "18vw")}</a>`).join("")}</div>
   ${areas.length ? `<ul class="checks">${areas.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
 </section>
-<section class="essay-strip">
+<section class="essay-strip way${k % 2}">
   <p class="lbl-big">The Photo Essay <span class="arrow">⟶</span></p>
   <div class="prints">${essay.map((p, i) => `<a href="/${c.slug}#${esc(p.id)}" style="--r:${[-3, 2, -1.5, 3][i % 4]}deg">${hp(c, p, "22vw")}<span>${esc(p.title)}</span></a>`).join("")}</div>
   <div class="index">
@@ -251,28 +251,21 @@ const home = `${homeHead}
   <nav><a href="#issues">Issues</a><i>/</i><a href="#places">Places</a><i>/</i><a href="#about">About</a></nav>
 </header>
 <main>
-${latest ? coverStory(latest) : `<p class="empty">Nothing developed yet.</p>`}
-
 <section class="about" id="about">
-  <h2 class="sec">About<span>.</span></h2>
+  <h2 class="sec">Hello<span>.</span></h2>
   ${F.bio ? `<div class="bio">${md(F.bio)}</div>` : ""}
   <div class="side">
-    <p class="stat"><b>${countries.length}</b>${countries.length === 1 ? "issue" : "issues"}</p>
-    <p class="stat"><b>${total}</b>frames</p>
+    ${youtubeEmbed(F.youtube) ? `<div class="sound tv"><p class="sound-lbl">▶ ${esc(F.youtubeLabel || "Watch")}</p><div class="vid"><iframe src="${youtubeEmbed(F.youtube)}" title="${esc(F.youtubeLabel || "Video")}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div></div>` : ""}
     ${spotifyEmbed(F.spotify) ? `<div class="sound"><p class="sound-lbl">♫ ${esc(F.spotifyLabel || "Travel soundtrack")}</p><iframe src="${spotifyEmbed(F.spotify)}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Travel soundtrack"></iframe></div>` : ""}
+    <p class="stat"><b>${countries.length}</b>${countries.length === 1 ? "issue" : "issues"} · <b>${total}</b>frames</p>
     ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
   </div>
 </section>
 
-<section class="issues" id="issues">
-  <h2 class="sec">Issues<span>.</span></h2>
-  <div class="issue-list">
-  ${countries.slice().reverse().map(c => { const cv = c.photos.find(p => p.cover) || c.photos[0]; return `<a class="iss" href="/${c.slug}">
-    ${hp(c, cv, "(min-width: 900px) 30vw, 100vw")}
-    <span class="no">No.${pad(c.issue)}</span><b>${esc(c.name)}</b><small>${c.photos.length} frames</small></a>`; }).join("")}
-    <div class="iss next"><span class="no">No.${pad((latest?.issue || 0) + 1)}</span><b>In the darkroom</b><small>Next issue developing</small></div>
-  </div>
-</section>
+<div id="issues">
+${countries.map((c, k) => coverStory(c, k)).join("\n") || `<p class="empty">Nothing developed yet.</p>`}
+</div>
+<section class="issues next-up"><div class="iss next"><span class="no">No.${pad((countries.at(-1)?.issue || 0) + 1)}</span><b>In the darkroom</b><small>Next issue developing</small></div></section>
 
 <section class="places" id="places">
   <h2 class="sec">Places<span>.</span></h2>
