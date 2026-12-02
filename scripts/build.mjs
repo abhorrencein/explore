@@ -2,7 +2,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { existsSync } from "node:fs";
-import { cfg, loadCountries, esc, pad, ORIG } from "./lib.mjs";
+import { cfg, loadCountries, esc, pad, ORIG, vivid } from "./lib.mjs";
 
 const dev = process.argv.includes("--dev");
 const countries = (await loadCountries()).filter(c => c.photos.length);
@@ -38,6 +38,10 @@ let KIT = { camera: "", lens: "" };
 const mostCommon = a => { const m = new Map(); a.filter(Boolean).forEach(v => m.set(v, (m.get(v) || 0) + 1)); return [...m].sort((x, y) => y[1] - x[1])[0]?.[0] || ""; };
 const tech = p => [p.camera !== KIT.camera && p.camera, p.lens !== KIT.lens && p.lens, p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join("  ·  ");
 const ar = p => p.w / p.h;
+// 90s colour: every band takes a saturated colour pulled from its photo; greys fall back to a bold palette
+const BOLD = ["#C8102E", "#0047AB", "#00875A", "#E2561B", "#6B1FA8", "#C2185B", "#00798C"];
+const sat = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx ? (mx - mn) / mx : 0; };
+const band = (p, i) => p.color && sat(p.color) > 0.22 ? vivid(p.color, 0.37, 0.8) : BOLD[i % BOLD.length];
 
 function pic(c, p, sizes, eager = false) {
   return `<div class="ph" data-id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)};--lq:url(${p.lqip})">
@@ -67,8 +71,9 @@ function rows(photos, target = 2.6) {
 
 const renderRow = (c, row, i) => {
   const sum = row.reduce((s, p) => s + ar(p), 0);
-  return `<section class="row r${i % 3}" style="--sum:${sum.toFixed(3)}">${row.map(p =>
-    `<figure id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}">${pic(c, p, `(min-width: 760px) ${Math.round(100 * ar(p) / sum)}vw, 100vw`)}${cap(p)}</figure>`).join("")}</section>`;
+  const lead = [...row].sort((a, b) => sat(b.color || "#000") - sat(a.color || "#000"))[0];
+  return `<div class="band" style="--bg:${band(lead, i)}"><section class="row r${i % 3}" style="--sum:${sum.toFixed(3)}">${row.map(p =>
+    `<figure id="${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}">${pic(c, p, `(min-width: 760px) ${Math.round(100 * ar(p) / sum)}vw, 100vw`)}${cap(p)}</figure>`).join("")}</section></div>`;
 };
 
 const head = ({ title, desc, og }) => `<!doctype html>
@@ -110,7 +115,7 @@ for (const [ci, c] of countries.entries()) {
 <body>
 ${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
 
-<header class="cover">
+<header class="cover" style="--bg:${band(cover, 0)}">
   <div class="cv-main">
     <div class="frame" style="--ar:${ar(cover).toFixed(4)}">${pic(c, cover, "(min-width: 900px) 55vw, 100vw", true)}</div>
     <div class="cv-cap"><h3>${esc(cover.title)}</h3>${cover.caption ? `<p class="sub">${esc(cover.caption)}</p>` : ""}${cover.location ? `<p class="meta"><span class="loc">${esc(cover.location)}</span></p>` : ""}</div>
@@ -144,7 +149,7 @@ const issues = countries.map((c, i) => {
   const ordered = [...c.photos.filter(p => p.cover), ...c.photos.filter(p => !p.cover)];
   const [cover, ...more] = ordered; const strip = more.slice(0, 3);
   const sum = strip.reduce((s, p) => s + ar(p), 0);
-  return `<a class="issue-card" href="/${c.slug}">
+  return `<a class="issue-card" href="/${c.slug}" style="--bg:${band(cover, i)}">
   <div class="frame" style="--ar:${ar(cover).toFixed(4)}">${pic(c, cover, "(min-width: 900px) 45vw, 100vw", i === 0)}</div>
   <div class="ic-txt">
     <p class="issue">Issue ${pad(c.issue)} &nbsp;·&nbsp; ${c.photos.length} frames</p>
