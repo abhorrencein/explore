@@ -327,6 +327,9 @@ ${lightbox()}
   await fs.writeFile("public/food/index.html", html);
 }
 
+// ---------- Darkroom: a slim shelf list so the upload picker appears instantly (full files load only when needed) ----------
+await fs.writeFile("public/admin/shelves.json", JSON.stringify(countries.map(c => ({ slug: c.slug, name: c.name, folder: c.folder, series: c.series || "", month: c.month || "", issue: c.issue, n: c.photos.length }))));
+
 // ---------- lab: unlisted drafts of the illustrated fold-out maps (/lab/maps), not linked, not indexed ----------
 {
   const maps = mainIssues.filter(c => c.fold && c.map).map(c => { const F = c.fold, ord = tapeOrder(c);

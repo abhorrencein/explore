@@ -77,17 +77,31 @@ document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
 
 // ---------------- countries ----------------
 let countries = [];
-async function loadCountries() {
-  if (!S.repo || !S.token) return;
-  const list = (await ghJSON(`/contents/content?ref=${S.branch}`, { allow404: true })) || [];
-  countries = (await Promise.all(list.filter(f => f.name.endsWith(".json")).map(async f => JSON.parse(await readFile(f.path))))).sort((a, b) => a.issue - b.issue);
+// shelves: the slim list ships with the site, so the picker is instant; the full files load quietly behind it
+async function loadShelves() {
+  try { const r = await fetch(`/admin/shelves.json?t=${Date.now()}`, { cache: "no-store" }); if (r.ok && !countries.length) { countries = (await r.json()).map(c => ({ ...c, photos: [] })); renderShelves(); } } catch {}
+}
+function renderShelves() {
   const opts = countries.map(c => `<option value="${c.slug}">${esc(c.name)}${c.series === "back" ? ` (Back Issue · ${c.month || "undated"})` : c.series === "food" ? " (food · phone)" : ""}</option>`).join("");
   $("#country").innerHTML = opts + `<option value="__new">+ New country…</option>`;
   $("#mCountry").innerHTML = opts;
   if (!countries.length) $("#country").value = "__new";
+  const vols = countries.filter(c => !c.series), food = countries.find(c => c.series === "food"), cur = $("#country").value;
+  $("#picker").innerHTML = vols.map(c => `<button type="button" data-v="${c.slug}"><small>Vol. ${String.fromCharCode(64 + c.issue)}</small>${esc(c.name)}</button>`).join("")
+    + (food ? `<button type="button" data-v="${food.slug}" class="pk-food"><small>Food · phone</small>${esc(food.name)}</button>` : "")
+    + `<button type="button" data-v="__new" class="pk-new"><small>New</small>+ Country</button><button type="button" class="pk-more" title="All shelves, incl. Back Issues">…</button>`;
+  $("#picker").querySelectorAll("[data-v]").forEach(b => { b.onclick = () => { $("#country").value = b.dataset.v; $("#country").dispatchEvent(new Event("input")); $("#country").dispatchEvent(new Event("change")); }; });
+  $("#picker").querySelector(".pk-more").onclick = () => { $("#countryWrap").hidden = !$("#countryWrap").hidden; };
   toggleNew();
 }
-const toggleNew = () => document.querySelectorAll(".newc").forEach(e => e.hidden = $("#country").value !== "__new");
+async function loadCountries() {
+  if (!S.repo || !S.token) return;
+  const list = (await ghJSON(`/contents/content?ref=${S.branch}`, { allow404: true })) || [];
+  const keep = $("#country").value;
+  countries = (await Promise.all(list.filter(f => f.name.endsWith(".json")).map(async f => JSON.parse(await readFile(f.path))))).sort((a, b) => a.issue - b.issue);
+  renderShelves(); if (keep && [...$("#country").options].some(o => o.value === keep)) { $("#country").value = keep; toggleNew(); syncCtry(); }
+}
+const toggleNew = () => { document.querySelectorAll(".newc").forEach(e => e.hidden = $("#country").value !== "__new"); document.querySelectorAll("#picker [data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === $("#country").value)); };
 $("#country").onchange = toggleNew;
 
 // ---------------- metadata stripping (lossless) ----------------
@@ -327,8 +341,21 @@ $("#publish").onclick = async () => {
     $("#sMsg").textContent = "This device isn't connected to GitHub yet. Paste your token here (or open a setup link made on your laptop), then go back to Upload — your photos are still waiting.";
     return;
   }
-  const btn = $("#publish"), logEl = $("#log"); btn.disabled = true; logEl.hidden = false; logEl.innerHTML = "";
-  const log = m => { logEl.innerHTML += m + "\n"; logEl.scrollTop = 1e9; };
+  const btn = $("#publish"), logEl = $("#log"); btn.disabled = true; btn.hidden = true; logEl.hidden = false; logEl.innerHTML = ""; $(".log-k").hidden = false;
+  const P = $("#prog"); P.hidden = false; P.className = "prog"; $("#again").hidden = true; let pct = 0, creep = 0;
+  const prog = (v, label, step) => { pct = Math.max(pct, Math.min(100, v)); $("#progFill").style.width = pct + "%"; $("#progPct").textContent = Math.round(pct) + "%"; if (label) $("#progLbl").textContent = label;
+    if (step != null) P.querySelectorAll("[data-s]").forEach(li => li.className = +li.dataset.s < step ? "done" : +li.dataset.s === step ? "now" : ""); };
+  prog(2, "Developing photos…", 0); P.scrollIntoView({ behavior: "smooth", block: "center" });
+  const log = m => { logEl.innerHTML += m + "\n"; logEl.scrollTop = 1e9; let x;
+    if ((x = /^processing (\d+)\/(\d+)/.exec(m))) prog(4 + 52 * (x[1] - 1) / x[2], `Developing photo ${x[1]} of ${x[2]}…`, 0);
+    else if ((x = /uploading .*\((\d+)\/(\d+)\)/.exec(m))) prog(58 + 22 * x[1] / x[2], `Uploading ${x[1]} of ${x[2]} files…`, 1);
+    else if (/^committing/.test(m)) prog(57, "Uploading to GitHub…", 1);
+    else if (/^✓ committed/.test(m)) prog(82, "Committed. Building the site…", 3);
+    else if (/deploying…/.test(m)) { clearInterval(creep); creep = setInterval(() => prog(pct + (97 - pct) * .04, null), 1000); }
+    else if (/^✓ Live/.test(m)) { clearInterval(creep); prog(100, "Live ✓", 5); P.classList.add("ok"); }
+    else if (/still deploying/.test(m)) { clearInterval(creep); prog(97, "Committed ✓. Still deploying: check back in a minute.", 4); }
+    else if (/^✗/.test(m)) { clearInterval(creep); P.classList.add("err"); $("#progLbl").textContent = "Stopped. Nothing was saved."; }
+  };
   try {
     let c, isNew = $("#country").value === "__new";
     if (isNew) {
@@ -396,14 +423,15 @@ $("#publish").onclick = async () => {
     await loadCountries(); $("#country").value = touched[0].c.slug; toggleNew(); syncCtry();
     await waitLive(back ? `/back/${c.month}` : food ? "/food" : `/${c.slug}`, sha, log);
     items.forEach(i => { URL.revokeObjectURL(i.url); i.el.remove(); }); items = []; updateBar();
-    btn.textContent = "Publish →";
+    $("#again").hidden = false; btn.textContent = "Add & deploy →";
   } catch (e) {
     log("✗ " + e.message + " — nothing was saved. Your photos are still here: hit Retry.");
     items.forEach(i => !i.skip && status(i, "not saved — retry", "err"));
-    btn.textContent = "Retry publish →";
+    btn.textContent = "Retry →"; btn.hidden = false;
   }
   btn.disabled = false;
 };
+$("#again").onclick = () => { $("#prog").hidden = true; $("#log").hidden = true; $(".log-k").hidden = true; $("#publish").hidden = false; window.scrollTo({ top: 0, behavior: "smooth" }); };
 
 // ---------------- manage ----------------
 let M = null, deleted = new Set();
@@ -584,6 +612,7 @@ $("#sLink").onclick = async () => {
   if (navigator.share) { try { await navigator.share({ title: "Darkroom setup", url }); return; } catch {} }
   try { await navigator.clipboard.writeText(url); $("#sMsg").textContent = "✓ Setup link copied. Open it on the other device."; } catch { $("#sMsg").textContent = "Copy the link below and open it on the other device."; }
 };
+loadShelves(); // instant, no token needed
 if (window.__linked) {
   document.querySelector('[data-tab=settings]').click();
   $("#sMsg").textContent = S.token ? `✓ This device is now connected to ${S.repo}. Head to Upload.` : "✗ That setup link didn't work.";

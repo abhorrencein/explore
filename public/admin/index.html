@@ -6,7 +6,7 @@
 <title>Darkroom</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=7">
-<link rel="stylesheet" href="/assets/admin.css?v=7">
+<link rel="stylesheet" href="/assets/admin.css?v=8">
 </head>
 <body class="adm">
 <nav class="mini"><a href="/" class="brand">Darkroom</a>
@@ -20,8 +20,10 @@
   <!-- UPLOAD -->
   <section id="upload" class="pane">
     <h1 class="h">New photos</h1>
+    <p class="pick-k">Where do these go?</p>
+    <div class="picker" id="picker"><span class="note">loading shelves…</span></div>
     <div class="row">
-      <label>Country
+      <label id="countryWrap" hidden>Shelf (all, incl. Back Issues)
         <select id="country"></select>
       </label>
       <label class="newc" hidden>Name <input id="newName" placeholder="Japan"></label>
@@ -37,8 +39,12 @@
     <datalist id="ctryList"></datalist>
     <div class="bar-pub" id="pubBar" hidden>
       <span id="pubInfo"></span>
-      <button id="publish" class="go">Publish →</button>
+      <button id="publish" class="go">Add &amp; deploy →</button>
     </div>
+    <div class="prog" id="prog" hidden><div class="prog-top"><b id="progLbl">Starting…</b><span id="progPct">0%</span></div><div class="prog-bar"><i id="progFill"></i></div>
+      <ol class="prog-steps"><li data-s="0">Develop photos</li><li data-s="1">Upload to GitHub</li><li data-s="2">Commit</li><li data-s="3">Deploy</li><li data-s="4">Live</li></ol>
+      <button id="again" class="go" hidden>Add another batch →</button></div>
+    <p class="note log-k" hidden>Change log</p>
     <pre id="log" class="log" hidden></pre>
   </section>
 
@@ -125,6 +131,6 @@
 </main>
 
 <script src="/assets/vendor/exifr.js?v=2"></script>
-<script src="/assets/admin.js?v=16" type="module"></script>
+<script src="/assets/admin.js?v=17" type="module"></script>
 </body>
 </html>
