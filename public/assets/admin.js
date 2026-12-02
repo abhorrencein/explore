@@ -328,6 +328,7 @@ $("#publish").onclick = async () => {
       c = countries.find(x => x.slug === s) || { name, folder: name, slug: s, issue: Math.max(0, ...countries.map(x => x.issue)) + 1, intro: $("#newIntro").value.trim(), photos: [] };
       c.color ||= PALETTE[(c.issue - 1) % PALETTE.length];
     } else {
+      if (!countries.length) { await loadCountries(); throw new Error("Issues weren't loaded on this device yet — they are now. Pick the country at the top, then hit Retry."); }
       const slugSel = $("#country").value; // always merge into the latest saved copy, never a stale one
       c = JSON.parse(await readFile(`content/${slugSel}.json`) || "null") || structuredClone(countries.find(x => x.slug === slugSel));
     }
@@ -546,6 +547,10 @@ $("#sLink").onclick = async () => {
   if (navigator.share) { try { await navigator.share({ title: "Darkroom setup", url }); return; } catch {} }
   try { await navigator.clipboard.writeText(url); $("#sMsg").textContent = "✓ Setup link copied. Open it on the other device."; } catch { $("#sMsg").textContent = "Copy the link below and open it on the other device."; }
 };
-if (window.__linked) { document.querySelector('[data-tab=settings]').click(); $("#sMsg").textContent = S.token ? `✓ This device is now connected to ${S.repo}. Head to Upload.` : "✗ That setup link didn't work."; }
+if (window.__linked) {
+  document.querySelector('[data-tab=settings]').click();
+  $("#sMsg").textContent = S.token ? `✓ This device is now connected to ${S.repo}. Head to Upload.` : "✗ That setup link didn't work.";
+  if (S.token) loadCountries().catch(e => alert(e.message));
+}
 else if (!S.token || !S.repo) document.querySelector('[data-tab=settings]').click();
 else loadCountries().catch(e => alert(e.message));
