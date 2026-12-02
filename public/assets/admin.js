@@ -307,7 +307,7 @@ function renderManage() {
   $("#mCountry").value = c0.slug;
   M = structuredClone(c0); deleted = new Set(); dirty = false;
   $("#mIntro").value = M.intro || ""; $("#mColor").value = M.color || "#D9381E";
-  $("#mName").value = M.name; $("#mIssue").value = M.issue; $("#mView").href = `/${M.slug}`;
+  $("#mSpot").value = M.spotify || ""; $("#mName").value = M.name; $("#mIssue").value = M.issue; $("#mView").href = `/${M.slug}`;
   $("#mCount").textContent = `${M.photos.length} photos · ${M.photos.filter(p => p.hero).length} heroes · ${M.photos.filter(p => !p.caption || !p.location).length} missing subtitle/place`;
   const ext = p => p.ext || "webp";
   $("#mList").innerHTML = M.photos.map(p => `<div class="mrow" draggable="true" data-id="${esc(p.id)}">
@@ -344,6 +344,7 @@ function renderManage() {
 }
 $("#mIntro").oninput = e => { if (M) { M.intro = e.target.value; markDirty(); } };
 $("#mColor").oninput = e => { if (M) { M.color = e.target.value; markDirty(); } };
+$("#mSpot").oninput = e => { if (M) { M.spotify = e.target.value.trim(); markDirty(); } };
 $("#mName").oninput = e => { if (M) { M.name = e.target.value; markDirty(); } };
 $("#mIssue").oninput = e => { if (M) { M.issue = Math.max(1, +e.target.value || 1); markDirty(); } };
 $("#mCountry").onchange = () => { if (dirty && !confirm("Discard unsaved changes to this issue?")) { $("#mCountry").value = M.slug; return; } renderManage(); };
@@ -384,15 +385,15 @@ async function loadSite() {
   if (!S.token) return;
   CFG = JSON.parse(await readFile("site.config.json") || "{}");
   $("#hName").value = CFG.siteName || ""; $("#hAuthor").value = CFG.author || ""; $("#hTag").value = CFG.tagline || "";
-  $("#hBio").value = CFG.bio || ""; $("#hLinks").value = (CFG.links || []).map(l => `${l.label} | ${l.url}`).join("\n");
+  $("#hBio").value = CFG.bio || ""; $("#hSpot").value = CFG.spotify || ""; $("#hLinks").value = (CFG.links || []).map(l => `${l.label} | ${l.url}`).join("\n");
   $("#hPrev").innerHTML = md(CFG.bio);
 }
-["hName", "hAuthor", "hTag", "hBio", "hLinks"].forEach(id => $("#" + id).addEventListener("input", () => { markDirty(); if (id === "hBio") $("#hPrev").innerHTML = md($("#hBio").value); }));
+["hName", "hAuthor", "hTag", "hBio", "hLinks", "hSpot"].forEach(id => $("#" + id).addEventListener("input", () => { markDirty(); if (id === "hBio") $("#hPrev").innerHTML = md($("#hBio").value); }));
 $("#hSave").onclick = async () => {
   const logEl = $("#hLog"); logEl.hidden = false; logEl.innerHTML = ""; const log = m => { logEl.innerHTML += m + "\n"; };
   try {
     const fresh = JSON.parse(await readFile("site.config.json") || "{}"); // keep keys this form doesn't touch
-    Object.assign(fresh, { siteName: $("#hName").value.trim() || fresh.siteName, author: $("#hAuthor").value.trim(), tagline: $("#hTag").value.trim(), bio: $("#hBio").value.trim(),
+    Object.assign(fresh, { siteName: $("#hName").value.trim() || fresh.siteName, author: $("#hAuthor").value.trim(), tagline: $("#hTag").value.trim(), bio: $("#hBio").value.trim(), spotify: $("#hSpot").value.trim(),
       links: $("#hLinks").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(([a, b]) => a && /^https?:\/\//.test(b || "")).map(([label, url]) => ({ label, url })) });
     const sha = await commit([{ path: "site.config.json", blob: new Blob([JSON.stringify(fresh, null, 2) + "\n"]) }], [], "Homepage: update bio & details", log);
     dirty = false; log("✓ saved"); await waitLive("/", sha, log);

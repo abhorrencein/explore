@@ -237,3 +237,7 @@ figure{min-width:0}
   .stats{grid-column:auto;grid-row:auto}
   .issue-card{display:block}
 }
+
+.cv-side .sound{margin:0 0 1.2rem;max-width:30rem}
+.cv-side .sound-lbl{font:500 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:.4rem}
+.cv-side .sound iframe{display:block;border-radius:12px}

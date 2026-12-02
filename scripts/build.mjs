@@ -2,7 +2,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { existsSync } from "node:fs";
-import { cfg, loadCountries, esc, pad, ORIG, vivid, md } from "./lib.mjs";
+import { cfg, loadCountries, esc, pad, ORIG, vivid, md, spotifyEmbed } from "./lib.mjs";
 
 const dev = process.argv.includes("--dev");
 const countries = (await loadCountries()).filter(c => c.photos.length);
@@ -165,6 +165,7 @@ ${topbar(`Issue ${pad(c.issue)} &nbsp;·&nbsp; ${esc(c.name)}`)}
     <h1 class="cname">${esc(c.name)}</h1>
     ${c.intro ? `<p class="dek">${esc(c.intro)}</p>` : ""}
     <p class="by">Photographs by ${esc(cfg.author || "")} &nbsp;·&nbsp; ${ordered.length} frames${KIT.camera ? `<br>Shot on ${esc([KIT.camera, KIT.lens].filter(Boolean).join(", "))}` : ""}</p>
+    ${spotifyEmbed(c.spotify) ? `<div class="sound"><p class="sound-lbl">♫ Soundtrack for this issue</p><iframe src="${spotifyEmbed(c.spotify)}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Issue soundtrack"></iframe></div>` : ""}
     <div class="inside">${teaser.map(p => `<a href="#${esc(p.id)}" style="--ar:${ar(p).toFixed(4)}"><img src="${src(c, p, p.widths[0])}" alt="" loading="lazy"><span>${esc(p.title)}</span></a>`).join("")}</div>
   </div>
 </header>
@@ -258,6 +259,7 @@ ${latest ? coverStory(latest) : `<p class="empty">Nothing developed yet.</p>`}
   <div class="side">
     <p class="stat"><b>${countries.length}</b>${countries.length === 1 ? "issue" : "issues"}</p>
     <p class="stat"><b>${total}</b>frames</p>
+    ${spotifyEmbed(F.spotify) ? `<div class="sound"><p class="sound-lbl">♫ Travel soundtrack</p><iframe src="${spotifyEmbed(F.spotify)}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Travel soundtrack"></iframe></div>` : ""}
     ${F.links?.length ? `<p class="links">${F.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
   </div>
 </section>

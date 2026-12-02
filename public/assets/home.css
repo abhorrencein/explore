@@ -179,3 +179,8 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
   .index{grid-column:1/-1}
   .iss,.iss:nth-child(2n){grid-column:1/-1;transform:none;margin-top:var(--s4)}
 }
+
+/* soundtrack sticker */
+.mag .sound{background:var(--lime);border:var(--rule);box-shadow:6px 6px 0 var(--blk);padding:var(--s3);transform:rotate(-1.5deg);color:var(--blk)}
+.sound-lbl{font:700 13px/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;margin-bottom:var(--s2)}
+.mag .sound iframe{display:block;border-radius:12px}
