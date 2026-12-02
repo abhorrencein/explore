@@ -319,9 +319,10 @@ ${topbar(U("food_h", "Foods from Around the World"))}
   <details class="fr-about"><summary>${U("food_what", "What is this?")}</summary>${LB(md(cfg.foodIntro || ""), SITE("foodIntro") && md(SITE("foodIntro")))}</details>
 </header>
 <main class="fr-wall" id="wall">
-${uniqD.map(p => `<figure class="fr-d">${pic(food, p, "(min-width:1200px) 20vw, (min-width:768px) 33vw, 50vw")}<figcaption><b>${PT(food, p, "title")}</b>${p.origin ? `<small class="og">${PT(food, p, "origin")}</small>` : ""}</figcaption></figure>`).join("\n") || `<p class="fr-empty">${U("food_empty", "The kitchen's still warming up. First plates land soon.")}</p>`}
+${uniqD.map(p => `<figure class="fr-d" style="--ar:${ar(p).toFixed(3)}"><div class="fr-in"><div class="fr-front">${pic(food, p, "(min-width:1200px) 40vw, (min-width:768px) 50vw, 100vw")}<figcaption><b>${PT(food, p, "title")}</b>${p.origin ? `<small class="og">${PT(food, p, "origin")}</small>` : ""}</figcaption></div>
+<div class="fr-back" aria-hidden="true"><p class="mb-k">${U("menu", "From the menu")}</p><h3>${PT(food, p, "title")}</h3>${p.origin ? `<p class="mb-o">${U("origin", "Origin")}: ${PT(food, p, "origin")}</p>` : ""}<p class="mb-d">${PT(food, p, "caption")}</p><p class="mb-h">${U("had_in", "Had")} ${hadAt(p)}</p></div></div><button type="button" class="fr-flip" aria-label="Flip to the menu card">${U("menu_btn", "Menu")}</button></figure>`).join("\n") || `<p class="fr-empty">${U("food_empty", "The kitchen's still warming up. First plates land soon.")}</p>`}
 </main>
-<script>(function(w){var a=[].slice.call(w.children);for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}a.forEach(function(e){w.appendChild(e)})})(document.getElementById("wall"))</script>
+<script>(function(w){var a=[].slice.call(w.children);for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}a.forEach(function(e,k){if(Math.random()<.17&&+e.style.getPropertyValue("--ar")>.9)e.classList.add("big");w.appendChild(e)})})(document.getElementById("wall"))</script>
 <a class="next" href="/">${LOGO}<span><small>${U("back_all", "Back to all issues")}</small><b>${esc(cfg.siteName)}</b></span></a>
 ${foot}
 ${lightbox()}

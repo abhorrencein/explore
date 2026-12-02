@@ -331,3 +331,23 @@ main,.essay,.next{overflow-x:clip}
 .fr-head h1{font-size:clamp(2.2rem,6vw,4.8rem);grid-column:1/-1}
 .fr-about{grid-column:2;grid-row:2;justify-self:end}
 .fr-about[open]{grid-column:1/-1;justify-self:stretch}
+/* v3.1 wall: dense grid, random feature tiles, flip-to-menu cards */
+.fr-wall{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-auto-rows:6px;grid-auto-flow:dense;gap:0 3px;padding:3px}
+.fr-d{margin:0 0 3px;perspective:1400px;position:relative}
+.fr-d.big{grid-column:span 2}
+.fr-in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.fr-d.flipped .fr-in{transform:rotateY(180deg)}
+.fr-front,.fr-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.fr-front .ph{height:100%;aspect-ratio:auto !important}
+.fr-back{transform:rotateY(180deg);background:#F7F3E9;color:#111;padding:clamp(.8rem,1.6vw,1.3rem);overflow:auto;border:3px solid #111;
+  background-image:repeating-linear-gradient(transparent 0 27px,rgba(17,17,17,.07) 27px 28px)}
+.fr-back .mb-k{font:500 .6rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#C8102E;margin-bottom:.4rem}
+.fr-back h3{font:400 clamp(1.3rem,2vw,1.9rem)/1 var(--display);text-transform:uppercase;border-bottom:2px solid #111;padding-bottom:.35rem;margin-bottom:.4rem}
+.fr-back .mb-o{font:600 .62rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.fr-back .mb-d{font:italic 400 clamp(.88rem,1.05vw,1.02rem)/1.45 var(--serif,Georgia)}
+.fr-back .mb-h{margin-top:.6rem;font:500 .6rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.fr-flip{position:absolute;top:8px;right:8px;z-index:3;font:600 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:#F4EF32;color:#111;border:2px solid #111;padding:.35rem .5rem;cursor:pointer;opacity:.92}
+.fr-d.flipped .fr-flip{background:#111;color:#F4EF32}
+@media (hover:hover){.fr-flip{opacity:0;transition:opacity .2s}.fr-d:hover .fr-flip,.fr-d.flipped .fr-flip{opacity:1}}
+@media (max-width:767px){.fr-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.fr-in{transition:none}}

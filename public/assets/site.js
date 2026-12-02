@@ -310,3 +310,12 @@ document.querySelectorAll(".fr-filter button").forEach(b => b.addEventListener("
   document.querySelectorAll(".fr-d").forEach(d => d.hidden = !!b.dataset.c && d.dataset.c !== b.dataset.c);
   document.querySelectorAll(".fr-course").forEach(sec => sec.hidden = ![...sec.querySelectorAll(".fr-d")].some(d => !d.hidden));
 }));
+
+// food wall: size each tile's grid rows from its photo shape (dense masonry), and flip tiles to their menu card
+(function wall() {
+  const w = document.getElementById("wall"); if (!w || !w.classList.contains("fr-wall")) return;
+  const fit = () => { const col = w.querySelector(".fr-d:not(.big)")?.getBoundingClientRect().width || 200;
+    w.querySelectorAll(".fr-d").forEach(d => { const width = d.getBoundingClientRect().width || col, h = Math.max(width / (+d.style.getPropertyValue("--ar") || 1), 150); d.style.gridRowEnd = "span " + Math.ceil((h + 3) / 6); }); };
+  fit(); addEventListener("resize", () => requestAnimationFrame(fit));
+  w.addEventListener("click", e => { const b = e.target.closest(".fr-flip"); if (!b) return; e.stopPropagation(); const d = b.closest(".fr-d"); d.classList.toggle("flipped"); d.querySelector(".fr-back").setAttribute("aria-hidden", !d.classList.contains("flipped")); });
+})();
