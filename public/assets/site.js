@@ -303,3 +303,9 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
   };
   paint(); check(); addEventListener("scroll", () => requestAnimationFrame(check), { passive: true });
 })();
+
+// food wall: filter by country (secondary to the dishes)
+document.querySelectorAll(".fr-filter button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".fr-filter button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".fr-d").forEach(d => d.hidden = !!b.dataset.c && d.dataset.c !== b.dataset.c);
+}));
