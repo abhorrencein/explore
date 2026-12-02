@@ -301,9 +301,12 @@ ${foot}<script src="/assets/site.js?v=${V}" defer></script></body></html>`);
 // ---------- Foods from Around the World: the food shelf. Whatever we ate, all phone, untouched; grouped by country ----------
 {
   const flat = [...food.photos].sort((a, b) => a.file.localeCompare(b.file)); // dishes first, in the order we ate them
-  const byC = uniq(flat.map(p => p.country || "Somewhere"));
-  const data = flat.map((p, i) => ({ id: p.id, n: i + 1, lq: p.lqip, title: p.title, caption: p.caption, location: [p.location, p.country].filter(Boolean).join(", "), hi: hp_(food, p), tech: "", src: largest(food, p), full: fullUrl(food, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
   const hiName = n => n && (HI.ui?.[`fc_${n}`] || HI.countries?.[countries.find(x => x.name === n && !isFood(x))?.slug]?.name || n);
+  const byC = uniq(flat.map(p => p.country || "Somewhere"));
+  const data = flat.map((p, i) => ({ id: p.id, n: i + 1, lq: p.lqip, title: p.title, caption: p.caption, location: [p.origin && `Origin: ${p.origin}`, p.location ? `Had at ${[p.location, p.country].filter(Boolean).join(", ")}` : `Had somewhere in ${p.country || "the world"}`].filter(Boolean).join("  ·  "), hi: { ...hp_(food, p), location: [hp_(food, p).origin && `मूल: ${hp_(food, p).origin}`, `खाया: ${hp_(food, p).location || hiName(p.country) + " में कहीं"}`].filter(Boolean).join("  ·  ") }, tech: "", src: largest(food, p), full: fullUrl(food, p), w: p.w, h: p.h, mb: p.bytes ? +(p.bytes / 1048576).toFixed(1) : null }));
+  // "Had at Venue, City (Country)" or "Had somewhere in Country"
+  const hadAt = p => p.location ? L(`at ${esc(p.location)}${p.country && !p.location.includes(p.country) ? `, ${esc(p.country)}` : ""}`, `${hp_(food, p).location ? esc(hp_(food, p).location) : esc(p.location)}${p.country && !p.location.includes(p.country) ? `, ${esc(hiName(p.country))}` : ""} में`)
+    : L(`somewhere in ${esc(p.country || "the world")}`, `${esc(hiName(p.country) || "दुनिया")} में कहीं`);
   const ctryHi = n => { const c = countries.find(x => x.name === n && !isFood(x)); return c ? CT(c, "name") : L(esc(n), HI.ui?.[`fc_${n}`] && esc(HI.ui[`fc_${n}`])); };
   const html = `${head({ title: `Foods from Around the World — ${cfg.siteName}`, desc: "A culinary journey: whatever we have eaten around the world so far, shot on the phone.", og: "" })}
 <body class="foodpage">
@@ -315,7 +318,7 @@ ${topbar(U("food_h", "Foods from Around the World"))}
   ${byC.length > 1 ? `<nav class="fr-filter" aria-label="Filter by country"><button type="button" data-c="" aria-pressed="true">${U("food_all", "All")}</button>${byC.map(n => `<button type="button" data-c="${esc(n)}">${ctryHi(n)}</button>`).join("")}</nav>` : ""}
 </header>
 <main class="fr-wall">
-${flat.length ? flat.map(p => `<figure class="fr-d" data-c="${esc(p.country || "")}">${pic(food, p, "(min-width:1200px) 25vw, (min-width:768px) 33vw, 50vw")}<figcaption><b>${PT(food, p, "title")}</b><small>${p.country ? ctryHi(p.country) : ""}${p.location ? ` · ${PT(food, p, "location").replace(/, [^,<]*$/, "")}` : ""}</small></figcaption></figure>`).join("\n")
+${flat.length ? flat.map(p => `<figure class="fr-d" data-c="${esc(p.country || "")}">${pic(food, p, "(min-width:1200px) 25vw, (min-width:768px) 33vw, 50vw")}<figcaption><b>${PT(food, p, "title")}</b>${p.origin ? `<small class="og">${U("origin", "Origin")}: ${PT(food, p, "origin")}</small>` : ""}<small>${U("had_in", "Had")} ${hadAt(p)}</small></figcaption></figure>`).join("\n")
   : `<p class="fr-empty">${U("food_empty", "The kitchen's still warming up. First plates land soon.")}</p>`}
 </main>
 <a class="next" href="/">${LOGO}<span><small>${U("back_all", "Back to all issues")}</small><b>${esc(cfg.siteName)}</b></span></a>
