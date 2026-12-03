@@ -692,9 +692,9 @@
     {
       "id": "li-market-shot",
       "file": "LI Market shot.jpg",
-      "title": "LI Market shot",
-      "caption": "",
-      "location": "",
+      "title": "Buffalo Road After Dark",
+      "caption": "Silk sarees on one awning, pure-veg dosa on the next: Little India lit up after dark.",
+      "location": "Buffalo Road, Little India",
       "v": "e4by5",
       "camera": "Nikon Z5II",
       "lens": "Nikkor Z 24–200mm f/4–6.3",
@@ -711,14 +711,16 @@
       "ext": "webp",
       "color": "#2a2523",
       "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAwBQCdASoYABIAPtFcp04oJSOmKAqpABoJYwDFCyMv/i2MTLF7tZ9R4hp7ZXNcZaaggAD+9ZnLrSKCnaLj/Sgn0CenT1Sz6g728h8B5MV6dG1iKcbEsPY0Py9uymiuWm9O7dkkLjPBG+Dnr1VVUW+9KfuKx1Rcx6YL/fjFiqmhUrCnUiGCj4AM7hovWng1GqNtGRaIc1bydudaNuxggZ0eNGMVPRSf1Z49JRr1WbBjKUWx9F2AAA==",
-      "bytes": 15024404
+      "bytes": 15024404,
+      "side": "a",
+      "reviewed": true
     },
     {
       "id": "beak",
       "file": "Beak.jpg",
-      "title": "Beak",
-      "caption": "",
-      "location": "",
+      "title": "Preening",
+      "caption": "A milky stork tucks its long bill into its feathers and ignores the lens entirely.",
+      "location": "Mandai",
       "v": "e4c1r",
       "camera": "Nikon Z5II",
       "lens": "Nikkor Z 24–200mm f/4–6.3",
@@ -735,14 +737,16 @@
       "ext": "webp",
       "color": "#555a50",
       "lqip": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAADwBQCdASoYABcAPtFgqU+oJSOiKAgBABoJYwC+TbLxgKpUOMNylJQAAviBpnFdpobXRuhPZpAoIAD+6lah2rVUJXCRNOMIVlh6bN9pQP2LPpnFnIb9VrsjJZTEdaXSUXXB6vX5PcwqMEGb469Vky7VmSrPdReghPGQKxx8k0LUcax1MBf1BHcjcAXgc+07JSlee01SlKfiBdBCf3GIH7hpuY6IvWowx2VNkP+RUZFnqlBxm6i7WnyNQcwlD0/kV+ZNeH4I2FYwTFuMdF7TkNPz+tCI305LmRf1uxwA",
-      "bytes": 925881
+      "bytes": 925881,
+      "side": "b",
+      "reviewed": true
     },
     {
       "id": "rhino-mandai",
       "file": "Rhino Mandai.jpg",
-      "title": "Rhino Mandai",
-      "caption": "",
-      "location": "",
+      "title": "Undergrowth",
+      "caption": "A rhino noses along a fallen log, half hidden by the palms.",
+      "location": "Singapore Zoo, Mandai",
       "v": "e4cg1",
       "camera": "Nikon Z5II",
       "lens": "Nikkor Z 24–200mm f/4–6.3",
@@ -759,13 +763,15 @@
       "ext": "webp",
       "color": "#373831",
       "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACwBQCdASoYABIAPtFcpU6oJSMiKAqpABoJZQAFEB7nxuwzsQP0t0wsDkad+eW4QTyCc3QRpoAA/u8sQQzmILaSGS808hc8URYL0+OgoBVxAP7Al7zt9uTSbQYE+y8iFzdH4Q8g9tqJPsT1Dxy5MgOi0xdr+6CijyCw4ZBzpbQCLtF8zTgG+WcpISknDnYJek+ZB3mR0y6RdgBLhqzE5UKeTQVqXefcvAffyzsnw9qZlJku9GPtAbV1l9hHy0z8bJb2xMAA",
-      "bytes": 18620834
+      "bytes": 18620834,
+      "side": "b",
+      "reviewed": true
     },
     {
       "id": "hawker-place-crowdshot",
       "file": "Hawker Place crowdshot.jpg",
-      "title": "Hawker Place crowdshot",
-      "caption": "",
+      "title": "By-Law",
+      "caption": "Lunch at a hawker centre, under a sign that bans exactly one kind of nap.",
       "location": "",
       "v": "e4ctk",
       "camera": "Nikon Z5II",
@@ -783,13 +789,15 @@
       "ext": "webp",
       "color": "#665c59",
       "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABQBACdASoYAA0APtFUo0uoJKMhsAgBABoJYwCnFdwLfwWlpSkQ6zkedbzIAP6JLPfUHeBadMhJeAgPRcl/g5DU29M6oL1HpgIFfjcYtT3Me8EI/rW/3nSQuxV9a6ehgWIwaPslx7JeleiEegYlsJ46ruP8BCz3t5IHiJ8WqmGIZ8P2IVG2ZE1vlM/6kkMcvPh2HmxhXRNLWmdK2Vqt1qSDq58o/sbS+24quyIyyJAMKbR4AIAAAA==",
-      "bytes": 25512955
+      "bytes": 25512955,
+      "side": "a",
+      "reviewed": true
     },
     {
       "id": "cs-light",
       "file": "CS Light.jpg",
-      "title": "CS Light",
-      "caption": "",
+      "title": "Tree Topper",
+      "caption": "A crystal starburst crowning a Christmas tree, against a wall of glass.",
       "location": "",
       "v": "e4cz5",
       "camera": "Nikon Z5II",
@@ -807,13 +815,15 @@
       "ext": "webp",
       "color": "#5e5e4d",
       "lqip": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAACQBQCdASoYABQAPtFcpU6oJKMiKAqpABoJYgC1CTvcAX5+NkD3fqcL2cFFlsiWz+yVvQ4mYAD+6bHmobm2IVLqzktVYAe8H0QurLz6yLy3W5Hb7JP0h1ZtV9GqhJDbGnG8iOl6q8maEMc8/V440zW9p3b6cs0vZu0bu4XndWRlYdSvN3jtblWApOPDGm37H1kotAPyjBQnUopjAPiOjeNr3ZjaU7/oYp7+ngKfipn+OklOMeaamZZZ/TxAycxwpneuMopYmuf+/Fa6FC6ijB+yT+7ZGuMLg14z5y+Gqbu7VLt+8MLbeJBDKGJfAAAA",
-      "bytes": 2265053
+      "bytes": 2265053,
+      "side": "b",
+      "reviewed": true
     },
     {
       "id": "fly-bn",
       "file": "Fly BN.jpg",
-      "title": "Fly BN",
-      "caption": "",
+      "title": "Uninvited",
+      "caption": "A housefly on a pink petal, the only guest that didn't buy a ticket.",
       "location": "",
       "v": "e4d36",
       "camera": "Nikon Z5II",
@@ -831,14 +841,16 @@
       "ext": "webp",
       "color": "#8d7f97",
       "lqip": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACQBQCdASoYABgAPtFWpEuoJKOhsAgBABoJZgCdMoADgjcuOqDmqV1qnxYFuUWCjI2WF+/DAAD+8XI05/Mpp4hMNOzv8rR6/66OJXDeFNSO85XubFGkFqYN4r8IVrScmI/RR3BoVkwq5TXPqYgbyCBPML/zDSpCNMSMkeYSI+owwf3fG4bt1mz4MhDFaA0PjKUCHKvsqZw2s6mb36CcaTDhOdT1OqY4WnJNPDTA7zM29UuhygUdTMrX1MCLdhdQDIJC/1+/qsjnUd7Ol/pB9QgA",
-      "bytes": 1223105
+      "bytes": 1223105,
+      "side": "b",
+      "reviewed": true
     },
     {
       "id": "man-in-market",
       "file": "Man in Market.jpg",
-      "title": "Man in Market",
-      "caption": "",
-      "location": "",
+      "title": "Party of One",
+      "caption": "Every stool on the street still empty, and one man walking the length of it.",
+      "location": "Chinatown",
       "v": "e4dle",
       "camera": "Nikon Z5II",
       "lens": "Nikkor Z 24–200mm f/4–6.3",
@@ -855,7 +867,9 @@
       "ext": "webp",
       "color": "#3e3230",
       "lqip": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAACwBQCdASoYAB4APtFgqU+oJaOiKAgBABoJQBXHpAhwAd/OwFcXEHMv5QqBES3xu+2iWaijukAA/vDghX0BqEYMM2pA7A/TlIGLiXx2ql6RwvGvPa59XZJp0pDBxX3ssRRNwuxqnDg7lw7+NIoxBnBuoE7y3LQ0ZqTwFpmuV+Nvn42Lp08c6kuDq2QRtUEyTTQSIrruJzD3HWruZG17umiHoVHra1koWCDwqQZ+/2tD2GPc7hMFO5KqR0YOVImzO3k6yg+DMBCDUjheyk5EPgfAZDLfXhHYQAA=",
-      "bytes": 16119631
+      "bytes": 16119631,
+      "side": "a",
+      "reviewed": true
     }
   ],
   "color": "#D9381E",
