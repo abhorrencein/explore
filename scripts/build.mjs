@@ -20,7 +20,7 @@ const monthOf = c => { const m = /^(\d{4})-(\d{2})/.exec(c.month || ""); return 
 const short = c => isBack(c) ? (monthOf(c) || `B${pad(c.issue)}`) : `${U("vol", "Vol.")} ${vol(c.issue)}`;
 const label = c => isBack(c) ? `Back Issue · ${monthOf(c) || `B${pad(c.issue)}`}` : `${U("volume", "Volume")} ${vol(c.issue)}`;
 const isFood = c => c.series === "food", food0 = countries.find(isFood) || { slug: "food", name: "Foods from Around the World", folder: "Foods from Around the World", photos: [] };
-const roundish = n => n >= 100 ? Math.floor(n / 100) * 100 + "+" : n; // a growing count, never a precise one
+const roundish = n => n >= 20 ? Math.floor(n / 10) * 10 + "+" : n; // a growing count, never a precise one: 135 → "130+"
 const food = { ...food0, photos: food0.photos.filter(p => p.reviewed && !p.dup) }; // a dish appears once it's identified: never a filename as a title
 const mainIssues = countries.filter(c => !isBack(c) && !isFood(c)), backIssues = countries.filter(isBack).sort((a, b) => (a.month || "").localeCompare(b.month || "") || a.issue - b.issue);
 
