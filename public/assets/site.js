@@ -162,6 +162,7 @@ if (lb && D.length) {
     const a = e.target.closest("[data-a]")?.dataset.a;
     if (a === "close") close(); if (a === "prev") show(cur - 1); if (a === "next") show(cur + 1);
     if (a === "full") s > 1 ? reset() : oneToOne();
+    if (a === "share") { const u = location.origin + location.pathname + "#!" + D[cur].id; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast(T("Link copied. Forward it like it's a 1998 chain email.", "लिंक कॉपी हो गया। 1998 की चेन-ईमेल की तरह आगे भेजो।")), () => toast(u)); }
   });
   document.addEventListener("keydown", e => {
     if (lb.hidden) return;
@@ -318,4 +319,67 @@ document.querySelectorAll(".fr-filter button").forEach(b => b.addEventListener("
     w.querySelectorAll(".fr-d").forEach(d => { const width = d.offsetWidth || col, pad = parseFloat(getComputedStyle(d).paddingTop) || 0, gap = parseFloat(getComputedStyle(d).marginBottom) || 3, h = Math.max((width - 2 * pad) / (+d.style.getPropertyValue("--ar") || 1) + 2 * pad, 150); d.style.gridRowEnd = "span " + Math.ceil((h + gap) / 6); }); };
   fit(); addEventListener("resize", () => requestAnimationFrame(fit));
   w.addEventListener("click", e => { const b = e.target.closest(".fr-flip"); if (!b) return; e.stopPropagation(); const d = b.closest(".fr-d"); d.classList.toggle("flipped"); d.querySelector(".fr-back").setAttribute("aria-hidden", !d.classList.contains("flipped")); });
+})();
+
+// ---------- the spit-shine: toasts, keys, safelight, tab-away titles, film strip, loupe, the hungry button ----------
+const T = (en, hi) => document.documentElement.dataset.lang === "hi" ? hi : en;
+function toast(msg) {
+  let t = document.querySelector(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.append(t); }
+  t.textContent = msg; t.classList.add("on"); clearTimeout(toast.k); toast.k = setTimeout(() => t.classList.remove("on"), 2600);
+}
+(function polish() {
+  const root = document.documentElement, food = document.body.classList.contains("foodpage"), vol = !!document.querySelector(".side-h");
+  // safelight: a darkroom's red lamp, remembered per browser
+  const sl = document.querySelectorAll(".safelight"), lamp = on => { root.classList.toggle("darkroom", on); sl.forEach(b => b.setAttribute("aria-pressed", on)); try { localStorage.setItem("ig-safelight", on ? "on" : "off"); } catch {} };
+  try { if (localStorage.getItem("ig-safelight") === "on") lamp(true); } catch {}
+  sl.forEach(b => b.addEventListener("click", () => lamp(!root.classList.contains("darkroom"))));
+  // a section's own tab icon, and a plea when you wander off
+  const ico = food ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#111"/><path d="M10 5v9a3 3 0 0 0 3 3v10M10 5v7M13 5v7M16 5v9a3 3 0 0 1-3 3M23 5c-3 3-3 9 0 11v11" fill="none" stroke="#F4EF32" stroke-width="2.4" stroke-linecap="round"/></svg>'
+    : vol ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="3" fill="#111"/><rect x="5" y="9" width="22" height="6" fill="#F4EF32"/><circle cx="11" cy="20" r="3" fill="#F7F3E9"/><circle cx="21" cy="20" r="3" fill="#F7F3E9"/></svg>' : null;
+  if (ico) { const l = document.querySelector('link[rel="icon"]'); if (l) l.href = "data:image/svg+xml," + encodeURIComponent(ico); }
+  const title = document.title, away = food ? ["Come back, the kunafa's getting cold.", "लौट आओ, कुनाफ़ा ठंडा हो रहा है।"] : vol ? ["Come back, the tape's still rolling.", "लौट आओ, टेप अब भी चल रहा है।"] : ["Come back, we were just getting to the good frames.", "लौट आओ, अच्छे फ़्रेम अभी आने वाले थे।"];
+  document.addEventListener("visibilitychange", () => { document.title = document.hidden ? T(...away) : title; });
+  // the film strip: sprockets fill as you read a Volume
+  if (vol) { const bar = document.createElement("div"); bar.className = "strip"; bar.innerHTML = "<i></i>"; document.body.append(bar);
+    const fill = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.firstChild.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%"; };
+    fill(); addEventListener("scroll", () => requestAnimationFrame(fill), { passive: true }); }
+  // the loupe: check the negative, desktop only
+  if (vol && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    const lp = document.createElement("div"); lp.className = "loupe"; document.body.append(lp);
+    const big = img => { const ss = (img.getAttribute("srcset") || "").split(",").map(x => x.trim().split(" ")); return (ss.sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0] || [img.currentSrc])[0]; };
+    document.querySelectorAll(".tile .ph").forEach(ph => {
+      const img = ph.querySelector("img"); if (!img) return;
+      ph.addEventListener("mouseenter", () => { lp.style.backgroundImage = `url("${big(img)}")`; lp.classList.add("on"); });
+      ph.addEventListener("mouseleave", () => lp.classList.remove("on"));
+      ph.addEventListener("mousemove", e => { const r = img.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, z = 3;
+        lp.style.left = e.clientX + "px"; lp.style.top = e.clientY + "px"; lp.style.backgroundSize = `${r.width * z}px ${r.height * z}px`; lp.style.backgroundPosition = `${x * 100}% ${y * 100}%`; });
+    });
+  }
+  // the hungry button: one random dish, served flipped
+  document.querySelectorAll(".fr-hungry").forEach(b => b.addEventListener("click", () => {
+    const ds = [...document.querySelectorAll(".fr-d")]; if (!ds.length) return; ds.forEach(d => d.classList.remove("flipped", "served"));
+    const d = ds[Math.random() * ds.length | 0]; d.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => { d.classList.add("flipped", "served"); d.querySelector(".fr-back")?.setAttribute("aria-hidden", "false"); }, 650);
+  }));
+  // keys, and a DOS-style help screen behind "?"
+  const help = document.createElement("div"); help.className = "keys"; help.hidden = true;
+  help.innerHTML = `<div class="keys-box"><p class="keys-h">C:\\INDIVIDUAL-GEOGRAPHIC&gt; HELP</p><dl>
+    <dt>← →</dt><dd>${T("previous / next photo", "पिछली / अगली फ़ोटो")}</dd><dt>Esc</dt><dd>${T("close the photo", "फ़ोटो बंद करो")}</dd>
+    <dt>+ − 0</dt><dd>${T("zoom in / out / reset", "ज़ूम इन / आउट / रीसेट")}</dd><dt>F</dt><dd>${T("flip the dish under the cursor", "कर्सर वाली डिश पलटो")}</dd>
+    <dt>R</dt><dd>${T("I'm feeling hungry", "भूख लगी है")}</dd><dt>H</dt><dd>${T("English ⇄ हिंदी", "English ⇄ हिंदी")}</dd>
+    <dt>D</dt><dd>${T("safelight on / off", "सेफ़लाइट चालू / बंद")}</dd><dt>?</dt><dd>${T("this screen", "यही स्क्रीन")}</dd></dl><p class="keys-f">${T("Press any key to continue_", "आगे बढ़ने के लिए कोई भी बटन दबाओ_")}</p></div>`;
+  document.body.append(help);
+  let hover = null; document.addEventListener("mouseover", e => { hover = e.target.closest?.(".fr-d") || hover; });
+  document.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (!help.hidden) { help.hidden = true; e.preventDefault(); return; }
+    const lbx = document.querySelector(".lb"); if (lbx && !lbx.hidden) return;
+    const k = e.key.toLowerCase();
+    if (e.key === "?") { help.hidden = false; }
+    else if (k === "h") document.querySelector(".lang-t")?.click();
+    else if (k === "d") lamp(!root.classList.contains("darkroom"));
+    else if (k === "r") document.querySelector(".fr-hungry")?.click();
+    else if (k === "f" && hover) hover.querySelector(".fr-flip")?.click();
+  });
+  help.addEventListener("click", () => help.hidden = true);
 })();

@@ -148,10 +148,11 @@ const MASCOT = `<svg class="masc" viewBox="0 0 120 104" aria-hidden="true">
 const toggle = `<button type="button" class="lang-t" aria-label="हिंदी / English">${MASCOT}<span class="bub"><span class="l-en" lang="hi">${esc(HI.ui.toggle_to_hi || "हिंदी")}</span><span class="l-hi" lang="en">${esc(HI.ui.toggle_to_en || "English")}</span></span></button>`;
 const IG = cfg.instagram ? `<a class="ig" href="https://www.instagram.com/${esc(cfg.instagram.replace(/^@/, ""))}/" target="_blank" rel="me noopener" aria-label="Instagram @${esc(cfg.instagram.replace(/^@/, ""))}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>@${esc(cfg.instagram.replace(/^@/, ""))}</span></a>` : "";
 const topbar = (right = "") => `<nav class="top"><a href="/" class="brand">${LOGO}<span>${esc(cfg.siteName)}</span></a><span class="right">${right}${IG}</span></nav>`;
-const foot = `<footer class="foot"><span>${U("foot_by", `${esc(cfg.siteName)} by ${esc(cfg.author || "")}`)}</span>${IG}<span>${L(esc(cfg.tagline), SITE("tagline"))}</span><span class="copy">© 2023–${new Date().getFullYear()} ${esc(cfg.author || "")} · ${U("copy", "Every photograph here was shot by R., on purpose. All rights reserved. Ask before you lift one.")}</span><a class="ver" href="/#ab-record">${U("version", "Version")} ${esc(String(cfg.version || "1.0"))} — ${U("foot_ver", "officially official")} ▸</a><span class="best">${U("best_viewed", "Best viewed on high-end iPhones (15 series and up) and high-resolution, vibrant screens (OLED recommended).")}</span></footer>${toggle}`;
+const DEVELOPED = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date()) + " IST";
+const foot = `<footer class="foot"><span>${U("foot_by", `${esc(cfg.siteName)} by ${esc(cfg.author || "")}`)}</span>${IG}<span>${L(esc(cfg.tagline), SITE("tagline"))}</span><span class="copy">© 2023–${new Date().getFullYear()} ${esc(cfg.author || "")} · ${U("copy", "Every photograph here was shot by R., on purpose. All rights reserved. Ask before you lift one.")}</span><a class="ver" href="/#ab-record">${U("version", "Version")} ${esc(String(cfg.version || "1.0"))} — ${U("foot_ver", "officially official")} ▸</a><span class="dev">${U("last_dev", "Last developed")} ${DEVELOPED}</span><button type="button" class="safelight" aria-pressed="false">${U("safelight", "Safelight")} <i></i></button><span class="best">${U("best_viewed", "Best viewed on high-end iPhones (15 series and up) and high-resolution, vibrant screens (OLED recommended).")}</span></footer>${toggle}`;
 const lightbox = () => `<div class="lb" hidden>
   <div class="lb-top"><span class="lb-n"></span><div class="lb-btns">
-    <button data-a="full">${U("lb_full", "Full resolution")}</button><button data-a="prev" aria-label="Previous">←</button><button data-a="next" aria-label="Next">→</button><button data-a="close" aria-label="Close">✕</button>
+    <button data-a="share">${U("lb_share", "Copy link")}</button><button data-a="full">${U("lb_full", "Full resolution")}</button><button data-a="prev" aria-label="Previous">←</button><button data-a="next" aria-label="Next">→</button><button data-a="close" aria-label="Close">✕</button>
   </div></div>
   <div class="lb-stage"><span class="lb-blur"></span><img alt="" draggable="false"><span class="lb-load"></span></div>
   <div class="lb-cap"></div>
@@ -320,6 +321,7 @@ ${topbar(U("food_h", "Foods from Around the World"))}
 <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Neonderthaw&family=Permanent+Marker&display=swap" rel="stylesheet">
 <header class="fr-sign">
   <div class="neon" role="heading" aria-level="1"><span class="n1">${U("food_eats", "Eats")}</span><span class="n2">${U("food_h", "Foods from Around the World")}</span><span class="n3"><i></i>${U("food_open", "Open late")} · ${roundish(uniqD.length)} ${U("food_served", "served")}</span></div>
+  <button type="button" class="fr-hungry">${U("hungry", "I'm feeling hungry")} ▸</button>
   <details class="fr-about"><summary>${U("food_what", "What is this?")}</summary>${LB(md(cfg.foodIntro || ""), SITE("foodIntro") && md(SITE("foodIntro")))}</details>
 </header>
 <main class="fr-wall" id="wall">
@@ -530,8 +532,9 @@ await fs.writeFile("public/index.html", home);
 await fs.writeFile("public/404.html", `${homeHead}
 <body class="mag lost">
 <header class="mast"><a class="logo" href="/"><svg class="mark" viewBox="0 0 30 40" aria-hidden="true"><path d="M17 3H3v34h14" fill="none" stroke="currentColor" stroke-width="5"/></svg><span><b>${esc(F.siteName)}</b><small>by ${esc(F.author || "")}</small></span></a></header>
-<main class="lost-main"><p class="tag-issue">${U("lost_tag", "Error No.404")}</p><h1 class="cov-title">${U("lost_h", "Off the map")}</h1>
-<p class="lost-txt">${U("lost_txt", `This page has wandered off without a guide. Mostly harmless. Try the <a href="/">latest issue</a>`)}${mainIssues.length ? ` · ${mainIssues.map(c => `<a href="/${c.slug}">${CT(c, "name")}</a>`).join(", ")}` : ""}.</p></main>
+<main class="lost-main"><p class="tag-issue">${U("lost_tag", "Error No.404")}</p><h1 class="cov-title">${U("lost_h", "Wrong alley")}</h1>
+<div class="lost-ph">${mainIssues.flatMap(c => c.photos.filter(p => p.pick).map(p => `<template>${hp(c, p, "(min-width: 900px) 50vw, 100vw")}<p class="lost-cap">${PT(c, p, "title")}${p.location ? ` · ${PT(c, p, "location")}` : ""}</p></template>`)).join("")}</div><script>(function(a){var t=a.querySelectorAll("template");if(t.length)a.prepend(t[Math.random()*t.length|0].content.cloneNode(true))})(document.currentScript.previousElementSibling)</script>
+<p class="lost-txt">${U("lost_txt", `You've wandered into the wrong alley of Muttrah Souq. It happens; the cats will not help. Here's a frame to make up for it. Back to the <a href="/">front cover</a>`)}${mainIssues.length ? ` · ${mainIssues.map(c => `<a href="/${c.slug}">${CT(c, "name")}</a>`).join(", ")}` : ""}.</p></main>
 ${foot}
 <script src="/assets/site.js?v=${V}" defer></script>
 </body></html>`);
