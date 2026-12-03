@@ -1438,6 +1438,27 @@
     0.73
    ],
    "inherit": true
+  },
+  {
+   "p": "20240929-190411",
+   "k": "catim",
+   "box": [
+    0.18,
+    0.19,
+    0.53,
+    0.39
+   ],
+   "title": "Cà Tím Chiên",
+   "origin": "Vietnam",
+   "course": "starter",
+   "caption": "Aubergine, sliced thick, dipped in a light batter and fried until the outside turns golden and crackling while the flesh inside melts almost to cream. In southern Vietnam it is served with a dish of nước chấm or chilli-soy for dipping, a favourite of the country's Buddhist vegetarian kitchens.",
+   "how": "Slice aubergine thick, coat in seasoned batter, deep-fry until golden, serve with a dipping sauce.",
+   "hi": {
+    "title": "का तिम चिएन",
+    "origin": "वियतनाम",
+    "caption": "मोटा कटा बैंगन, हल्के घोल में डुबोकर तब तक तला जाता है जब तक बाहर सुनहरा और चटकता न हो जाए और भीतर का गूदा लगभग मलाई-सा न पिघल जाए। दक्षिण वियतनाम में इसे डुबोने के लिए नुओक चाम या मिर्च-सोया के साथ परोसा जाता है, देश की बौद्ध शाकाहारी रसोइयों का प्रिय।",
+    "how": "बैंगन मोटा काटो, मसालेदार घोल में लपेटो, सुनहरा तलो, डिप के साथ परोसो।"
+   }
   }
  ],
  "reframe": {
@@ -1482,6 +1503,42 @@
    0.08,
    0.88,
    1
+  ],
+  "20261102-112009": [
+   0.15,
+   0.38,
+   0.82,
+   0.76
+  ],
+  "20240930-151138": [
+   0.24,
+   0.3,
+   0.75,
+   0.93
+  ],
+  "img-20241001-wa0025": [
+   0,
+   0.33,
+   1,
+   0.8
+  ],
+  "20230718-222012": [
+   0.22,
+   0.08,
+   0.8,
+   1
+  ],
+  "20230721-104930": [
+   0.26,
+   0.2,
+   0.75,
+   0.92
+  ],
+  "20230930-170154": [
+   0.28,
+   0.3,
+   0.75,
+   0.92
   ]
  },
  "faceless": [
@@ -1489,7 +1546,10 @@
   "20240930-155452",
   "20261102-110011",
   "20230718-214414",
-  "20230702-160512"
+  "20230702-160512",
+  "20261102-112009",
+  "img-20241001-wa0025",
+  "20230718-222012"
  ],
  "auto": [
   "20230719-211612",
