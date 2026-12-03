@@ -305,19 +305,28 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
   paint(); check(); addEventListener("scroll", () => requestAnimationFrame(check), { passive: true });
 })();
 
-// food wall: filter by country (secondary to the dishes)
-document.querySelectorAll(".fr-filter button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".fr-filter button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  document.querySelectorAll(".fr-d").forEach(d => d.hidden = !!b.dataset.c && d.dataset.c !== b.dataset.c);
-  document.querySelectorAll(".fr-course").forEach(sec => sec.hidden = ![...sec.querySelectorAll(".fr-d")].some(d => !d.hidden));
-}));
-
 // food wall: size each tile's grid rows from its photo shape (dense masonry), and flip tiles to their menu card
 (function wall() {
   const w = document.getElementById("wall"); if (!w || !w.classList.contains("fr-wall")) return;
   const fit = () => { const col = w.querySelector(".fr-d:not(.big)")?.getBoundingClientRect().width || 200;
     w.querySelectorAll(".fr-d").forEach(d => { const width = d.offsetWidth || col, pad = parseFloat(getComputedStyle(d).paddingTop) || 0, gap = parseFloat(getComputedStyle(d).marginBottom) || 3, h = Math.max((width - 2 * pad) / (+d.style.getPropertyValue("--ar") || 1) + 2 * pad, 150); d.style.gridRowEnd = "span " + Math.ceil((h + gap) / 6); }); };
-  fit(); addEventListener("resize", () => requestAnimationFrame(fit));
+  // service in courses: a few plates at a time, more as you reach the end; moods filter the whole menu
+  const BATCH = 24, cards = [...w.querySelectorAll(".fr-d")], more = document.getElementById("more");
+  let mood = "", shown = BATCH;
+  const match = d => !mood || (d.dataset.m || "").split(" ").includes(mood);
+  const apply = () => { let n = 0; cards.forEach(d => { const ok = match(d); d.hidden = !ok || n >= shown; if (ok) n++; });
+    if (more) more.hidden = n <= shown; fit(); };
+  window.__serve = d => { if (!match(d)) { mood = ""; document.querySelectorAll(".fr-moods button").forEach(x => x.setAttribute("aria-pressed", !x.dataset.mood)); }
+    const i = cards.filter(match).indexOf(d); if (i >= shown) shown = i + 1; apply(); };
+  document.querySelectorAll(".fr-moods button").forEach(b => b.addEventListener("click", () => {
+    mood = b.dataset.mood; shown = BATCH; document.querySelectorAll(".fr-moods button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    apply(); w.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+  const near = () => more && !more.hidden && more.getBoundingClientRect().top < innerHeight + 600;
+  const feed = () => { if (near()) { shown += BATCH; apply(); requestAnimationFrame(() => setTimeout(feed, 120)); } }; // keep serving until the kitchen door is off-screen
+  if (more && "IntersectionObserver" in window) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) feed(); }, { rootMargin: "600px 0px" }).observe(more);
+  else shown = cards.length;
+  addEventListener("scroll", () => { if (near()) feed(); }, { passive: true });
+  apply(); addEventListener("resize", () => requestAnimationFrame(fit));
   w.addEventListener("click", e => { const b = e.target.closest(".fr-flip"); if (!b) return; e.stopPropagation(); const d = b.closest(".fr-d"); d.classList.toggle("flipped"); d.querySelector(".fr-back").setAttribute("aria-hidden", !d.classList.contains("flipped")); });
 })();
 
@@ -357,8 +366,8 @@ function toast(msg) {
   }
   // the hungry button: one random dish, served flipped
   document.querySelectorAll(".fr-hungry").forEach(b => b.addEventListener("click", () => {
-    const ds = [...document.querySelectorAll(".fr-d")]; if (!ds.length) return; ds.forEach(d => d.classList.remove("flipped", "served"));
-    const d = ds[Math.random() * ds.length | 0]; d.scrollIntoView({ behavior: "smooth", block: "center" });
+    const on = document.querySelector(".fr-moods [aria-pressed=true]")?.dataset.mood || "", all = [...document.querySelectorAll(".fr-d")], ds = all.filter(d => !on || (d.dataset.m || "").split(" ").includes(on)); if (!ds.length) return; all.forEach(d => d.classList.remove("flipped", "served"));
+    const d = ds[Math.random() * ds.length | 0]; window.__serve?.(d); d.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(() => { d.classList.add("flipped", "served"); d.querySelector(".fr-back")?.setAttribute("aria-hidden", "false"); }, 650);
   }));
   // keys, and a DOS-style help screen behind "?"
