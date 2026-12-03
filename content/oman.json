@@ -476,7 +476,7 @@
       "id": "red-and-white",
       "file": "Red and White.jpg",
       "title": "Red and White",
-      "caption": "",
+      "caption": "One red dress, two white outfits, a hand on a small head, steering everyone across the sunlit stone.",
       "location": "",
       "v": "espcm",
       "camera": "Nikon Z5II",
@@ -494,7 +494,9 @@
       "ext": "webp",
       "color": "#6d5f5b",
       "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBACdASoYABEAPtFgqE+oJSOiKAgBABoJQBhmghpRhq3MXhv0WDCVhwgA/umcFGQVOyv7cy/97tk6J/yNnY9cY9wYQOtFv10W+bpqmA3Rupp2U8YM2df1zaKhxzwCIY5UqaZgazBXYVJ/y2RtimOlRUN6xzr6g6rv/g0hi9oeUTHAcJB1M0C9B+NQSz9biNB0kGA02YevgsImSwk9n/onvZWwirzkwAAAAA==",
-      "bytes": 11187399
+      "bytes": 11187399,
+      "side": "a",
+      "reviewed": true
     }
   ],
   "color": "#1E3FA6",
