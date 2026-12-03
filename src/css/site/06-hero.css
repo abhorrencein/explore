@@ -1,0 +1,11 @@
+/* hero: photo bleeds off one edge, uncropped; the colour block takes the rest */
+.hero{display:grid;grid-template-columns:min(70vw,calc(90svh * var(--ar))) 1fr;background:var(--bg);color:var(--on);padding:0}
+.hero .main{grid-column:1;grid-row:1}
+.hero .main .ph{width:100%}
+.hero .col{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.5rem,3vw,3rem) var(--gut) clamp(2.5rem,4vw,3.5rem)}
+.hero.flip{grid-template-columns:1fr min(70vw,calc(90svh * var(--ar)))}
+.hero.flip .main{grid-column:2}
+.hero.flip .col{grid-column:1}
+.hero h2{font:500 clamp(3rem,6.4vw,7.5rem)/.88 var(--display);letter-spacing:.005em;margin-bottom:.9rem}
+.hero .dek{font:italic 400 clamp(1.2rem,1.7vw,1.55rem)/1.3 var(--serif);margin-bottom:.6rem;max-width:30ch}
+

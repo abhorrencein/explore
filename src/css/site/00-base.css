@@ -1,0 +1,18 @@
+/* Individual Geographic — a 90s photo essay, on screen */
+
+:root{
+  --paper:#FBF8F1; --paper-2:#ECE6DA; --ink:#141414; --soft:#6E6A62; --cream:#FBF8F1;
+  --y:#FFC800; --accent:#FFC800; --theme:#141414; --on:#FFF8EC;
+  --gut:clamp(1rem,3.5vw,3.5rem); --gap:clamp(8px,1vw,14px);
+  --display:var(--font-display); --serif:var(--font-serif); --mono:var(--font-mono);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);color:var(--ink);font:400 18px/1.45 var(--serif);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--y);color:var(--ink)}
+.issue,.by,.top .right,.where,.folio,.foot,.next small,.go,.lb-top{font-family:var(--mono);font-weight:500;font-size:.68rem;letter-spacing:.17em;text-transform:uppercase}
+.tech{font:400 .66rem/1.4 var(--mono);letter-spacing:.03em;opacity:.7}
+
+.mark{display:block;color:var(--y);flex:none}
+

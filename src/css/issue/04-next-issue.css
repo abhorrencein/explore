@@ -1,0 +1,5 @@
+/* next issue + footer */
+.next{background:var(--y)}
+.next b{font:400 clamp(3.4rem,10vw,9rem)/.88 var(--display);text-transform:uppercase;letter-spacing:.005em}
+.next:hover b{font-style:normal;color:#F5228D}
+

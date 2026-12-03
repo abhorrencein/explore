@@ -1,0 +1,4 @@
+/* ===== English ⇄ हिंदी ===== */
+html:not([data-lang=hi]) .l-hi,html[data-lang=hi] .l-en{display:none !important}
+/* Devanagari partners for the house fonts: Teko under Oswald, Tiro under Cormorant, Hind under the sans and mono, Tiro under Newsreader */
+[lang=hi]{font-synthesis:none}

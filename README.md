@@ -23,8 +23,15 @@ R.'s photo journal, built as a 1990s National Geographic homage. It's a static s
 - `content/food.json`: **Foods from Around the World**, the food shelf at `/food`. Phone shots only, whatever we ate, filed by country; each photo carries `"country"`. Upload by picking "Foods from Around the World (food · phone)" in the Darkroom and filling in the dish's country.
 - `site.config.json`: name, intro, editor's note (`## Heading` segments, `[[youtube]]`-style props), embeds, gear, version history.
 - `originals/`: full-res files. They're not deployed (Vercel's 100 MB limit); the lightbox's 1:1 button loads them from raw.githubusercontent.com, so the repo must stay public.
-- Link previews (`public/og/`) are generated magazine covers. Their text is drawn from `assets-src/Anton-Regular.ttf` (SIL OFL, licence alongside) via opentype.js, so the build needs no system fonts.
-- `public/img/<slug>/`: web copies. `public/assets/`: CSS/JS. `public/admin/`: the Darkroom.
+- `i18n/ui.json` (interface + site copy) and `i18n/<slug>.json` (`{ country, photos: { <id>: {...} } }`): the Hindi, filed next to the content it translates.
+- Link previews (`public/og/`) are generated magazine covers. Their text is drawn from `assets-src/CormorantGaramond-Bold.ttf` (SIL OFL, licence alongside) via opentype.js, so the build needs no system fonts.
+- `public/img/<slug>/`: web copies. `public/admin/`: the Darkroom. `public/assets/` is generated: never edit it (see Code).
+
+## Code
+- `scripts/build.mjs` runs the page families in `scripts/build/` in order: `core` (shared helpers, Hindi `L()/U()/PT()`, page chrome, OG cards) → `volumes` → `back` → `food` → `extras` (Darkroom shelf list, lab maps) → `home` (+ 404) → `seo`, then `scripts/css.mjs`.
+- `src/css/tokens.css`: fonts and the house palette, the one place to change type or colour. `src/css/<bundle>/NN-*.css`: partials, concatenated in file-name order and minified into `public/assets/<bundle>.css` (`site` on every page, `home` on the homepage, `issue` on Volumes/food/Back Issues, `admin`). Order is the cascade: later files win.
+- `src/js/site.js`, `src/js/admin.js`: minified into `public/assets/`.
+- `npm run pan`: grade new food cuts → score Volume frames → build → QA. `npm run qa [/page/ …]`: the sweep alone (`scripts/qa.py`, needs Playwright).
 
 ## Local
 `npm install`, then `npm run dev` → http://localhost:3000 (serves originals locally too).

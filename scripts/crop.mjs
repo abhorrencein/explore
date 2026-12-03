@@ -6,8 +6,8 @@ import fs from "node:fs";
 import sharp from "sharp";
 const R = new URL("..", import.meta.url).pathname, regrade = process.argv.includes("--regrade");
 const spec = JSON.parse(fs.readFileSync(R + "scripts/crops.json", "utf8"));
-const foodF = R + "content/food.json", hiF = R + "i18n/hi.json";
-const food = JSON.parse(fs.readFileSync(foodF, "utf8")), hi = JSON.parse(fs.readFileSync(hiF, "utf8"));
+const foodF = R + "content/food.json", hiF = R + "i18n/food.json";
+const food = JSON.parse(fs.readFileSync(foodF, "utf8")), hi = JSON.parse(fs.readFileSync(hiF, "utf8")); // { country, photos: { <id>: {...} } }
 const IMG = R + "public/img/food/", ORIG = R + "originals/" + food.folder + "/";
 const rid = () => Math.random().toString(36).slice(2, 7);
 const byId = id => food.photos.find(p => p.id === id);
@@ -40,8 +40,8 @@ for (const c of spec.crops) {
   if (ex) { Object.assign(ex, meta); continue; }
   const e = { ...P, id, ...meta, ...words, crop: c.p, reviewed: true }; delete e.dup; delete e.faceless; delete e.reframed;
   food.photos.splice(food.photos.indexOf(P) + 1, 0, e); made++;
-  const ph = hi.photos["food/" + c.p] || {};
-  hi.photos["food/" + id] = c.inherit ? { ...ph } : { ...c.hi, ...(ph.location ? { location: ph.location } : {}) };
+  const ph = hi.photos[c.p] || {};
+  hi.photos[id] = c.inherit ? { ...ph } : { ...c.hi, ...(ph.location ? { location: ph.location } : {}) };
 }
 for (const [pid, o] of Object.entries(spec.parents)) { const P = byId(pid); if (o.hide) P.dup = true; if (o.face && !P.faceless) spec.reframe[pid] = o.face, (spec.faceless ||= []).push(pid); }
 const reframes = [...Object.entries(spec.reframe || {}), ...(spec.auto || []).map(id => [id, "auto"])];

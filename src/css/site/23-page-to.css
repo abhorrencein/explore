@@ -1,0 +1,4 @@
+/* page-to-page: the cover photo and title fly into place */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

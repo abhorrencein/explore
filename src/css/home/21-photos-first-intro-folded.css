@@ -1,0 +1,21 @@
+/* ===== Photos first: intro folded below the volumes ===== */
+.teaser{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4);padding:var(--s3) var(--wrap);background:var(--blk);color:var(--pap);font:500 13px/1.4 var(--f-mono);letter-spacing:.04em}
+.teaser b{color:var(--acid);font-weight:500}
+.teaser a,.mag .ur-open{color:var(--acid)}
+.teaser a{font:600 13px/1 var(--f-head);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:2px solid var(--acid);padding:7px 10px}
+.teaser a:hover{background:var(--acid);color:var(--blk)}
+.unravel{scroll-margin-top:0}
+.unravel-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);padding:var(--s5) var(--wrap);background:var(--pink);border-bottom:4px solid var(--blk)}
+.unravel-ctl button{font:400 clamp(20px,2vw,28px)/1 var(--f-hero);text-transform:uppercase;letter-spacing:.01em;background:var(--acid);color:var(--blk);border:var(--rule);box-shadow:5px 5px 0 var(--blk);padding:12px 18px;cursor:pointer}
+.unravel-ctl button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--blk)}
+.unravel-ctl .ur-all,.unravel-ctl .ur-fold{font:600 12px/1 var(--f-head);letter-spacing:.14em;background:var(--pap);padding:10px 12px;box-shadow:3px 3px 0 var(--blk)}
+.ur-n{font:500 12px/1 var(--f-mono);letter-spacing:.14em;color:var(--blk)}
+.unravel-ctl [hidden]{display:none}
+html.js .unravel [data-step]:not(.shown){display:none}
+html.js .unravel [data-later]:not(.on){display:none}
+html.js .unravel:not(.open) .what{padding-bottom:var(--s5)}
+html.js .unravel [data-step].shown{animation:ur-in .45s ease both}
+@keyframes ur-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.js .unravel [data-step].shown{animation:none}}
+html.js .unravel:not(.open) .what-body{display:none}
+.mast nav .ur-open{color:inherit}

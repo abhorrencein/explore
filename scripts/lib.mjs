@@ -1,11 +1,23 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 export const ORIG = "originals";
 
 export const cfg = JSON.parse(await fs.readFile("site.config.json", "utf8"));
-export const HI = existsSync("i18n/hi.json") ? JSON.parse(await fs.readFile("i18n/hi.json", "utf8")) : { ui: {}, site: {}, countries: {}, photos: {} };
+// Hindi lives next to the content it translates: i18n/ui.json (interface + site copy) and i18n/<slug>.json
+// ({ country, photos: { <photo id>: {...} } }). Reassembled here into the shape the build uses.
+export const readHi = () => {
+  const hi = { ui: {}, site: {}, countries: {}, photos: {} };
+  if (!existsSync("i18n")) return hi;
+  for (const f of readdirSync("i18n").filter(f => f.endsWith(".json"))) {
+    const j = JSON.parse(readFileSync(`i18n/${f}`, "utf8")), slug = f.slice(0, -5);
+    if (slug === "ui") Object.assign(hi, { ui: j.ui || {}, site: j.site || {} });
+    else { if (j.country && Object.keys(j.country).length) hi.countries[slug] = j.country; for (const [id, v] of Object.entries(j.photos || {})) hi.photos[`${slug}/${id}`] = v; }
+  }
+  return hi;
+};
+export const HI = readHi();
 
 export async function loadCountries() {
   if (!existsSync("content")) return [];

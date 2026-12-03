@@ -1,0 +1,11 @@
+/* Design tokens: the one place to change type and the house palette. Every bundle reads these. */
+:root{
+  /* type */
+  --font-display:"Cormorant Garamond","Tiro Devanagari Hindi",Georgia,serif; /* headlines: the 1997 channel-wordmark serif */
+  --font-head:"Oswald","Teko","Arial Narrow",sans-serif;                     /* kickers, labels, track titles */
+  --font-body:"Libre Franklin","Hind",Arial,sans-serif;
+  --font-serif:"Newsreader","Tiro Devanagari Hindi",Georgia,serif;          /* editorial italics */
+  --font-mono:"IBM Plex Mono","Hind",ui-monospace,monospace;
+  /* palette */
+  --c-yellow:#F4EF32; --c-blue:#164BFF; --c-pink:#F5228D; --c-verm:#F04424; --c-turq:#20C9C3; --c-lime:#A5D928; --c-black:#111111; --c-paper:#F7F3E9;
+}

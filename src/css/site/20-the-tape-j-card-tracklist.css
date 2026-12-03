@@ -1,0 +1,23 @@
+/* ===== the tape: J-card tracklist (home + Volumes) and side breaks ===== */
+.jcard{background:#F7F3E9;color:#111;border:3px solid #111;box-shadow:8px 8px 0 #111;text-align:left;
+  background-image:repeating-linear-gradient(transparent 0 29px,rgba(17,17,17,.12) 29px 30px)}
+.jc-h{display:flex;justify-content:space-between;gap:1rem;background:#111;color:#F4EF32;padding:.55rem .8rem;font:500 .68rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.jcard details>summary{display:none}
+.jc-side{padding:.7rem .8rem .5rem}
+.jc-side+.jc-side{border-top:3px dashed #111}
+.jc-side h3{font:400 1.7rem/1 var(--display);text-transform:uppercase;letter-spacing:.005em;margin-bottom:.35rem}
+.jc-side h3 em{font:italic 500 1.05rem/1 var(--serif);text-transform:none;color:#F5228D;margin-left:.35rem;letter-spacing:0}
+.jc-side ol{list-style:none;margin:0;padding:0}
+.jc-side a{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;gap:.5rem;align-items:baseline;text-decoration:none;color:inherit;padding:.28rem .3rem;border-radius:2px}
+.jc-side a>span,.jc-side a>i{font:400 .72rem/1 var(--mono);font-style:normal;opacity:.65}
+.jc-side a b{font:600 .95rem/1.15 "Oswald","Teko","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jc-side a:hover,.jc-side a:focus-visible{background:#F4EF32}
+.jc-side a:hover b{text-decoration:underline;text-decoration-thickness:2px}
+.jc-x{padding:.5rem .8rem .7rem;border-top:3px dashed #111;font:italic 400 .95rem/1.2 var(--serif);opacity:.75}
+@media (max-width:767px){
+  .jcard details>summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none;padding:.7rem .8rem;font:600 1rem/1 "Oswald","Teko",sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#F4EF32;border-bottom:3px solid #111}
+  .jcard details>summary::-webkit-details-marker{display:none}
+  .jcard details>summary::after{content:"▾"}
+  .jcard details[open]>summary::after{content:"▴"}
+}
+

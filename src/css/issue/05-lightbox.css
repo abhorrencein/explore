@@ -1,0 +1,4 @@
+/* lightbox */
+.lb-cap .t{font:600 1.5rem/1.1 var(--head);text-transform:uppercase}
+.lb-cap .c{font-family:var(--serif)}
+.lb-top{border-bottom:4px solid var(--y)}

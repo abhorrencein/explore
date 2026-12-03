@@ -1,0 +1,22 @@
+/* one photo per side instead of a list */
+.sides{display:flex;flex-direction:column;gap:var(--s4)}
+.side-t{position:relative;display:block;border:var(--rule);box-shadow:8px 8px 0 var(--blk);text-decoration:none;transition:transform .15s,box-shadow .15s;overflow:hidden}
+.side-t:nth-child(1){transform:rotate(1.2deg)}.side-t:nth-child(2){transform:rotate(-1deg)}
+.side-t:hover{transform:translate(-3px,-3px) rotate(0);box-shadow:11px 11px 0 var(--blk)}
+.side-t .hph{aspect-ratio:4/3 !important}
+.st-l{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);padding:var(--s2) var(--s3);background:var(--acid);border-top:var(--rule);color:var(--blk)}
+.side-t.s-b .st-l{background:var(--pink)}
+.st-l b{font:400 clamp(24px,2.2vw,34px)/1 var(--f-hero);text-transform:uppercase}
+.st-l b em{font:italic 500 .6em/1 var(--f-ed);text-transform:none;margin-left:.3em}
+.st-l small{font:600 13px/1 var(--f-head);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+@media (max-width:1199px){.sides{flex-direction:row}.side-t{flex:1}}
+@media (max-width:767px){.st-l{flex-direction:column;gap:2px}.st-l b{font-size:22px}}
+.mapsec{padding:var(--s8) var(--wrap);background:var(--lime);border-bottom:4px solid var(--blk)}
+.map-s{font:italic 400 clamp(17px,1.4vw,21px)/1.35 var(--f-ed);max-width:60ch;margin:var(--s3) 0 var(--s5)}
+.mapsec .mp{border:var(--rule);box-shadow:12px 12px 0 var(--blk);max-width:1300px}
+@media (max-width:767px){.mapsec .mp{box-shadow:6px 6px 0 var(--blk)}}
+.food-tease{display:flex;flex-wrap:wrap;align-items:stretch;gap:var(--s4);padding:var(--s6) var(--wrap);background:var(--verm);border-bottom:4px solid var(--blk)}
+.food-tease>a{flex:1 1 320px;display:flex;flex-direction:column;gap:var(--s2);text-decoration:none;background:var(--pap);border:var(--rule);box-shadow:8px 8px 0 var(--blk);padding:var(--s4) var(--s5);transition:transform .15s}
+.food-tease>a:hover{transform:translate(-3px,-3px)}
+.food-tease b{font:400 clamp(40px,5vw,72px)/.9 var(--f-hero);text-transform:uppercase}
+.food-tease .hph{flex:0 1 180px;aspect-ratio:1 !important;border:var(--rule)}

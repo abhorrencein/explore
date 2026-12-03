@@ -1,0 +1,5 @@
+/* top bar = the homepage masthead strip */
+.top{background:var(--y);border-bottom:3px solid #111}
+.top .brand{font:400 clamp(1.1rem,1.6vw,1.45rem)/1 var(--display);letter-spacing:0}
+.top .right{font-size:.68rem}
+

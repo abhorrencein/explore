@@ -1,0 +1,12 @@
+/* ——— small screens ——— */
+@media (max-width:860px){
+  .cover,.hero,.hero.flip{display:block}
+  .cv-main .ph{border-left-width:10px}
+  .hero .col{padding:1.4rem var(--gut) 2.6rem;text-align:left;align-items:flex-start}
+  .set{flex-wrap:wrap}
+  .top .right{display:none}
+  .top .brand span{font-size:.8rem;letter-spacing:.12em}
+  .masthead .mark{height:4.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+

@@ -1,0 +1,12 @@
+/* ——— issues ——— */
+.issues{padding:var(--s8) var(--m);background:var(--verm);border-bottom:4px solid var(--blk)}
+.iss{grid-column:span 5;display:block;text-decoration:none;background:var(--pap);border:var(--rule);box-shadow:10px 10px 0 var(--blk);padding:var(--s3) var(--s3) var(--s4);position:relative}
+.iss:nth-child(2n){grid-column:span 4;transform:rotate(1.5deg);margin-top:var(--s7)}
+.iss .hph{aspect-ratio:4/3;border:2px solid var(--blk)}
+.iss .no{position:absolute;top:-16px;left:-12px;background:var(--acid);border:var(--rule);font:400 24px/1 var(--f-hero);padding:var(--s1) var(--s3);transform:rotate(-5deg)}
+.iss b{display:block;font:400 clamp(44px,4.6vw,80px)/.9 var(--f-hero);text-transform:uppercase;margin-top:var(--s3)}
+.iss small{font:500 11px/1.5 var(--f-mono);text-transform:uppercase;letter-spacing:.1em}
+.iss:hover b{color:var(--pink)}
+.iss.next{box-shadow:none;background:var(--lime);border-style:dashed;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+.iss.next b{font-size:clamp(34px,3.2vw,52px)}
+

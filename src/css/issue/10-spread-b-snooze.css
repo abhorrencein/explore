@@ -1,0 +1,9 @@
+/* B — Snooze: panel first, hot pink with a halftone patch, yellow headline */
+.tile.feature.f-b{grid-template-columns:minmax(0,1fr) var(--pw)}
+.f-b figcaption{order:-1;background:#F5228D;border-left:0;border-right:3px solid #111}
+.f-b figcaption::before{content:"";position:absolute;right:0;top:0;width:58%;height:46%;
+  background:radial-gradient(rgba(17,17,17,.38) 1.6px,transparent 2.1px) 0 0/9px 9px;pointer-events:none}
+.f-b h3{color:#F4EF32;text-shadow:4px 4px 0 #111;position:relative}
+.f-b .folio{color:#111}
+.f-b .fstrip{background:#F4EF32}
+

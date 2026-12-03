@@ -1,0 +1,6 @@
+/* A — Field Report (The Toyota Rebels): photo left, vermilion panel, stamp across the seam */
+.f-a figcaption{background:#F04424}
+.f-a .fstamp{position:absolute;top:clamp(56px,6vw,84px);left:-30px;background:#F4EF32;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111;
+  font:400 22px/.9 var(--display);text-transform:uppercase;padding:8px 10px;transform:rotate(-7deg);z-index:2}
+.f-a .fstrip{background:#F7F3E9}
+

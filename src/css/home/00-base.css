@@ -1,0 +1,16 @@
+/* Individual Geographic — homepage: a 1994 maximalist travel-magazine cover, on the web */
+:root{
+  --blue:var(--c-blue); --pink:var(--c-pink); --verm:var(--c-verm); --acid:var(--c-yellow); --turq:var(--c-turq); --lime:var(--c-lime); --blk:var(--c-black); --pap:var(--c-paper);
+  --f-hero:var(--font-display); --f-head:var(--font-head); --f-body:var(--font-body);
+  --f-ed:var(--font-serif); --f-mono:var(--font-mono);
+  --m:32px; --g:24px; --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --rule:3px solid var(--blk);
+  --speck:radial-gradient(var(--blk) 1.1px,transparent 1.7px) 0 0/15px 15px,radial-gradient(var(--blk) .8px,transparent 1.3px) 7px 9px/19px 19px;
+  --tone:radial-gradient(rgba(0,0,0,.16) 1px,transparent 1.4px) 0 0/6px 6px;
+}
+body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body)}
+.mag main{display:block}
+.mag a{color:inherit}
+.hph{aspect-ratio:var(--ar);width:100%;overflow:hidden;background:#222}
+.hph img{width:100%;height:100%;object-fit:cover;display:block}
+

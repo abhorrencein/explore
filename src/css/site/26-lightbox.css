@@ -1,0 +1,5 @@
+/* lightbox: a blurred placeholder fills the frame while the photo loads */
+.lb-blur{position:absolute;inset:0 1.2rem;background:var(--lq) center/contain no-repeat;filter:blur(22px);opacity:0;transition:opacity .2s;pointer-events:none}
+.lb-stage.wait .lb-blur{opacity:1}
+.lb-stage img{transition:opacity .25s}
+.lb-stage.wait img{opacity:0}

@@ -1,0 +1,9 @@
+/* essay captions */
+.tile h3{font:600 clamp(1.05rem,1.45vw,1.55rem)/1.05 var(--head);text-transform:uppercase;letter-spacing:.01em}
+.tile.sideways h3,.tile.hero:not(.sideways) h3{font:400 clamp(2.2rem,4.4vw,5rem)/.9 var(--display);text-transform:uppercase;letter-spacing:.005em}
+.tile.sideways h3{text-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.tile .sub{font:italic 400 clamp(.95rem,1.1vw,1.1rem)/1.3 var(--serif)}
+.tile.sideways .sub{font-size:clamp(1.15rem,1.6vw,1.5rem)}
+.tile .where{font-size:.62rem}
+.tile{scroll-margin-top:64px}
+

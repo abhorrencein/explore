@@ -1,0 +1,4 @@
+/* v1.0 QA */
+@media (max-width:1199px){.burst{margin-right:0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+

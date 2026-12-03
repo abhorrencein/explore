@@ -1,0 +1,5 @@
+/* phone frames are flagged */
+.dev{display:inline-block;background:#F4EF32;color:#111;border:1.5px solid #111;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 5px;align-self:center}
+.cover .issue .era{display:inline-block;margin-left:.5rem;background:#111;color:#F7F3E9;padding:2px 6px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;vertical-align:middle}
+.tile .where{white-space:normal;overflow-wrap:anywhere;min-width:0}.tile .meta{min-width:0}
+

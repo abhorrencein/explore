@@ -1,0 +1,5 @@
+/* v1.0 QA: long country names scale to the side column instead of pushing the page wider */
+.cover{grid-template-columns:min(72vw,calc((100svh - 3.4rem) * var(--car,1))) minmax(0,1fr)}
+.cv-side{container-type:inline-size;min-width:0}
+.cname{font-size:clamp(1.8rem,calc(118cqi / var(--n,6)),7rem)}
+

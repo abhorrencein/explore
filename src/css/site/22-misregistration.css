@@ -1,0 +1,5 @@
+/* misregistration: on hover the colour plates slip a couple of pixels, like a cheap 90s print run */
+.cov-photo .hph,.essay .tile .ph{transition:filter .18s}
+@media (hover:hover){
+  .cov-photo:hover .hph,.essay .tile:hover .ph{filter:drop-shadow(4px 0 0 rgba(245,34,141,.75)) drop-shadow(-4px 1px 0 rgba(32,201,195,.75))}
+}

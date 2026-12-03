@@ -1,0 +1,2 @@
+Cormorant Garamond Bold (assets-src/CormorantGaramond-Bold.ttf) by Christian Thalmann (Catharsis Fonts), SIL Open Font License 1.1: https://openfontlicense.org
+Used only at build time to draw the link-preview (OG) card text as vector paths.

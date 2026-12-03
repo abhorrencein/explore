@@ -1,0 +1,5 @@
+/* Field Report stamp: beat the generic "figcaption > *" rule so it sits on the seam on desktop and gets its own line on phones */
+.tile.feature.f-a figcaption .fstamp{position:absolute}
+@media (max-width:767px){.tile.feature.f-a figcaption .fstamp{position:static;left:auto;top:auto;margin:-4px 0 2px}}
+.s-c{background:#20C9C3;color:#111}
+.s-c .flip{font:600 clamp(.8rem,1.3vw,1.05rem)/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:#111;color:#20C9C3;padding:.45rem .8rem}

@@ -1,0 +1,7 @@
+/* ——— top bar ——— */
+.top,.mini{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.65rem var(--gut);background:var(--y);color:var(--ink);border-bottom:2px solid var(--ink)}
+.top .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:500 .95rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase}
+.top .mark{height:1.5rem;width:auto;color:var(--ink)}
+.mini .brand{font:500 1.1rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+

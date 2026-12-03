@@ -1,0 +1,10 @@
+/* a hero gets the whole screen: photo at full height, title in the leftover colour */
+.erow.solo-hero .tile{background:transparent}
+.tile.sideways{display:grid !important;grid-template-columns:var(--pw) 1fr}
+.tile.sideways.flip{grid-template-columns:1fr var(--pw)}
+.tile.sideways.flip figcaption{order:-1;text-align:right;align-items:flex-end}
+.tile.sideways figcaption{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.5rem,3vw,3rem);min-height:0}
+.tile.sideways h3{font-size:clamp(2.8rem,5.6vw,7rem);line-height:.9;letter-spacing:-.03em;margin-bottom:.6rem}
+.tile.sideways .sub{font-size:clamp(1.15rem,1.6vw,1.5rem);max-width:28ch}
+.tile.hero:not(.sideways) h3{font-size:clamp(1.8rem,3.4vw,3.6rem)}
+.tile.hero:not(.sideways) figcaption{padding:.9rem var(--gut) 1.1rem}

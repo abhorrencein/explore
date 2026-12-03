@@ -1,0 +1,15 @@
+/* ——— mobile: 4 columns, recomposed ——— */
+@media (max-width:767px){
+  :root{--m:16px;--g:12px}
+  .mast{flex-direction:column;gap:var(--s3)}
+  .mast nav{margin-top:0;align-self:stretch;justify-content:space-between}
+  .cov{padding-top:var(--s6)}
+  .cov-art,.cov-tape{grid-column:1/-1}.cov-tape{margin-top:var(--s6)}
+  .cov-photo{box-shadow:7px 7px 0 var(--blk)}
+  .cov-title{font-size:clamp(44px,13vw,80px);top:30px;left:8px;-webkit-text-stroke:1.5px var(--blk);text-shadow:4px 4px 0 var(--acid),6px 6px 0 var(--blk)}
+  .tag-issue{font-size:22px;top:-18px;left:-6px}
+  .cov-deck{margin-left:0}
+  .mag .about{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .iss,.iss:nth-child(2n){grid-column:1/-1;transform:none;margin-top:var(--s4)}
+}
+

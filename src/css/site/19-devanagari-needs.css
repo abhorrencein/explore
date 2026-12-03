@@ -1,0 +1,6 @@
+/* Devanagari needs room: no tracking (it breaks conjuncts), a little more leading */
+[lang=hi]{letter-spacing:0 !important;text-transform:none}
+html[data-lang=hi] .cov-deck span,html[data-lang=hi] .sub,html[data-lang=hi] .dek{line-height:1.55}
+html[data-lang=hi] h1 [lang=hi],html[data-lang=hi] h2 [lang=hi],html[data-lang=hi] h3 [lang=hi]{line-height:1.12}
+.lang-t .l-en{font-family:"Hind",sans-serif}
+

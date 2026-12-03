@@ -1,0 +1,24 @@
+/* ——— the cover: one photo + its tape. Everything with a shadow is a link; labels are flat. ——— */
+.cov{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:start;
+  padding:var(--s7) var(--m) var(--s7);background:var(--turq);background-image:var(--speck);border-bottom:4px solid var(--blk)}
+.cov.way1{background-color:var(--blue)}
+.cov-art{grid-column:1/9;position:relative}
+.cov-photo{display:block;border:4px solid var(--blk);box-shadow:12px 12px 0 var(--blk);position:relative;transition:transform .15s,box-shadow .15s}
+.cov-photo:hover{transform:translate(-3px,-3px);box-shadow:15px 15px 0 var(--blk)}
+.cov-photo .hph{aspect-ratio:var(--ar)}
+.tag-issue{position:absolute;z-index:4;top:-26px;left:-14px;transform:rotate(-4deg);
+  background:var(--verm);color:var(--blk);border:var(--rule);padding:var(--s2) var(--s4);font:400 clamp(26px,2.6vw,40px)/1 var(--f-hero);text-transform:uppercase;letter-spacing:.005em}
+.cov-title{position:absolute;z-index:3;top:clamp(28px,4vw,56px);left:clamp(16px,3vw,48px);right:0;transform:rotate(-3deg);transform-origin:left;
+  font:400 clamp(72px,10vw,170px)/.85 var(--f-hero);text-transform:uppercase;letter-spacing:.005em;color:var(--pink);
+  -webkit-text-stroke:2px var(--blk);text-shadow:7px 7px 0 var(--acid),9px 9px 0 var(--blk);pointer-events:none}
+.cov-title a{text-decoration:none;pointer-events:auto}
+.cov-title a:hover{color:var(--acid);text-shadow:7px 7px 0 var(--pink),9px 9px 0 var(--blk)}
+.cov-deck{margin:var(--s5) 0 0 var(--s4)}
+.cov-deck span{display:inline-block;background:var(--pap);border:2px solid var(--blk);padding:var(--s2) var(--s4);transform:rotate(-1deg);
+  font:600 clamp(15px,1.35vw,20px)/1.15 var(--f-head);text-transform:uppercase;letter-spacing:.02em}
+.cov-tape{grid-column:9/13;display:flex;flex-direction:column;gap:var(--s4)}
+.cov .jcard{transform:rotate(1deg)}
+.mag .play{display:block;text-align:center;text-decoration:none;background:var(--blk);color:var(--acid);border:var(--rule);box-shadow:6px 6px 0 var(--pink);
+  font:400 clamp(26px,2.4vw,38px)/1 var(--f-hero);text-transform:uppercase;padding:var(--s4);transition:transform .15s}
+.mag .play:hover{background:var(--pink);color:var(--blk);box-shadow:6px 6px 0 var(--blk);transform:translate(-2px,-2px)}
+

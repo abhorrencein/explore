@@ -1,0 +1,10 @@
+/* Issue pages in the homepage's 1994 type system: Cormorant Garamond / Oswald / Newsreader / IBM Plex Mono / Libre Franklin */
+:root{
+  --y:var(--c-yellow); --accent:var(--c-yellow); --on:#FFF8EC;
+  --display:var(--font-display); --serif:var(--font-serif); --mono:var(--font-mono);
+  --head:var(--font-head); --body:var(--font-body);
+}
+html{font-family:var(--body)}
+.issue,.by,.top .right,.where,.folio,.foot,.next small,.go,.lb-top{font-family:var(--mono);font-weight:500;letter-spacing:.1em}
+.tech{font-family:var(--mono);letter-spacing:.02em}
+

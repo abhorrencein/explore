@@ -1,0 +1,6 @@
+/* intro first, then the issues in order */
+.mag .about .side{grid-column:9/13}
+.mag .bio{grid-column:1/9}
+.issues.next-up{padding:var(--s7) var(--m);background:var(--verm)}
+.issues.next-up .iss{max-width:520px;transform:rotate(-1deg)}
+@media (max-width:1199px){.mag .about .side{grid-column:1/-1;flex-direction:column}}

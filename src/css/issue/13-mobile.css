@@ -1,0 +1,20 @@
+/* mobile: photo first, panel underneath, nothing over the photo */
+@media (max-width:767px){
+  .tile.feature,.tile.feature.f-b{display:block !important}
+  .tile.feature .fph{height:var(--ph)}
+  .tile.feature figcaption{border-left:0;border-right:0;border-top:3px solid #111;padding:20px 16px 24px;gap:12px}
+  .f-b figcaption{order:0}
+  .tile.feature h3{font-size:clamp(32px,10vw,42px)}
+  .f-a .fstamp{position:static;align-self:flex-start;transform:rotate(-3deg);font-size:18px}
+  .tile.feature .folio{top:20px;right:16px;left:auto}
+  .fstrip{align-self:stretch}
+  .crop{width:16px;height:16px}
+}
+.ftab{margin-bottom:auto}
+.tile.feature figcaption > *{position:relative;z-index:1}
+.f-a .fstamp{position:absolute}
+.tile.feature .folio{position:absolute}
+@media (max-width:767px){.f-a .fstamp{position:static}.f-c .reg{display:none}.f-b figcaption::before{width:50%;height:38%}}
+/* long words in narrow sideways-hero panels shrink instead of clipping */
+.tile.sideways figcaption{container-type:inline-size}
+.tile.sideways h3{font-size:min(clamp(2.6rem,5.4vw,6.4rem),21cqi);overflow-wrap:break-word}

@@ -1,0 +1,5 @@
+/* ——— the half-cut frame ——— */
+.frame{position:relative;padding:clamp(10px,1.2vw,16px) 0 clamp(10px,1.2vw,16px) clamp(10px,1.2vw,16px)}
+.frame::before{content:"";position:absolute;inset:0 auto 0 0;width:58%;border:clamp(8px,1vw,14px) solid var(--y);border-right:0;pointer-events:none}
+.frame .ph{position:relative;z-index:1}
+

@@ -1,0 +1,14 @@
+/* ——— masthead ——— */
+.mast{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--g);padding:var(--s5) var(--m) 0;background:var(--turq);background-image:var(--speck)}
+.logo{display:flex;align-items:center;gap:var(--s4);text-decoration:none;background:var(--acid);padding:var(--s3) var(--s6) var(--s4) var(--s4);
+  border:var(--rule);box-shadow:6px 6px 0 var(--blk);transform:rotate(-1.2deg);
+  clip-path:polygon(0 0,100% 0,99% 22%,100% 46%,98.6% 70%,100% 100%,0 100%,1% 64%,0 30%)}
+.logo .mark{height:clamp(40px,4.4vw,64px);width:auto;color:var(--blk)}
+.logo b{display:block;font:400 clamp(30px,4.2vw,64px)/.9 var(--f-hero);text-transform:uppercase;letter-spacing:.005em}
+.logo small{display:block;font:500 clamp(10px,.8vw,12px)/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin-top:var(--s1)}
+.mast nav{display:flex;align-items:center;gap:var(--s3);background:var(--pap);border:var(--rule);padding:var(--s3) var(--s5);margin-top:var(--s3);
+  font:600 clamp(14px,1.1vw,16px)/1.1 var(--f-head);text-transform:uppercase;letter-spacing:.04em}
+.mast nav a{text-decoration:none}
+.mast nav a:hover{background:var(--acid)}
+.mast nav i{font-style:normal;opacity:.5}
+

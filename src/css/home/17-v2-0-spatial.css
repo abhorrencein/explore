@@ -1,0 +1,4 @@
+/* V2.0 spatial system: 12/8/4 grid, 32/24/16 margins, content capped at 1440px (colour bands stay full-bleed) */
+:root{--wrap:max(var(--m),calc((100% - 1440px) / 2))}
+.mag .what,.mag .about,.mag .cov,.mag .places,.mag .next-up,.mast{padding-left:var(--wrap);padding-right:var(--wrap)}
+

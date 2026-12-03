@@ -1,0 +1,13 @@
+/* progress */
+.prog{margin-top:1.4rem;border:3px solid var(--ink);background:var(--paper);padding:1rem 1.2rem;box-shadow:6px 6px 0 var(--ink)}
+.prog-top{display:flex;justify-content:space-between;gap:1rem;font:500 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.prog-top b{font-weight:500}
+.prog-bar{height:16px;border:2px solid var(--ink);margin:.7rem 0;background:#fff;overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#F4EF32 0 10px,#F5228D 10px 20px);transition:width .4s}
+.prog.ok .prog-bar i{background:#A5D928}.prog.err .prog-bar i{background:#C8102E}
+.prog-steps{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;padding:0;margin:0;font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+.prog-steps li.done{opacity:1}.prog-steps li.done::before{content:"✓ "}
+.prog-steps li.now{opacity:1;font-weight:700}.prog-steps li.now::before{content:"▸ "}
+.prog-steps{opacity:1}.prog-steps li{opacity:.45}
+#again{margin-top:1rem}
+.log-k{margin-top:1.4rem}

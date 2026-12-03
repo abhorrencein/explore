@@ -1,0 +1,13 @@
+/* ---- food v4: the table. Gingham cloth, neon sign, candy-framed snapshots ---- */
+.foodpage.table{background:#F7F3E9}
+.fr-sign{position:relative;background:#120d18 radial-gradient(ellipse at 50% 40%,#2a1838 0,#120d18 70%);padding:clamp(1.6rem,4vw,3rem) var(--gut,1.4rem) clamp(1.2rem,3vw,2rem);text-align:center;border-bottom:8px solid #111;overflow:hidden}
+.fr-sign::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);pointer-events:none}
+.neon{display:grid;justify-items:center;gap:.2rem}
+.neon .n1{font:400 clamp(4rem,14vw,10rem)/.95 "Monoton",var(--display);text-transform:uppercase;color:#ffe6f4;letter-spacing:.06em;text-shadow:0 0 4px #fff,0 0 12px #FF3EA5,0 0 28px #FF3EA5,0 0 60px #FF3EA5;animation:buzz 6s infinite}
+.neon .n2{font:400 clamp(2rem,5.5vw,4.2rem)/1 "Neonderthaw","Tiro Devanagari Hindi",cursive;color:#e6fdff;text-shadow:0 0 4px #fff,0 0 12px #00C2FF,0 0 30px #00C2FF;margin-top:-.3em;transform:rotate(-3deg)}
+.neon .n3{display:inline-flex;align-items:center;gap:.55rem;margin-top:.6rem;font:400 clamp(.9rem,1.6vw,1.2rem)/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:#fff8c4;text-shadow:0 0 6px #FFD400,0 0 16px #FFD400;border:2px solid #fff8c4;box-shadow:0 0 10px #FFD400,inset 0 0 10px #FFD400;padding:.45rem .8rem;border-radius:4px}
+.neon .n3 i{width:.6rem;height:.6rem;border-radius:50%;background:#7CFF6B;box-shadow:0 0 8px #7CFF6B;animation:blink 1.4s steps(2) infinite}
+@keyframes buzz{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35;text-shadow:none}}
+@keyframes blink{50%{opacity:.15}}
+.fr-sign .fr-about{margin:1.2rem auto 0;text-align:left;color:#111}
+.fr-sign .fr-about summary{background:#FFD400;color:#111}

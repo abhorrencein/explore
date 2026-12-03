@@ -1,0 +1,7 @@
+/* registration / crop marks on the photo corners */
+.crop{position:absolute;width:22px;height:22px;pointer-events:none;border:0 solid rgba(255,255,255,.85)}
+.crop.tl{top:10px;left:10px;border-top-width:2px;border-left-width:2px}
+.crop.tr{top:10px;right:10px;border-top-width:2px;border-right-width:2px}
+.crop.bl{bottom:10px;left:10px;border-bottom-width:2px;border-left-width:2px}
+.crop.br{bottom:10px;right:10px;border-bottom-width:2px;border-right-width:2px}
+

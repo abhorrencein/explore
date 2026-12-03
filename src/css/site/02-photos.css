@@ -1,0 +1,7 @@
+/* ——— photos ——— */
+.ph{position:relative;aspect-ratio:var(--ar);width:100%;background:var(--lq) center/cover no-repeat var(--paper-2);cursor:zoom-in;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.js .ph img{opacity:0;transition:opacity .6s ease}
+.js .ph img.in{opacity:1}
+figure{min-width:0}
+

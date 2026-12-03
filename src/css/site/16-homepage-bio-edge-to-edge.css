@@ -1,0 +1,20 @@
+/* ——— homepage: bio + edge-to-edge issue cards ——— */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:1rem clamp(1.5rem,4vw,4rem);
+  padding:clamp(2rem,5vw,4.5rem) var(--gut);background:var(--paper);color:var(--ink);border-bottom:10px solid var(--y)}
+.about .issue{opacity:.7;padding-top:.6rem}
+.bio{font:400 clamp(1.15rem,1.6vw,1.45rem)/1.5 var(--serif);columns:2 22rem;column-gap:2.5rem}
+.bio p{margin-bottom:.9em;break-inside:avoid-column}
+.bio p:first-child{font-size:1.18em;line-height:1.4}
+.bio a{text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:3px}
+.links{display:flex;flex-direction:column;gap:.5rem;font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;padding-top:.6rem}
+.links a{text-decoration:none;border-bottom:3px solid var(--y);align-self:flex-start;padding-bottom:.15rem}
+.contents{padding:0}
+@media (max-width:860px){
+  .about{grid-template-columns:1fr}
+}
+
+.cv-side .sound{margin:0 0 1.2rem;max-width:30rem}
+.cv-side .sound-lbl{font:500 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:.4rem}
+.cv-side .sound iframe{display:block;border-radius:12px}
+.foot{flex-wrap:wrap}.foot .ver{color:#F4EF32;font-weight:700}
+

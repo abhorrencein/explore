@@ -1,0 +1,8 @@
+/* Back Issues — the phone-era archive: one contained, plain block */
+.shelf{grid-column:5/-1;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s4);align-content:start}
+.shelf a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--blk)}
+.shelf b{font:600 18px/1.05 var(--f-head);text-transform:uppercase}
+.shelf small{font:400 11px/1.35 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+@media (max-width:1199px){.shelf{grid-column:1/-1}}
+@media (max-width:767px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}}
+

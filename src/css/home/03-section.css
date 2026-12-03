@@ -1,0 +1,4 @@
+/* ——— section heading ——— */
+.sec{font:400 clamp(64px,9vw,144px)/.85 var(--f-hero);text-transform:uppercase;letter-spacing:.005em}
+.sec span{color:var(--pink)}
+

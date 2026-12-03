@@ -1,0 +1,24 @@
+/* "It took all this": the making-of tally */
+.mag .tally{grid-column:1/-1;margin-top:var(--s6);background:var(--acid);color:var(--blk);border:var(--rule);box-shadow:8px 8px 0 var(--blk);padding:var(--s5) var(--s6) var(--s4)}
+.tally .tk{font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase}
+.tally h3{font:400 clamp(40px,5vw,76px)/.9 var(--f-hero);text-transform:uppercase;margin:var(--s2) 0 var(--s4);border-bottom:3px solid var(--blk);padding-bottom:var(--s3)}
+.tally ul{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:0}
+.tally li{display:flex;flex-direction:column;gap:4px;padding:var(--s3) var(--s3) var(--s4);border-right:2px solid var(--blk);border-bottom:2px solid var(--blk)}
+.tally li:nth-child(5n){border-right:0}
+.tally li b{font:400 clamp(36px,3.6vw,58px)/.95 var(--f-hero);color:var(--pink);-webkit-text-stroke:1px var(--blk)}
+.tally li span{font:600 14px/1.15 var(--f-head);text-transform:uppercase;letter-spacing:.03em}
+.mag .tally li small{font:italic 400 15px/1.3 var(--f-ed);text-transform:none;letter-spacing:0}
+.tally .tu{margin-top:var(--s3);font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:1199px){.tally ul{grid-template-columns:repeat(2,minmax(0,1fr))}.tally li:nth-child(5n){border-right:2px solid var(--blk)}.tally li:nth-child(2n){border-right:0}}
+@media (max-width:767px){.mag .tally{padding:var(--s4)}.tally li b{font-size:40px}}
+.tally .fuel{margin-top:var(--s5);background:var(--blk);color:var(--pap);border:3px solid var(--blk);padding:var(--s4)}
+.tally .fuel .tk{color:var(--acid)}
+.tally .fuel ul{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--s3)}
+.tally .fuel li{border-color:rgba(247,243,233,.35)}
+.tally .fuel li:nth-child(3n){border-right:0}
+.tally .fuel li b{color:var(--acid);-webkit-text-stroke:0}
+.mag .tally .fuel li small{color:var(--pap)}
+.tally .fn{margin-top:var(--s3);font:400 12px/1.5 var(--f-mono);color:rgba(247,243,233,.8);max-width:110ch}
+.tally .fn a{color:var(--acid)}
+@media (max-width:767px){.tally .fuel ul{grid-template-columns:1fr}.tally .fuel li{border-right:0 !important}}
+.mag .tally li small span{font:inherit;text-transform:none;letter-spacing:0}

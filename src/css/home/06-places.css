@@ -1,0 +1,11 @@
+/* ——— places ——— */
+.places{padding:var(--s8) var(--m) var(--s9);background:var(--pap);background-image:var(--tone)}
+.places ul{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s3) var(--s3);margin-top:var(--s6)}
+.places li a{display:inline-flex;align-items:baseline;gap:var(--s2);text-decoration:none;background:var(--c);border:var(--rule);box-shadow:4px 4px 0 var(--blk);
+  padding:var(--s2) var(--s4);font:600 clamp(16px,1.5vw,22px)/1.1 var(--f-head);text-transform:uppercase;color:var(--blk)}
+.places li:nth-child(odd) a{transform:rotate(-1.2deg)}
+.places li:nth-child(even) a{transform:rotate(1deg)}
+.places li a small{font:500 10px/1 var(--f-mono);letter-spacing:.08em;opacity:.8}
+.places li a:hover{transform:rotate(0) translate(-2px,-2px);box-shadow:6px 6px 0 var(--blk)}
+.mag .foot{background:var(--blk);color:var(--pap);font-family:var(--f-mono)}
+

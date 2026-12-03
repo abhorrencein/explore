@@ -1,0 +1,11 @@
+/* ——— EDGE TO EDGE: photos run to the screen edge, colour blocks butt straight into them ——— */
+:root{--rule:10px}
+.spread{position:relative}
+.spread,.cover{border-top:var(--rule) solid var(--y)}
+.where{font-size:.6rem;opacity:.85;white-space:nowrap}
+.cap{font:400 .95rem/1.38 var(--serif)}
+.cap + .tech{margin-top:.25rem}
+.folio{position:absolute;bottom:.9rem;opacity:.6;z-index:3}
+.folio.l{left:var(--gut)} .folio.r{right:var(--gut)}
+.ph{box-shadow:none}
+

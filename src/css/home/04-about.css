@@ -1,0 +1,13 @@
+/* ——— about ——— */
+.mag .about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:var(--s5);padding:var(--s8) var(--m);
+  background:var(--blue);color:var(--pap);border-bottom:4px solid var(--blk)}
+.mag .about .sec{grid-column:1/-1;color:var(--pap)}
+.mag .about .sec span{color:var(--acid)}
+.mag .bio{grid-column:1/9;columns:2 300px;column-gap:var(--s6);font:400 17px/1.6 var(--f-body)}
+.mag .bio p{margin-bottom:var(--s4);break-inside:avoid}
+.mag .bio p:first-child{font:italic 400 clamp(22px,2vw,26px)/1.25 var(--f-ed);column-span:all;max-width:36ch;font-size:clamp(22px,2vw,26px)}
+.mag .bio a{text-decoration-color:var(--acid);text-decoration-thickness:3px}
+.mag .about .side{grid-column:10/13;display:flex;flex-direction:column;gap:var(--s4)}
+.mag .links{display:flex;flex-direction:column;gap:var(--s2);font:600 15px/1.1 var(--f-head);text-transform:uppercase;letter-spacing:.04em;padding:0}
+.mag .links a{text-decoration:none;background:var(--acid);color:var(--blk);padding:var(--s2) var(--s3);border:2px solid var(--blk);align-self:flex-start}
+

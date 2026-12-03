@@ -1,0 +1,7 @@
+/* the wall: shuffled, tight, all food */
+.fr-wall{columns:5 200px;column-gap:3px;padding:3px}
+.fr-d{margin-bottom:3px}
+.fr-d:nth-child(5n+2) figcaption b{font-size:clamp(1.2rem,1.8vw,1.6rem)}
+@media (max-width:767px){.fr-wall{columns:2;column-gap:3px;padding:3px}.fr-d{margin-bottom:3px}}
+.fr-about{grid-column:2;grid-row:2;justify-self:end}
+.fr-about[open]{grid-column:1/-1;justify-self:stretch}

@@ -1,0 +1,5 @@
+/* tablet: 5/8 photo + 3/8 panel */
+@media (min-width:768px) and (max-width:1199px){
+  .tile.feature h3{font-size:clamp(36px,4.4vw,48px)}
+  .f-a .fstamp{font-size:18px;left:-22px}
+}

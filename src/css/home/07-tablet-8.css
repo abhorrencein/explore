@@ -1,0 +1,9 @@
+/* ——— tablet: 8 columns ——— */
+@media (max-width:1199px){
+  :root{--m:24px;--g:20px}
+  .cov-art{grid-column:1/-1}.cov-tape{grid-column:2/-2;margin-top:var(--s7)}
+  .mag .about{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .mag .bio{grid-column:1/-1}
+  .mag .about .side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:var(--s6)}
+  .iss,.iss:nth-child(2n){grid-column:span 4}
+}

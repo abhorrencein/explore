@@ -1,0 +1,3 @@
+/* pair / trio: frames touch, separated only by colour rules; caption cells in alternating colours */
+.set{display:flex;gap:var(--rule);width:100%;margin:0;background:var(--y);align-items:stretch}
+

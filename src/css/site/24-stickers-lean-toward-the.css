@@ -1,0 +1,11 @@
+/* stickers lean toward the cursor (set by site.js) */
+.tag-issue,.cov-deck span,.logo,.side-h .flip,.jc-h{translate:var(--dx,0) var(--dy,0);transition:translate .25s ease-out}
+/* scroll-driven type: headlines punch in as they arrive; the J-card slides out of its case */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .cov-title,.side-h b,.what-h,.sec,.next b{animation:punch linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .cov .jcard{animation:tape-in linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  .reel{animation:spin linear both;animation-timeline:scroll(root)}
+}}
+@keyframes punch{from{scale:.72;translate:-24px 40px;opacity:.2}to{scale:1;translate:0 0;opacity:1}}
+@keyframes tape-in{from{translate:70px 0;rotate:7deg;opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
+@keyframes spin{to{rotate:2160deg}}

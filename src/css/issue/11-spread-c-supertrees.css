@@ -1,0 +1,8 @@
+/* C — Supertrees: turquoise panel, acid block bleeding into the seam, black settings strip */
+.f-c figcaption{background:#20C9C3}
+.f-c figcaption::before{content:"";position:absolute;left:-3px;top:0;width:34%;height:16px;background:#F4EF32;border-bottom:3px solid #111}
+.f-c .reg{position:absolute;bottom:clamp(14px,1.6vw,22px);right:clamp(14px,1.6vw,22px);font:400 22px/1 var(--mono);opacity:.75}
+.f-c .fstrip{background:#111;color:#F7F3E9;border-color:#111}
+.f-c .fstrip span{border-color:#F7F3E9}
+.f-c .ftab{background:#F7F3E9}
+

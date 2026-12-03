@@ -1,0 +1,7 @@
+/* 404 */
+.lost{min-height:100vh;background:var(--turq);background-image:var(--speck)}
+.lost-main{padding:var(--s8) var(--m);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)}
+.lost .tag-issue{margin:0;position:static}
+.lost .cov-title{position:static;margin:0;transform:rotate(-2deg)}
+.lost-txt{background:var(--pap);border:var(--rule);box-shadow:6px 6px 0 var(--blk);padding:var(--s4) var(--s5);font:400 18px/1.5 var(--f-body);max-width:40ch}
+.lost-txt a{text-decoration-color:var(--pink);text-decoration-thickness:3px}

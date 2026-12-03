@@ -1,0 +1,8 @@
+/* shelf picker: big buttons instead of a dropdown */
+.pick-k{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:.4rem 0 .6rem}
+.picker{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.picker button{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;min-width:9rem;padding:.7rem 1rem;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:400 1.4rem/1 Anton,Impact,sans-serif;text-transform:uppercase;cursor:pointer}
+.picker button small{font:500 .62rem var(--mono);letter-spacing:.14em}
+.picker button[aria-pressed=true]{background:#F4EF32;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.picker .pk-food[aria-pressed=true]{background:#F04424}
+.picker .pk-more{min-width:3rem;align-items:center;justify-content:center}

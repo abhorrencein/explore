@@ -1,0 +1,10 @@
+/* ——— home ——— */
+.home{background:var(--ink)}
+.masthead{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2.5rem);padding:clamp(1.5rem,4vw,3.5rem) var(--gut);background:var(--ink);color:var(--on);border-bottom:6px solid var(--y)}
+.masthead .mark{height:clamp(6rem,17vw,15rem);width:auto}
+.strip{display:flex;gap:var(--gap);margin:1.4rem 0 1.4rem}
+.strip figure{flex:var(--ar) 1 0}
+.strip figcaption h3{font:500 1rem/1.15 var(--display);margin-top:.4rem}
+.go{display:inline-block;border-bottom:3px solid var(--y);padding-bottom:.2rem}
+.empty{padding:6rem var(--gut);font-style:italic;color:var(--on)}
+
