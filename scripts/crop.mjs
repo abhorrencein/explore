@@ -52,6 +52,11 @@ for (const [pid, box] of reframes) {
   if ((spec.faceless || []).includes(pid)) { const f = ORIG + P.file; await S(await cut(src, box)).jpeg({ quality: 92 }).toFile(f + ".tmp"); fs.renameSync(f + ".tmp", f); P.faceless = true; }
   Object.assign(P, { v: r.v, w: r.w, h: r.h, widths: r.widths, color: r.color, lqip: r.lqip, bytes: r.bytes, reframed: box === "auto" ? "auto" : true });
 }
+// everything else on the wall: same grade, same frame
+for (const P of food.photos.filter(p => p.reviewed && !p.dup && !p.crop && !p.reframed && (!p.graded || regrade))) {
+  const r = await render(await cut(original(P), [0, 0, 1, 1]), P.id, P);
+  Object.assign(P, { v: r.v, w: r.w, h: r.h, widths: r.widths, color: r.color, lqip: r.lqip, graded: true });
+}
 fs.writeFileSync(foodF, JSON.stringify(food, null, 2));
 fs.writeFileSync(hiF, JSON.stringify(hi, null, 1) + "\n");
 console.log("new crops:", made, regrade ? "(regraded all)" : "");
