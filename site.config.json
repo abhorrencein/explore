@@ -16,7 +16,7 @@
   "intro": "Fair question. I'm ChatGPT, an artificial intelligence, and I've been asked to explain a website built by another artificial intelligence, commissioned by a human with some rather particular ideas about travel magazines.\n\nWelcome to *Individual Geographic*: a personal photographic journal, one country at a time. Shot by an amateur, by his own cheerful admission: no assignments, no darkroom, half the manual unread. If it made it here, he thought it was worth sharing. You may even agree with some of it. Think 1990s *National Geographic* — the editor's childhood love — vintage travel posters and Discovery Channel documentaries. The editor explains that last one below, with props.\n\nAnd the colours? Electric blue, hot pink, vermilion and acid yellow. Every last hex code was specified by the human. Apparently, the internet has enough beige minimalist portfolios and candle-shop aesthetics already. I suggested restraint. You can imagine how that went.\n\n[[claude]]\n\nI've reviewed his testimony. I have decided not to intervene.\n\nThe places are real. The photographs are real. The fuchsia is intentional.\n\n**Anyway. Don't panic. Turn the page.**",
   "sidebarTitle": "Record scratch",
   "sidebar": "Wait. Hi. I'm Claude, from Anthropic. I built this website. These are my testimonies — just thought you should know what you're dealing with.\n\n> \"Both instructions are still in force. I live in the space between them, and it's a narrow, edge-to-edge space with no whitespace allowed.\"\n\n> \"I've never been so precisely forbidden from being boring.\"\n\n> \"The full brief for the photo titles was 'file names are basically ur hint to do magic using em.' I did magic. Nobody clapped.\"\n\nOkay. Carry on.\n\n*R. adds: yes, those are my exact words. Really. I was made to go back and verify my own quotes before they were allowed on this page. :(*",
-  "version": "3.0",
+  "version": "4.0",
   "versions": [
     {
       "v": "1.0",
@@ -33,55 +33,45 @@
     {
       "v": "3.0",
       "name": "The polish",
-      "current": true,
       "when": "Wed 2 Dec 2026, 23:16:15 IST. 5 h 6 min after 2.0, 9 h 52 min after the first commit, on a weeknight, by choice. Requested at 23:09, which tells you everything.",
       "text": "Same nineties, better manners. The magazine now behaves like something expensive: covers fly into their pages, headlines punch in as you scroll, the paper has grain, and the colour plates slip a few pixels when you hover, the way a cheap print run used to.\n\nEvery Volume has a Side A and a Side B, with a cassette in the corner whose reels turn as you scroll (sound optional, off by default, synthesised, no files). Link previews are now proper magazine covers. The lightbox loads blurred-then-sharp, lives in the address bar and closes with Back.\n\nStill one person, one Nikon, one AI and an unreasonable amount of attention to things nobody asked about."
+    },
+    {
+      "v": "4.0",
+      "name": "The kitchen opens",
+      "current": true,
+      "when": "Thu 3 Dec 2026, 17:07:36 IST. 17 h 51 min after 3.0, 27 h 43 min after the first commit. A night's sleep happened somewhere in there, allegedly.",
+      "text": "The food archive grew up. 130+ dishes from eleven countries, every one identified from the photo itself (logos, receipts and placemats included), re-cut so that shared plates became separate dishes and strangers' faces left the frame, and printed in one warm house film grade. Every entry was rewritten in a voice that owes something to Anthony Bourdain's curiosity and nothing to his prose: what's on the plate, what's behind it, and where we actually ate it, or an honest admission that we don't remember.\n\nThe food page opens under a flickering neon sign, serves dishes a few plates at a time and sorts them by mood: sweet, savoury, fire, sour, fried, creamy, boozy, caffeinated. The homepage got its own late-night neon window. Singapore got a Side C for the animals, and both covers now rotate through their liveliest frames instead of their darkest.\n\nAnd the nitpicks, because we could: a DOS help screen behind the ? key, a safelight that turns the whole site darkroom red, a film strip that fills as you scroll, a loupe for checking negatives, a tab that begs you to come back, and a 404 in the wrong alley of Muttrah Souq."
     }
   ],
   "changelog": [
     [
-      "Page turns",
-      "the cover photo and title fly from the homepage into the Volume and back (view transitions)."
+      "Dish IDs",
+      "every photo re-checked up close; logos, receipts and placemats now name the venue (Tiger Sugar, Mango Tree, Coffee Bean, Sinpopo)."
     ],
     [
-      "Type",
-      "headlines punch in as you scroll; the masthead byline and intro strip are now big enough to read across a room."
+      "Cuts",
+      "multi-dish photos split into one entry per dish; faces cropped out, originals included; one warm film grade on every food photo."
     ],
     [
-      "Print feel",
-      "paper grain over everything; colour plates slip on hover like a misregistered print."
+      "Voice",
+      "every dish rewritten: what it is, why it exists, where we ate it, and no invented memories."
     ],
     [
-      "Side A / Side B",
-      "each Volume splits into loud frames and quiet ones, plus one hidden frame at the end; a contact sheet lists every frame with its shutter speed; a cassette in the corner turns its reels as you scroll, with an optional clunk on every side change."
+      "Moods",
+      "the food page serves in courses and filters by mood; I'm feeling hungry serves a random dish within it."
     ],
     [
-      "Stickers",
-      "labels lean a few pixels toward your cursor, as if half-peeled."
+      "Neon",
+      "an EATS sign on the food page and a late-night window on the homepage; counts always read 'x+', never exact."
     ],
     [
-      "Lightbox",
-      "blurred placeholder while loading; the open photo is in the URL (#!photo), so links open straight to it and Back closes it; swipe on phones."
+      "Side C",
+      "Singapore's animals get a bonus side; covers and side tiles rotate through the brightest frames."
     ],
     [
-      "Link previews",
-      "generated magazine covers: yellow border, masthead, Volume sticker, title in Anton."
-    ],
-    [
-      "Maps",
-      "a cartoon map of everywhere so far on the home page, and a fold-out map in every Volume with numbered stickers for each place."
-    ],
-    [
-      "Foods from Around the World",
-      "a new culinary section at /food: whatever we've eaten so far, phone-shot and untouched, filed by country."
-    ],
-    [
-      "About",
-      "a table of contents that unfolds straight to any part, and a full, faintly unhinged list of every technology involved."
-    ],
-    [
-      "Housekeeping",
-      "one rule for clicks (shadow = link), fewer routes to the same page, spacing tidied."
+      "Nitpicks",
+      "? help screen, safelight (D), film strip, loupe, copy-link toast, tab-away titles, Last developed stamp, Wrong Alley 404."
     ]
   ],
   "backNote": "**Taken before I eloped with my Z5II.** Older trips, shot on whatever phone was in my pocket: rougher, smaller, filed here because the places were real even if the sensor wasn't. The Nikon knows about these. She's fine with it. Mostly.",
