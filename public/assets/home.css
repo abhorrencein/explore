@@ -406,3 +406,8 @@ html.js .unravel:not(.open) .what-body{display:none}
 @media (prefers-reduced-motion:reduce){.ft-rail{animation:none}}
 .food-tease.ft-neon>a.ft-sign{background:none;border:0;box-shadow:none;padding:0;transform:none}
 @media (max-width:860px){.food-tease.ft-neon>a.ft-sign{padding:0 var(--m)}.ft-neon .neon .n1{font-size:clamp(3.4rem,16vw,5rem)}}
+.side-t.s-c .st-l{background:var(--turq)}
+.side-t:nth-child(3){transform:rotate(.8deg)}
+.sides:has(.s-c) .side-t .hph{aspect-ratio:16/9 !important}
+@media (max-width:599px){.sides{flex-wrap:wrap}.side-t{flex:1 1 45%}.sides:has(.s-c) .side-t.s-c{flex-basis:100%}}
+@media (min-width:1200px){.sides:has(.s-c) .side-t .hph{aspect-ratio:2/1 !important}}

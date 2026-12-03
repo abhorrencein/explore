@@ -298,7 +298,7 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
   btn.onclick = () => { on = !on; try { localStorage.setItem("ig-sound", on ? "on" : "off"); } catch {} paint(); clunk(); };
   const check = () => {
     let s = "SIDE A";
-    for (const b of bands) if (b.getBoundingClientRect().top < innerHeight * .5) s = b.classList.contains("s-b") ? "SIDE B" : b.classList.contains("s-x") ? "HIDDEN" : "SIDE A";
+    for (const b of bands) if (b.getBoundingClientRect().top < innerHeight * .5) s = b.classList.contains("s-b") ? "SIDE B" : b.classList.contains("s-c") ? "SIDE C" : b.classList.contains("s-x") ? "HIDDEN" : "SIDE A";
     if (s !== side) { if (side) clunk(); side = s; label.textContent = s; }
   };
   paint(); check(); addEventListener("scroll", () => requestAnimationFrame(check), { passive: true });

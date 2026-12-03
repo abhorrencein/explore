@@ -87,11 +87,12 @@ async function ogCard(c, p, name, kicker = `VOLUME ${vol(c.issue)}`, title = c.n
 const BOLD = ["#C8102E", "#0047AB", "#00875A", "#E2561B", "#6B1FA8", "#C2185B", "#00798C"];
 const sat = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx ? (mx - mn) / mx : 0; };
 // ---------- Side A / Side B: photos first, a wink at cassettes. The words stay photographic (frames, contact sheet). ----------
-const SIDES = [["a", "Side A", "Bangers", "धमाकेदार"], ["b", "Side B", "Slow Jams", "धीमी धुन"], ["hidden", "Hidden Frame", "", "छुपा फ़्रेम"]];
+const SIDES = [["a", "Side A", "Bangers", "धमाकेदार"], ["b", "Side B", "Slow Jams", "धीमी धुन"], ["c", "Side C", "Creature Feature", "जीव-जंतु"], ["hidden", "Hidden Frame", "", "छुपा फ़्रेम"]];
 const sideOf = p => SIDES.some(([k]) => k === p.side) ? p.side : "a";
 const sideName = k => { const [, en, nick, hi] = SIDES.find(x => x[0] === k); return k === "hidden" ? L(en, hi) : `${L(en, en.replace("Side", "साइड"))} <em>${L(nick, hi)}</em>`; };
 const sideBand = (k, c, n) => k === "a" ? `<div class="side-h s-a" id="side-a"><p><b>${sideName("a")}</b><span>${n} ${U("frames", "frames")}</span></p></div>`
   : k === "b" ? `<div class="side-h s-b" id="side-b"><p class="flip">⏏ ${U("flip", "Flip the tape")}</p><p><b>${sideName("b")}</b><span>${n} ${U("frames", "frames")}</span></p></div>`
+  : k === "c" ? `<div class="side-h s-c" id="side-c"><p class="flip">⏏ ${U("bonus_side", "Bonus side. Tapes don't have one. This one does.")}</p><p><b>${sideName("c")}</b><span>${n} ${U("frames", "frames")}</span></p></div>`
   : `<div class="side-h s-x"><p class="hush">· · · ${U("silence", "silence")} · · ·</p><p><b>${sideName("hidden")}</b><span>${U("hidden_s", "you stayed till the end. respect.")}</span></p></div>`;
 // the contact sheet: every frame in the Volume, by side. base = "" on the Volume itself, "/slug" from the homepage
 const jcard = (c, ps, base) => {
@@ -381,8 +382,8 @@ function coverStory(c, k = 0) {
   const variant = p => `${hp(c, p, "(min-width: 900px) 64vw, 100vw", "big", k === 0)}<span class="cov-cap"><b>${PT(c, p, "title")}</b>${p.location ? `<span>◉ ${PT(c, p, "location")}</span>` : ""}<span class="cs">${settings(p)}</span></span>`;
   const sideTile = key => {
     const xs = ps.filter(p => sideOf(p) === key); if (!xs.length) return "";
-    const p = xs.find(q => q.hero && !q.pick) || xs.find(q => !q.pick) || xs[0];
-    return `<a class="side-t s-${key}" href="/${c.slug}#side-${key}">${hp(c, p, "(min-width: 900px) 28vw, 50vw")}<span class="st-l"><b>${sideName(key)}</b><small>${xs.length} ${U("frames", "frames")}</small></span></a>`;
+    const pool = [...xs].filter(q => !q.pick).sort((a, b) => (b.vib || 0) - (a.vib || 0)).slice(0, 3), top = pool.length ? pool : [xs[0]]; // rotate through the side's liveliest frames
+    return `<a class="side-t s-${key}" href="/${c.slug}#side-${key}">${top.map(p => `<template>${hp(c, p, "(min-width: 900px) 28vw, 50vw")}</template>`).join("")}<noscript>${hp(c, top[0], "(min-width: 900px) 28vw, 50vw")}</noscript><span class="st-l"><b>${sideName(key)}</b><small>${xs.length} ${U("frames", "frames")}</small></span></a><script>(function(a){var t=a.querySelectorAll("template");a.prepend(t[Math.random()*t.length|0].content.cloneNode(true))})(document.currentScript.previousElementSibling)</script>`;
   };
   return `
 <section class="cov way${k % 2}" id="issue-${pad(c.issue)}">
@@ -394,7 +395,7 @@ function coverStory(c, k = 0) {
     ${c.intro ? `<p class="cov-deck"><span>${CT(c, "intro")}</span></p>` : ""}
   </div>
   <div class="cov-tape">
-    <div class="sides">${sideTile("a")}${sideTile("b")}</div>
+    <div class="sides">${sideTile("a")}${sideTile("b")}${sideTile("c")}</div>
     <a class="play" href="/${c.slug}">${U("open", "Open")} ${U("volume", "Volume")} ${vol(c.issue)} ▸</a>
   </div>
 </section>`;
