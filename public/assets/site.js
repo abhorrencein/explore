@@ -315,7 +315,7 @@ document.querySelectorAll(".fr-filter button").forEach(b => b.addEventListener("
 (function wall() {
   const w = document.getElementById("wall"); if (!w || !w.classList.contains("fr-wall")) return;
   const fit = () => { const col = w.querySelector(".fr-d:not(.big)")?.getBoundingClientRect().width || 200;
-    w.querySelectorAll(".fr-d").forEach(d => { const width = d.getBoundingClientRect().width || col, h = Math.max(width / (+d.style.getPropertyValue("--ar") || 1), 150); d.style.gridRowEnd = "span " + Math.ceil((h + 3) / 6); }); };
+    w.querySelectorAll(".fr-d").forEach(d => { const width = d.offsetWidth || col, pad = parseFloat(getComputedStyle(d).paddingTop) || 0, gap = parseFloat(getComputedStyle(d).marginBottom) || 3, h = Math.max((width - 2 * pad) / (+d.style.getPropertyValue("--ar") || 1) + 2 * pad, 150); d.style.gridRowEnd = "span " + Math.ceil((h + gap) / 6); }); };
   fit(); addEventListener("resize", () => requestAnimationFrame(fit));
   w.addEventListener("click", e => { const b = e.target.closest(".fr-flip"); if (!b) return; e.stopPropagation(); const d = b.closest(".fr-d"); d.classList.toggle("flipped"); d.querySelector(".fr-back").setAttribute("aria-hidden", !d.classList.contains("flipped")); });
 })();

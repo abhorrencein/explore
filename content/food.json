@@ -33,7 +33,8 @@
       "country": "Egypt",
       "reviewed": true,
       "origin": "Egypt",
-      "course": "main"
+      "course": "main",
+      "how": "Cook rice, lentils and macaroni separately, layer them, top with chickpeas, fried onions and vinegary tomato sauce."
     },
     {
       "id": "20230721-213034",
@@ -62,7 +63,8 @@
       "country": "Jordan",
       "reviewed": true,
       "origin": "the Levant",
-      "course": "sweet"
+      "course": "sweet",
+      "how": "Butter shredded kataifi pastry, press half into a tray, layer white cheese, cover with the rest, bake golden, drench in syrup."
     },
     {
       "id": "20230930-151409",
@@ -91,7 +93,8 @@
       "country": "Nepal",
       "reviewed": true,
       "origin": "Nepal",
-      "course": "main"
+      "course": "main",
+      "how": "Slow-cook black lentils with ghee and jimbu, stir-fry greens, make two or three curries and pickles, serve with rice."
     },
     {
       "id": "20240929-110926",
@@ -120,7 +123,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "starter"
+      "course": "starter",
+      "how": "Bake an airy rice-flour baguette, split, fill with savoury filling, pickled carrot and daikon, cucumber, coriander and chilli."
     },
     {
       "id": "20241208-135518",
@@ -149,7 +153,8 @@
       "country": "Malaysia",
       "reviewed": true,
       "origin": "Malaysia",
-      "course": "main"
+      "course": "main",
+      "how": "Steam rice in coconut milk with pandan, cook down a sweet chilli sambal, plate with peanuts and cucumber."
     },
     {
       "id": "20241210-210919",
@@ -178,7 +183,8 @@
       "country": "Cambodia",
       "reviewed": true,
       "origin": "Cambodia",
-      "course": "main"
+      "course": "main",
+      "how": "Pound lemongrass, galangal, turmeric and kaffir lime to a paste, mix with coconut milk, steam in banana-leaf cups until set."
     },
     {
       "id": "20241212-151649",
@@ -237,7 +243,8 @@
       "reviewed": true,
       "origin": "Thailand",
       "course": "main",
-      "crop": "20241212-151649"
+      "crop": "20241212-151649",
+      "how": "Pound green chillies and aromatics to a paste, fry it in coconut cream, add coconut milk and vegetables, simmer."
     },
     {
       "id": "20241212-151649-pfr",
@@ -267,7 +274,8 @@
       "reviewed": true,
       "origin": "Thailand",
       "course": "main",
-      "crop": "20241212-151649"
+      "crop": "20241212-151649",
+      "how": "Fry jasmine rice with pineapple, cashews, raisins and curry powder, spoon into a hollowed pineapple."
     },
     {
       "id": "20260107-204635",
@@ -296,7 +304,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "Sri Lanka",
-      "course": "main"
+      "course": "main",
+      "how": "Simmer red lentils with coconut milk, turmeric and curry leaves, finish with a tempering of mustard seed and chilli."
     },
     {
       "id": "20260107-212153",
@@ -325,7 +334,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "Sri Lanka",
-      "course": "sweet"
+      "course": "sweet",
+      "how": "Melt jaggery into coconut milk, whisk in eggs and spices, steam slowly until set, top with cashews."
     },
     {
       "id": "20261027-100054",
@@ -354,7 +364,8 @@
       "country": "Oman",
       "reviewed": true,
       "origin": "Oman",
-      "course": "main"
+      "course": "main",
+      "how": "Cook lentils, beans and shakshuka in clay, set out cheese, cream and honey, bake thin Omani bread."
     },
     {
       "id": "20261028-184913",
@@ -383,7 +394,8 @@
       "country": "Oman",
       "reviewed": true,
       "origin": "Oman",
-      "course": "sweet"
+      "course": "sweet",
+      "how": "Each sweet made apart, halwa stirred for hours, then stacked on a tiered stand."
     },
     {
       "id": "20261028-184913-halwa",
@@ -413,7 +425,8 @@
       "reviewed": true,
       "origin": "Oman",
       "course": "sweet",
-      "crop": "20261028-184913"
+      "crop": "20261028-184913",
+      "how": "Stir sugar, starch and ghee in a copper cauldron for hours, adding rosewater, saffron and cardamom near the end."
     },
     {
       "id": "20261129-144406",
@@ -442,7 +455,8 @@
       "country": "Singapore",
       "reviewed": true,
       "origin": "China",
-      "course": "main"
+      "course": "main",
+      "how": "Set a divided pot of mala broth and mushroom stock boiling at the table, cook everything in it yourself."
     },
     {
       "id": "20261129-144406-noodles",
@@ -471,7 +485,8 @@
       "reviewed": true,
       "origin": "China",
       "course": "main",
-      "crop": "20261129-144406"
+      "crop": "20261129-144406",
+      "how": "Stretch, fold and slap wheat dough into long ribbons, drop straight into the boiling pot."
     },
     {
       "id": "20261129-144406-rolls",
@@ -500,7 +515,8 @@
       "reviewed": true,
       "origin": "China",
       "course": "starter",
-      "crop": "20261129-144406"
+      "crop": "20261129-144406",
+      "how": "Roll dried beancurd skin tight, fry until crackling, dip briefly in the hotpot."
     },
     {
       "id": "20261130-170612",
@@ -529,7 +545,8 @@
       "country": "Singapore",
       "reviewed": true,
       "origin": "Southeast Asia",
-      "course": "sweet"
+      "course": "sweet",
+      "how": "Blend pandan leaves for juice, fold into a whipped egg-white batter, bake in a tube tin, cool upside down."
     },
     {
       "id": "img-20240930-wa0043",
@@ -557,7 +574,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "starter"
+      "course": "starter",
+      "how": "Sauté mushrooms, toss with lettuce, carrot and peppers in lime-chilli dressing, top with sesame and peanuts."
     },
     {
       "id": "20240928-153353",
@@ -586,7 +604,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "drink"
+      "course": "drink",
+      "how": "Spoon condensed milk into a glass, set a phin of coarse robusta on top, let it drip, stir, pour over ice."
     },
     {
       "id": "20240928-175532",
@@ -615,7 +634,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "drink"
+      "course": "drink",
+      "how": "Four small pours from the taps, lightest to darkest, on a wooden paddle."
     },
     {
       "id": "20240928-192904",
@@ -644,7 +664,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "starter"
+      "course": "starter",
+      "how": "Pour rice-flour, turmeric and coconut-milk batter into a smoking pan, swirl thin, add filling, fry crisp and fold."
     },
     {
       "id": "20240928-222516",
@@ -673,7 +694,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "main"
+      "course": "main",
+      "how": "Fry sheets of tofu skin until crisp, then stir-fry with cauliflower, broccoli and carrot in a light sauce."
     },
     {
       "id": "20240929-135923",
@@ -702,7 +724,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "drink"
+      "course": "drink",
+      "how": "A pale lager brewed from malt and rice; served cold over a glass of ice."
     },
     {
       "id": "20240929-190359",
@@ -762,7 +785,8 @@
       "reviewed": true,
       "origin": "Vietnam",
       "course": "main",
-      "crop": "20240929-190359"
+      "crop": "20240929-190359",
+      "how": "Smash garlic into a very hot wok, throw in morning glory, toss for a minute with a splash of sauce."
     },
     {
       "id": "20240930-115653",
@@ -791,7 +815,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "starter"
+      "course": "starter",
+      "how": "Peel cassava, steam until soft, serve with crushed toasted sesame mixed with salt and sugar."
     },
     {
       "id": "20240930-115707",
@@ -820,7 +845,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "drink"
+      "course": "drink",
+      "how": "Pour hot water over green tea leaves in a pot, steep briefly, pour into small cups."
     },
     {
       "id": "20240930-115709",
@@ -850,7 +876,8 @@
       "reviewed": true,
       "origin": "Vietnam",
       "course": "starter",
-      "dup": true
+      "dup": true,
+      "how": "Peel cassava, steam until soft, serve with crushed toasted sesame mixed with salt and sugar."
     },
     {
       "id": "20240930-154331",
@@ -879,7 +906,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "drink"
+      "course": "drink",
+      "how": "Steep a whole snake in strong rice spirit, sealed in a jar for months."
     },
     {
       "id": "20240930-155452",
@@ -908,7 +936,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "drink"
+      "course": "drink",
+      "how": "Brew tea, stir in fresh honey while warm, add a squeeze of kumquat or lime."
     },
     {
       "id": "20240930-161226",
@@ -937,7 +966,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Southeast Asia",
-      "course": "sweet"
+      "course": "sweet",
+      "how": "Cut what is ripe that morning and lay it out cold."
     },
     {
       "id": "20240930-202851",
@@ -996,7 +1026,8 @@
       "reviewed": true,
       "origin": "Vietnam",
       "course": "main",
-      "crop": "20240930-202851"
+      "crop": "20240930-202851",
+      "how": "Caramelise sugar dark in a clay pot, add the food with soy and black pepper, braise until glossy and sticky."
     },
     {
       "id": "20240930-202851-shake",
@@ -1025,7 +1056,8 @@
       "reviewed": true,
       "origin": "Vietnam",
       "course": "drink",
-      "crop": "20240930-202851"
+      "crop": "20240930-202851",
+      "how": "Blend young coconut flesh and water with ice and a spoon of condensed milk."
     },
     {
       "id": "20240930-202851-chagio",
@@ -1054,7 +1086,8 @@
       "reviewed": true,
       "origin": "Vietnam",
       "course": "starter",
-      "crop": "20240930-202851"
+      "crop": "20240930-202851",
+      "how": "Roll filling tight in rice paper, fry twice for a blistered, shattering skin."
     },
     {
       "id": "20240930-210003",
@@ -1083,7 +1116,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "main"
+      "course": "main",
+      "how": "Simmer a broth with lemongrass, add chilli oil, pour over thick rice noodles, top with herbs."
     },
     {
       "id": "20241001-185619",
@@ -1112,7 +1146,8 @@
       "country": "Vietnam",
       "reviewed": true,
       "origin": "Vietnam",
-      "course": "starter"
+      "course": "starter",
+      "how": "Toast the baguette, blend the pâté smooth, serve apart with pickles, spring onion and chilli."
     },
     {
       "id": "20241001-190459",
@@ -1171,7 +1206,8 @@
       "reviewed": true,
       "origin": "Vietnam",
       "course": "main",
-      "crop": "20241001-190459"
+      "crop": "20241001-190459",
+      "how": "Cook rice in a clay pot over direct flame and keep going until the bottom forms a crisp crust."
     },
     {
       "id": "20241001-190459-dauhu",
@@ -1200,7 +1236,8 @@
       "reviewed": true,
       "origin": "Vietnam",
       "course": "main",
-      "crop": "20241001-190459"
+      "crop": "20241001-190459",
+      "how": "Fry tofu golden, simmer in a sauce of fresh tomato, sugar and spring onion, add peas."
     },
     {
       "id": "20241001-190459-banhcanh",
@@ -1229,7 +1266,8 @@
       "reviewed": true,
       "origin": "Vietnam",
       "course": "main",
-      "crop": "20241001-190459"
+      "crop": "20241001-190459",
+      "how": "Knead tapioca and rice flour, cut thick noodles, cook in a spicy lemongrass broth with chilli oil."
     },
     {
       "id": "img-20260107-wa0014",
@@ -1257,7 +1295,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "Cuba",
-      "course": "drink"
+      "course": "drink",
+      "how": "Muddle lime, mint and sugar, add rum, passion-fruit pulp and crushed ice, top with soda."
     },
     {
       "id": "20260107-193021",
@@ -1286,7 +1325,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "Sri Lanka",
-      "course": "main"
+      "course": "main",
+      "how": "Shred roti, then chop it on a hot griddle with vegetables, spices and curry, blades clattering."
     },
     {
       "id": "20260110-165753",
@@ -1315,7 +1355,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "France",
-      "course": "sweet"
+      "course": "sweet",
+      "how": "Soak thick bread in egg and milk, fry in butter until golden on both sides."
     },
     {
       "id": "20260110-165913",
@@ -1344,7 +1385,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "United States",
-      "course": "drink"
+      "course": "drink",
+      "how": "Blend ripe banana with milk and ice until thick, top with mint."
     },
     {
       "id": "20260110-175217",
@@ -1373,7 +1415,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "course": "drink",
-      "origin": "the tropics"
+      "origin": "the tropics",
+      "how": "Shake ripe mango with spirits and ice hard until frothy, strain into a glass."
     },
     {
       "id": "20260111-161028",
@@ -1402,7 +1445,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "Europe",
-      "course": "sweet"
+      "course": "sweet",
+      "how": "Fry soft batter pancakes, stack with sliced banana and pomegranate."
     },
     {
       "id": "20260112-161345",
@@ -1431,7 +1475,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "Mediterranean",
-      "course": "starter"
+      "course": "starter",
+      "how": "Toss greens and tomato with cubed mango, crumble feta over, dress lightly."
     },
     {
       "id": "20260112-161350",
@@ -1460,7 +1505,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "Sri Lanka",
-      "course": "main"
+      "course": "main",
+      "how": "Chop roti and vegetables on the griddle, pack into a bowl and turn out as a dome, serve with dhal."
     },
     {
       "id": "20260112-161559",
@@ -1489,7 +1535,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "Mexico",
-      "course": "main"
+      "course": "main",
+      "how": "Roll spiced vegetables in a tortilla, toast on the grill, serve with fries and slaw."
     },
     {
       "id": "20260112-161649",
@@ -1518,7 +1565,8 @@
       "country": "Sri Lanka",
       "reviewed": true,
       "origin": "Sri Lanka",
-      "course": "main"
+      "course": "main",
+      "how": "Cook rice and several small curries, a dhal and a coconut sambol, then serve them all at once."
     },
     {
       "id": "20230930-150739",
@@ -1547,7 +1595,8 @@
       "country": "Nepal",
       "reviewed": true,
       "origin": "Nepal",
-      "course": "starter"
+      "course": "starter",
+      "how": "Boil and cube potatoes, toss with chilli, sesame and timur, pour over smoking mustard oil with fenugreek, finish with lemon."
     },
     {
       "id": "20231001-143355",
@@ -1576,7 +1625,8 @@
       "country": "Nepal",
       "reviewed": true,
       "origin": "Italy",
-      "course": "drink"
+      "course": "drink",
+      "how": "Pull a single espresso shot, steam milk to a dense foam, pour equal parts milk and foam over the coffee."
     },
     {
       "id": "20231001-143750",
@@ -1635,7 +1685,8 @@
       "reviewed": true,
       "origin": "the world",
       "course": "drink",
-      "crop": "20231001-143750"
+      "crop": "20231001-143750",
+      "how": "Shake brewed coffee with milk, sugar and ice until frothy, pour into a tall glass."
     },
     {
       "id": "20231001-143750-cheeseballs",
@@ -1665,7 +1716,8 @@
       "reviewed": true,
       "origin": "Nepal",
       "course": "starter",
-      "crop": "20231001-143750"
+      "crop": "20231001-143750",
+      "how": "Mash potato with grated cheese, roll into balls, bread them and deep-fry golden."
     },
     {
       "id": "20231001-143750-chowmein",
@@ -1695,7 +1747,8 @@
       "reviewed": true,
       "origin": "China",
       "course": "main",
-      "crop": "20231001-143750"
+      "crop": "20231001-143750",
+      "how": "Boil noodles, then toss them in a smoking wok with shredded vegetables, soy and a little chilli."
     },
     {
       "id": "20231001-221431",
@@ -1724,7 +1777,8 @@
       "country": "Nepal",
       "reviewed": true,
       "origin": "Italy",
-      "course": "main"
+      "course": "main",
+      "how": "Fry garlic and dried chilli in olive oil, add tomatoes, simmer, toss with pasta."
     },
     {
       "id": "20230701-150932",
@@ -1753,7 +1807,8 @@
       "country": "UAE",
       "origin": "Italy",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Pull a single espresso shot, steam milk to a dense foam, pour equal parts milk and foam over the coffee."
     },
     {
       "id": "20230701-162541",
@@ -1782,7 +1837,8 @@
       "country": "UAE",
       "origin": "Italy",
       "course": "starter",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Split the bread, spread with garlic butter, heap with cheese and bake hot until it bubbles and browns."
     },
     {
       "id": "20230701-163115",
@@ -1811,7 +1867,8 @@
       "country": "UAE",
       "origin": "Italy",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Stretch the dough thin, spread tomato, scatter toppings and bake in a very hot oven until the crust blisters."
     },
     {
       "id": "20230702-154841",
@@ -1871,7 +1928,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20230702-154841"
+      "crop": "20230702-154841",
+      "how": "Char whole aubergines over flame, peel, then beat the smoky flesh with tahini, lemon and garlic."
     },
     {
       "id": "20230702-154841-sambousek",
@@ -1901,7 +1959,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20230702-154841"
+      "crop": "20230702-154841",
+      "how": "Roll thin dough, cut rounds, fill, fold into triangles or crimped half-moons and deep-fry until crisp."
     },
     {
       "id": "20230702-160512",
@@ -1930,7 +1989,8 @@
       "country": "UAE",
       "origin": "Cuba",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Muddle lime and mint with sugar, add rum and blue curaçao over crushed ice, top with soda."
     },
     {
       "id": "20230707-224950",
@@ -1959,7 +2019,8 @@
       "country": "UAE",
       "origin": "Taiwan",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Simmer tapioca pearls in brown-sugar syrup, smear syrup up the cup's walls, add pearls, then cold milk."
     },
     {
       "id": "20230716-100634",
@@ -1988,7 +2049,8 @@
       "country": "Egypt",
       "origin": "Egypt",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "No cooking, just gathering: cheese, olives, pickles and jam set out in small dishes with hot bread."
     },
     {
       "id": "20230716-170210",
@@ -2017,7 +2079,8 @@
       "country": "Egypt",
       "origin": "Turkey",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Boil finely ground coffee with water and sugar in a small pot, let it foam, pour without straining."
     },
     {
       "id": "20230716-171203",
@@ -2076,7 +2139,8 @@
       "origin": "Egypt",
       "course": "drink",
       "reviewed": true,
-      "crop": "20230716-171203"
+      "crop": "20230716-171203",
+      "how": "Heat milk almost to the boil, drop in loose black tea, steep, sweeten and strain into a glass."
     },
     {
       "id": "20230716-171203-limonada",
@@ -2105,7 +2169,8 @@
       "origin": "Egypt",
       "course": "drink",
       "reviewed": true,
-      "crop": "20230716-171203"
+      "crop": "20230716-171203",
+      "how": "Blend fresh lemon juice with sugar, water and ice until pale and frothy; mint is optional."
     },
     {
       "id": "20230716-171203-hummus",
@@ -2134,7 +2199,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20230716-171203"
+      "crop": "20230716-171203",
+      "how": "Simmer chickpeas until very soft, blend with tahini, lemon, garlic and ice water, finish with olive oil."
     },
     {
       "id": "20230716-171203-aish",
@@ -2164,7 +2230,8 @@
       "origin": "Egypt",
       "course": "starter",
       "reviewed": true,
-      "crop": "20230716-171203"
+      "crop": "20230716-171203",
+      "how": "Mix whole-wheat dough, rest, flatten into rounds dusted with bran, bake in a furnace-hot oven until they balloon."
     },
     {
       "id": "20230716-171203-baladi",
@@ -2193,7 +2260,8 @@
       "origin": "Egypt",
       "course": "starter",
       "reviewed": true,
-      "crop": "20230716-171203"
+      "crop": "20230716-171203",
+      "how": "Dice tomato, cucumber and onion small, add parsley, dress with lemon, oil, salt and cumin."
     },
     {
       "id": "20230716-171203-mahshi",
@@ -2222,7 +2290,8 @@
       "origin": "Egypt",
       "course": "main",
       "reviewed": true,
-      "crop": "20230716-171203"
+      "crop": "20230716-171203",
+      "how": "Hollow out the vegetables, stuff with herbed tomato rice, pack tight in a pot and braise until tender."
     },
     {
       "id": "20230716-171203-wara",
@@ -2252,7 +2321,8 @@
       "course": "starter",
       "reviewed": true,
       "crop": "20230716-171203",
-      "dup": true
+      "dup": true,
+      "how": "Blanch vine leaves, roll each around lemony herbed rice, pack in a pot and simmer."
     },
     {
       "id": "20230716-171203-taameya",
@@ -2281,7 +2351,8 @@
       "origin": "Egypt",
       "course": "starter",
       "reviewed": true,
-      "crop": "20230716-171203"
+      "crop": "20230716-171203",
+      "how": "Soak and grind dried fava beans with herbs and onion, shape, roll in sesame and deep-fry."
     },
     {
       "id": "20230718-125107",
@@ -2338,7 +2409,8 @@
       "country": "Egypt",
       "origin": "Egypt",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Fry taameya to order, split baladi bread, stuff with the hot patties, tahini and salad."
     },
     {
       "id": "20230718-214414",
@@ -2367,7 +2439,8 @@
       "country": "Egypt",
       "origin": "Egypt",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Brewed from barley malt and fermented longer for strength, then chilled hard."
     },
     {
       "id": "20230719-211612",
@@ -2396,7 +2469,8 @@
       "country": "Egypt",
       "origin": "Egypt",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Roast aubergine and carrot, bake stuffed vegetables, plate beside plain rice."
     },
     {
       "id": "20230720-214832",
@@ -2425,7 +2499,8 @@
       "country": "Egypt",
       "origin": "the Levant",
       "course": "starter",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Blend chickpeas with tahini; char and mash aubergine; plate both with grilled peppers, pickles and pita."
     },
     {
       "id": "20230721-080419",
@@ -2454,7 +2529,8 @@
       "country": "Egypt",
       "origin": "Egypt",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Fry the falafel, sauté spiced potatoes, fold an omelette, set out cheese and beetroot dip."
     },
     {
       "id": "20241206-193312",
@@ -2483,7 +2559,8 @@
       "country": "Malaysia",
       "origin": "Malaysia",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Roast robusta with butter and sugar, brew through a cloth sock, sweeten with condensed milk, ice it."
     },
     {
       "id": "20241206-221352",
@@ -2542,7 +2619,8 @@
       "origin": "Ireland",
       "course": "drink",
       "reviewed": true,
-      "crop": "20241206-221352"
+      "crop": "20241206-221352",
+      "how": "Brewed with heavily roasted barley for its black colour and coffee bitterness."
     },
     {
       "id": "20241206-221352-nachos",
@@ -2572,7 +2650,8 @@
       "origin": "Mexico",
       "course": "starter",
       "reviewed": true,
-      "crop": "20241206-221352"
+      "crop": "20241206-221352",
+      "how": "Spread tortilla chips on a plate, cover with cheese and melt, top with pico de gallo, guacamole and sour cream."
     },
     {
       "id": "20241207-173641",
@@ -2601,7 +2680,8 @@
       "country": "Malaysia",
       "origin": "Indonesia",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Fry day-old rice with kecap manis, chilli and shallots; grill skewers over charcoal, serve with peanut sauce."
     },
     {
       "id": "img-20241207-wa0023",
@@ -2660,7 +2740,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "img-20241207-wa0023"
+      "crop": "img-20241207-wa0023",
+      "how": "Roll thin rounds of leavened dough, bake in a very hot oven until they puff."
     },
     {
       "id": "img-20241207-wa0023-baba",
@@ -2689,7 +2770,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "img-20241207-wa0023"
+      "crop": "img-20241207-wa0023",
+      "how": "Char aubergine over flame, peel, mash with tomato, onion, parsley, lemon and oil."
     },
     {
       "id": "img-20241207-wa0023-wara",
@@ -2719,7 +2801,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "img-20241207-wa0023"
+      "crop": "img-20241207-wa0023",
+      "how": "Blanch vine leaves, roll each around lemony herbed rice, pack in a pot and simmer."
     },
     {
       "id": "img-20241207-wa0023-falafel",
@@ -2749,7 +2832,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "img-20241207-wa0023"
+      "crop": "img-20241207-wa0023",
+      "how": "Soak and grind raw chickpeas with herbs, onion and cumin, shape and deep-fry until dark and crisp."
     },
     {
       "id": "20241208-210011",
@@ -2778,7 +2862,8 @@
       "country": "Malaysia",
       "origin": "Nepal",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Slow-cook black lentils with ghee and jimbu, stir-fry greens, make two or three curries and pickles, serve with rice."
     },
     {
       "id": "img-20241213-wa0064",
@@ -2807,7 +2892,8 @@
       "country": "Thailand",
       "origin": "United States",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Grill a thick patty, toast the bun, stack with cheese, lettuce and tomato, serve with fries."
     },
     {
       "id": "img-20241214-wa0005",
@@ -2836,7 +2922,8 @@
       "country": "Thailand",
       "origin": "Laos",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Brewed in Vientiane from malt and local jasmine rice, roasted for colour."
     },
     {
       "id": "20241212-150933",
@@ -2865,7 +2952,8 @@
       "country": "Thailand",
       "origin": "Thailand",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Brew strong spiced black tea, sweeten with condensed milk, pour over ice, float evaporated milk on top."
     },
     {
       "id": "20241212-191947",
@@ -2924,7 +3012,8 @@
       "origin": "Italy",
       "course": "drink",
       "reviewed": true,
-      "crop": "20241212-191947"
+      "crop": "20241212-191947",
+      "how": "Melt chocolate into espresso, add cold milk and ice, top with foam and cocoa."
     },
     {
       "id": "20241212-191947-mudcake",
@@ -2953,7 +3042,8 @@
       "origin": "United States",
       "course": "sweet",
       "reviewed": true,
-      "crop": "20241212-191947"
+      "crop": "20241212-191947",
+      "how": "Melt chocolate and butter into a heavy batter, bake slowly for a dense, fudgy crumb, top with truffles."
     },
     {
       "id": "20241213-150753",
@@ -2982,7 +3072,8 @@
       "country": "Thailand",
       "origin": "Thailand",
       "course": "starter",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Pound garlic and chilli in a clay mortar, add lime, palm sugar, tomato, beans and shredded papaya, bruise and toss."
     },
     {
       "id": "20241213-150932",
@@ -3011,7 +3102,8 @@
       "country": "Thailand",
       "origin": "Thailand",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Boil bruised lemongrass, galangal, lime leaf and chilli, add milk for the creamy style, finish with lime juice."
     },
     {
       "id": "20241213-150940",
@@ -3040,7 +3132,8 @@
       "country": "Thailand",
       "origin": "Thailand",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Soak rice noodles, stir-fry with tamarind, palm sugar, tofu and vegetables, finish with peanuts, sprouts and lime."
     },
     {
       "id": "20241213-151120",
@@ -3069,7 +3162,8 @@
       "country": "Thailand",
       "origin": "Mexico",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Blend tequila, lime and orange liqueur with mango and ice, pour into a chilli-salt-rimmed glass."
     },
     {
       "id": "20241214-003928",
@@ -3098,7 +3192,8 @@
       "country": "Thailand",
       "origin": "United States",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Press a ball of patty hard onto a searing griddle, flip, add cheese, stack in a soft bun."
     },
     {
       "id": "20241214-191159",
@@ -3157,7 +3252,8 @@
       "origin": "United States",
       "course": "starter",
       "reviewed": true,
-      "crop": "20241214-191159"
+      "crop": "20241214-191159",
+      "how": "Cut mozzarella into batons, dip in egg and crumbs twice, freeze, then deep-fry fast."
     },
     {
       "id": "20241214-191159-pizza",
@@ -3186,7 +3282,8 @@
       "origin": "Italy",
       "course": "main",
       "reviewed": true,
-      "crop": "20241214-191159"
+      "crop": "20241214-191159",
+      "how": "Stretch the dough by hand, top lightly, bake for about ninety seconds in a wood-fired dome."
     },
     {
       "id": "20261028-133952",
@@ -3246,7 +3343,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261028-133952"
+      "crop": "20261028-133952",
+      "how": "Simmer chickpeas until very soft, blend with tahini, lemon, garlic and ice water, finish with olive oil."
     },
     {
       "id": "20261028-133952-falafel",
@@ -3276,7 +3374,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261028-133952"
+      "crop": "20261028-133952",
+      "how": "Soak and grind raw chickpeas with herbs, onion and cumin, shape and deep-fry until dark and crisp."
     },
     {
       "id": "20261028-133952-fattoush",
@@ -3306,7 +3405,8 @@
       "origin": "Lebanon",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261028-133952"
+      "crop": "20261028-133952",
+      "how": "Fry torn pita until crisp, toss with chopped vegetables, sumac, lemon, oil and pomegranate molasses."
     },
     {
       "id": "20261028-205135",
@@ -3365,7 +3465,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261028-205135"
+      "crop": "20261028-205135",
+      "how": "Char whole aubergines over flame, peel, then beat the smoky flesh with tahini, lemon and garlic."
     },
     {
       "id": "20261028-205135-lift",
@@ -3394,7 +3495,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261028-205135"
+      "crop": "20261028-205135",
+      "how": "Pack turnip wedges in a jar of salt brine with a slice of beetroot, wait a week."
     },
     {
       "id": "20261028-205135-termos",
@@ -3423,7 +3525,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261028-205135"
+      "crop": "20261028-205135",
+      "how": "Boil lupini beans, soak in fresh water for days, changing it daily, then keep in brine."
     },
     {
       "id": "20261029-152004",
@@ -3452,7 +3555,8 @@
       "country": "Oman",
       "origin": "the Levant",
       "course": "sweet",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Butter shredded kataifi pastry, press half into a tray, layer white cheese, cover with the rest, bake golden, drench in syrup."
     },
     {
       "id": "20261030-155957",
@@ -3481,7 +3585,8 @@
       "country": "Oman",
       "origin": "Saudi Arabia",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Factory-made: carbonated water, sugar, caramel and cola flavouring, canned."
     },
     {
       "id": "20261102-094705",
@@ -3510,7 +3615,8 @@
       "country": "Oman",
       "origin": "Italy",
       "course": "drink",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Pull a single espresso shot, steam milk to a dense foam, pour equal parts milk and foam over the coffee."
     },
     {
       "id": "20261102-110011",
@@ -3539,7 +3645,8 @@
       "country": "Oman",
       "origin": "United States",
       "course": "main",
-      "reviewed": true
+      "reviewed": true,
+      "how": "Toast three slices, layer the fillings with lettuce and tomato, pin, quarter, serve with fries."
     },
     {
       "id": "20261102-160208",
@@ -3599,7 +3706,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261102-160208"
+      "crop": "20261102-160208",
+      "how": "Soak and grind raw chickpeas with herbs, onion and cumin, shape and deep-fry until dark and crisp."
     },
     {
       "id": "20261102-160208-sambousek",
@@ -3628,7 +3736,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261102-160208"
+      "crop": "20261102-160208",
+      "how": "Roll thin dough, cut rounds, fill, fold into triangles or crimped half-moons and deep-fry until crisp."
     },
     {
       "id": "20261102-160208-labneh",
@@ -3657,7 +3766,8 @@
       "origin": "the Levant",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261102-160208"
+      "crop": "20261102-160208",
+      "how": "Salt yoghurt, hang it in cloth overnight to drain, spread on a plate with oil and mint."
     },
     {
       "id": "20261102-160208-foul",
@@ -3686,7 +3796,8 @@
       "origin": "Egypt",
       "course": "main",
       "reviewed": true,
-      "crop": "20261102-160208"
+      "crop": "20261102-160208",
+      "how": "Simmer fava beans very slowly until creamy, mash with garlic, lemon, cumin and olive oil."
     },
     {
       "id": "20261124-163606",
@@ -3746,7 +3857,8 @@
       "origin": "China",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261124-163606"
+      "crop": "20261124-163606",
+      "how": "Julienne potatoes, rinse off the starch, flash-fry with dried chilli and Sichuan pepper, splash with black vinegar."
     },
     {
       "id": "20261124-163606-beancurd",
@@ -3776,7 +3888,8 @@
       "origin": "China",
       "course": "main",
       "reviewed": true,
-      "crop": "20261124-163606"
+      "crop": "20261124-163606",
+      "how": "Stir-fry beancurd hard with green chillies, garlic and soy, transfer to a small wok kept hot on a burner."
     },
     {
       "id": "20261124-163606-cauli",
@@ -3805,7 +3918,8 @@
       "origin": "China",
       "course": "main",
       "reviewed": true,
-      "crop": "20261124-163606"
+      "crop": "20261124-163606",
+      "how": "Fry cauliflower until charred at the edges, toss with dried chilli and Sichuan pepper, serve over a flame."
     },
     {
       "id": "20261124-163606-mapo",
@@ -3834,7 +3948,8 @@
       "origin": "China",
       "course": "main",
       "reviewed": true,
-      "crop": "20261124-163606"
+      "crop": "20261124-163606",
+      "how": "Fry chilli-bean paste in oil until red, add stock and silken tofu, thicken, finish with ground Sichuan pepper."
     },
     {
       "id": "20261125-171518",
@@ -3894,7 +4009,8 @@
       "origin": "Vietnam",
       "course": "main",
       "reviewed": true,
-      "crop": "20261125-171518"
+      "crop": "20261125-171518",
+      "how": "Boil vermicelli and cool it, fry spring rolls, pile herbs, mix nước chấm with pickles."
     },
     {
       "id": "20261125-171518-comtam",
@@ -3924,7 +4040,8 @@
       "origin": "Vietnam",
       "course": "main",
       "reviewed": true,
-      "crop": "20261125-171518"
+      "crop": "20261125-171518",
+      "how": "Steam broken rice, grill the patty over charcoal, slice steamed egg cake, plate with pickles and nước chấm."
     },
     {
       "id": "20261127-150829",
@@ -3984,7 +4101,8 @@
       "origin": "India",
       "course": "drink",
       "reviewed": true,
-      "crop": "20261127-150829"
+      "crop": "20261127-150829",
+      "how": "Blend mango pulp with chilled yoghurt, a little sugar and ice until thick."
     },
     {
       "id": "20261127-150829-biryani",
@@ -4013,7 +4131,8 @@
       "origin": "India",
       "course": "main",
       "reviewed": true,
-      "crop": "20261127-150829"
+      "crop": "20261127-150829",
+      "how": "Par-cook basmati, layer with spiced filling, saffron and fried onion, seal the pot and cook on dum."
     },
     {
       "id": "20261127-150829-paneer",
@@ -4042,7 +4161,8 @@
       "origin": "India",
       "course": "main",
       "reviewed": true,
-      "crop": "20261127-150829"
+      "crop": "20261127-150829",
+      "how": "Simmer tomatoes with butter and spices, blend smooth, add cream, fenugreek and paneer cubes."
     },
     {
       "id": "20261127-150829-dal",
@@ -4071,7 +4191,8 @@
       "origin": "India",
       "course": "main",
       "reviewed": true,
-      "crop": "20261127-150829"
+      "crop": "20261127-150829",
+      "how": "Soak black lentils and kidney beans overnight, simmer for hours, finish with butter and cream."
     },
     {
       "id": "20261127-150829-kadai",
@@ -4100,7 +4221,8 @@
       "origin": "India",
       "course": "main",
       "reviewed": true,
-      "crop": "20261127-150829"
+      "crop": "20261127-150829",
+      "how": "Pound coriander seed and dried chilli, fry with onion and tomato in a kadai, toss in vegetables and capsicum."
     },
     {
       "id": "20261127-150829-paratha",
@@ -4129,7 +4251,8 @@
       "origin": "India",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261127-150829"
+      "crop": "20261127-150829",
+      "how": "Roll wheat dough, smear with ghee, fold into layers, roll again and cook on a hot tawa."
     },
     {
       "id": "20261127-150829-naan",
@@ -4159,7 +4282,8 @@
       "origin": "India",
       "course": "starter",
       "reviewed": true,
-      "crop": "20261127-150829"
+      "crop": "20261127-150829",
+      "how": "Slap leavened dough onto the tandoor wall, pull it off charred and puffed, brush with garlic butter."
     },
     {
       "id": "20261129-183551",
@@ -4189,7 +4313,8 @@
       "origin": "Australia",
       "course": "drink",
       "reviewed": true,
-      "faceless": true
+      "faceless": true,
+      "how": "Pull a double espresso, steam milk to a thin, glossy microfoam, pour it in a slim layer."
     }
   ]
 }
