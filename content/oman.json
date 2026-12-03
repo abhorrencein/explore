@@ -471,6 +471,30 @@
       "bytes": 12646003,
       "side": "b",
       "reviewed": true
+    },
+    {
+      "id": "red-and-white",
+      "file": "Red and White.jpg",
+      "title": "Red and White",
+      "caption": "",
+      "location": "",
+      "v": "espcm",
+      "camera": "Nikon Z5II",
+      "lens": "Nikkor Z 24–200mm f/4–6.3",
+      "focal": "200mm",
+      "aperture": "ƒ/6.3",
+      "shutter": "1/2500",
+      "iso": 500,
+      "w": 4328,
+      "h": 3051,
+      "widths": [
+        960,
+        2400
+      ],
+      "ext": "webp",
+      "color": "#6d5f5b",
+      "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBACdASoYABEAPtFgqE+oJSOiKAgBABoJQBhmghpRhq3MXhv0WDCVhwgA/umcFGQVOyv7cy/97tk6J/yNnY9cY9wYQOtFv10W+bpqmA3Rupp2U8YM2df1zaKhxzwCIY5UqaZgazBXYVJ/y2RtimOlRUN6xzr6g6rv/g0hi9oeUTHAcJB1M0C9B+NQSz9biNB0kGA02YevgsImSwk9n/onvZWwirzkwAAAAA==",
+      "bytes": 11187399
     }
   ],
   "color": "#1E3FA6",
@@ -556,7 +580,7 @@
     "seas": [
       {
         "name": "Gulf of Oman",
-        "lon": 59.0,
+        "lon": 59,
         "lat": 23.85,
         "r": -18
       }
