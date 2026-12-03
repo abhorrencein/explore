@@ -4749,7 +4749,7 @@
       "file": "20261129_183551.jpg",
       "title": "Flat White",
       "caption": "Sydney and Wellington have spent decades arguing over who poured the first flat white. A double espresso with a thin layer of silky milk, here two of them with a slice of cake in a Singapore mall café.",
-      "location": "Singapore",
+      "location": "Sokopo, Singapore",
       "device": "phone",
       "v": "0u243",
       "camera": "Samsung Galaxy S22 Ultra",
@@ -5058,28 +5058,33 @@
     {
       "id": "screenshot-20261203-144322-cropped",
       "file": "Screenshot_20261203-144322_cropped.png",
-      "title": "Screenshot 20261203-144322 cropped",
-      "caption": "",
-      "location": "",
+      "title": "Coconut Layer Cake",
+      "caption": "A tall slice of light sponge, layered with cream and a brown, crumbly filling and coated in grated coconut: the kind of cake Singapore cafés build out of Malay and Nonya flavours. Shared at Sokopo, alongside two flat whites.",
+      "location": "Sokopo, Singapore",
       "note": "Sokopo coffee i think their original flat white, also the dessert is a coconut kinda cake they had (u gotta chek their menu)",
       "device": "phone",
-      "v": "c98p6",
+      "v": "gyfza",
       "camera": "Samsung Galaxy S22 Ultra",
       "lens": "",
       "focal": "",
       "aperture": "",
       "shutter": "",
       "iso": "",
-      "w": 1440,
-      "h": 811,
+      "w": 605,
+      "h": 487,
       "widths": [
-        960,
-        1440
+        960
       ],
       "ext": "webp",
-      "color": "#977356",
-      "lqip": "data:image/webp;base64,UklGRqYCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgguAAAANAEAJ0BKhgADgA+0VSjS6gkoyGwCAEAGgloAJ0vABV5DtaZMzUuqQFfFlN5DCpAAP7s4JS/AA++2VXV5r+dZfvC5kP32aMxLJb9tjFw3E+DGHsGXkJvRToKf5H2zw6PyfSOIxS7RhscBWLLVOnlIOD2Rvktlh4ztQ6e+f40dRtcVIftj31jizjg/glxyO9fkkl9xmGZhBHiF0UT30cXbfyQeECKNgmkrLlWBh+nYG7K6Poq1S4AAAA=",
-      "bytes": 1811712
+      "color": "#180808",
+      "lqip": "data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAAAQBgCdASoYABMAPtFcp04oJSOiKAqpABoJbACdMoSCmdCsf9ULqEDcEf5KQZiOJRowPmX0QIyiXYAA/vEdxQlKYU3sboTmQx8DFYHRTL+9EZltidjaAiYfZt+2M8hIWtsZ1ygNN9lxftdTPSpZNoBnf1emrA56ZFJwYQ0EE+XAOdnuqimsVtTZ9cAijgzXXcXKhc0rScC+qIptWwOwEbMbxbAJRUPJ5PdWEVAH3EgRwn80mQU96gYYRiw2Vr4GLduQB17X3AEMs3FIZmCGEZqifMc9+Bvf+v6aPo3xvPEF3Vbr4quL9gt4b6WxTr6Oh2zPs3eYWwe50AAA",
+      "bytes": 689587,
+      "origin": "Southeast Asia",
+      "course": "sweet",
+      "country": "Singapore",
+      "reviewed": true,
+      "how": "Bake light sponge layers, fill with cream, coat in grated coconut and a sweet crumble.",
+      "reframed": true
     }
   ]
 }
