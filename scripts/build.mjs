@@ -130,7 +130,7 @@ const head = ({ title, desc, og }) => `<!doctype html>
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${og ? `<meta property="og:image" content="${abs(og)}"><meta name="twitter:card" content="summary_large_image">` : ""}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M17 3H3v34h14" fill="none" stroke="#F4EF32" stroke-width="5"/></svg>')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Oswald:wght@500;600;700&family=Teko:wght@500;600&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Oswald:wght@500;600;700&family=Teko:wght@500;600&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=${V}"><link rel="stylesheet" href="/assets/issue.css?v=${V}">
 </head>`;
 
@@ -211,7 +211,7 @@ ${topbar(`${label(c)} &nbsp;·&nbsp; ${CT(c, "name")}`)}
   </div>
   <div class="cv-side">
     <p class="issue">${label(c)}${isBack(c) ? ` <span class="era">Phone era</span>` : ""}</p>
-    <h1 class="cname" style="view-transition-name:vt-t-${c.slug}">${CT(c, "name")}</h1>
+    <h1 class="cname" style="view-transition-name:vt-t-${c.slug};--n:${Math.max(4,c.name.length)}">${CT(c, "name")}</h1>
     ${c.intro ? `<p class="dek">${CT(c, "intro")}</p>` : ""}
     <p class="by">${U("photos_by", `Photographs by ${esc(cfg.author || "")}`)} &nbsp;·&nbsp; ${frames} ${U("frames", "frames")}${KIT.camera ? `<br>${U("shot_on", "Shot on")} ${esc([KIT.camera, KIT.lens].filter(Boolean).join(", "))}` : ""}</p>
     ${spotifyEmbed(c.spotify) ? `<div class="sound"><p class="sound-lbl">♫ Soundtrack for this ${isBack(c) ? "back issue" : "volume"}</p><iframe src="${spotifyEmbed(c.spotify)}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Issue soundtrack"></iframe></div>` : ""}
@@ -370,7 +370,7 @@ const homeHead = `<!doctype html>
 ${homeOg ? `<meta property="og:image" content="${abs(homeOg)}"><meta name="twitter:card" content="summary_large_image">` : ""}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M17 3H3v34h14" fill="none" stroke="#F4EF32" stroke-width="5"/></svg>')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Oswald:wght@500;600;700&family=Teko:wght@500;600&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Oswald:wght@500;600;700&family=Teko:wght@500;600&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Neonderthaw&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=${V}"><link rel="stylesheet" href="/assets/home.css?v=${V}">
 </head>`;

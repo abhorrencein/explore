@@ -1,7 +1,7 @@
 /* Individual Geographic — homepage: a 1994 maximalist travel-magazine cover, on the web */
 :root{
   --blue:#164BFF; --pink:#F5228D; --verm:#F04424; --acid:#F4EF32; --turq:#20C9C3; --lime:#A5D928; --blk:#111111; --pap:#F7F3E9;
-  --f-hero:"Anton","Teko",Impact,sans-serif; --f-head:"Oswald","Teko","Arial Narrow",sans-serif; --f-body:"Libre Franklin","Hind",Arial,sans-serif;
+  --f-hero:"Cormorant Garamond","Tiro Devanagari Hindi",Georgia,serif; --f-head:"Oswald","Teko","Arial Narrow",sans-serif; --f-body:"Libre Franklin","Hind",Arial,sans-serif;
   --f-ed:"Newsreader","Tiro Devanagari Hindi",Georgia,serif; --f-mono:"IBM Plex Mono","Hind",ui-monospace,monospace;
   --m:32px; --g:24px; --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
   --rule:3px solid var(--blk);
@@ -20,7 +20,7 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
   border:var(--rule);box-shadow:6px 6px 0 var(--blk);transform:rotate(-1.2deg);
   clip-path:polygon(0 0,100% 0,99% 22%,100% 46%,98.6% 70%,100% 100%,0 100%,1% 64%,0 30%)}
 .logo .mark{height:clamp(40px,4.4vw,64px);width:auto;color:var(--blk)}
-.logo b{display:block;font:400 clamp(30px,4.2vw,64px)/.9 var(--f-hero);text-transform:uppercase;letter-spacing:-.01em}
+.logo b{display:block;font:400 clamp(30px,4.2vw,64px)/.9 var(--f-hero);text-transform:uppercase;letter-spacing:.005em}
 .logo small{display:block;font:500 clamp(10px,.8vw,12px)/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin-top:var(--s1)}
 .mast nav{display:flex;align-items:center;gap:var(--s3);background:var(--pap);border:var(--rule);padding:var(--s3) var(--s5);margin-top:var(--s3);
   font:600 clamp(14px,1.1vw,16px)/1.1 var(--f-head);text-transform:uppercase;letter-spacing:.04em}
@@ -37,9 +37,9 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 .cov-photo:hover{transform:translate(-3px,-3px);box-shadow:15px 15px 0 var(--blk)}
 .cov-photo .hph{aspect-ratio:var(--ar)}
 .tag-issue{position:absolute;z-index:4;top:-26px;left:-14px;transform:rotate(-4deg);
-  background:var(--verm);color:var(--blk);border:var(--rule);padding:var(--s2) var(--s4);font:400 clamp(26px,2.6vw,40px)/1 var(--f-hero);text-transform:uppercase;letter-spacing:-.01em}
+  background:var(--verm);color:var(--blk);border:var(--rule);padding:var(--s2) var(--s4);font:400 clamp(26px,2.6vw,40px)/1 var(--f-hero);text-transform:uppercase;letter-spacing:.005em}
 .cov-title{position:absolute;z-index:3;top:clamp(28px,4vw,56px);left:clamp(16px,3vw,48px);right:0;transform:rotate(-3deg);transform-origin:left;
-  font:400 clamp(72px,10vw,170px)/.85 var(--f-hero);text-transform:uppercase;letter-spacing:-.03em;color:var(--pink);
+  font:400 clamp(72px,10vw,170px)/.85 var(--f-hero);text-transform:uppercase;letter-spacing:.005em;color:var(--pink);
   -webkit-text-stroke:2px var(--blk);text-shadow:7px 7px 0 var(--acid),9px 9px 0 var(--blk);pointer-events:none}
 .cov-title a{text-decoration:none;pointer-events:auto}
 .cov-title a:hover{color:var(--acid);text-shadow:7px 7px 0 var(--pink),9px 9px 0 var(--blk)}
@@ -53,7 +53,7 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 .mag .play:hover{background:var(--pink);color:var(--blk);box-shadow:6px 6px 0 var(--blk);transform:translate(-2px,-2px)}
 
 /* ——— section heading ——— */
-.sec{font:400 clamp(64px,9vw,144px)/.85 var(--f-hero);text-transform:uppercase;letter-spacing:-.03em}
+.sec{font:400 clamp(64px,9vw,144px)/.85 var(--f-hero);text-transform:uppercase;letter-spacing:.005em}
 .sec span{color:var(--pink)}
 
 /* ——— about ——— */
@@ -109,7 +109,7 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
   .cov{padding-top:var(--s6)}
   .cov-art,.cov-tape{grid-column:1/-1}.cov-tape{margin-top:var(--s6)}
   .cov-photo{box-shadow:7px 7px 0 var(--blk)}
-  .cov-title{font-size:clamp(56px,17vw,96px);top:30px;left:8px;-webkit-text-stroke:1.5px var(--blk);text-shadow:4px 4px 0 var(--acid),6px 6px 0 var(--blk)}
+  .cov-title{font-size:clamp(44px,13vw,80px);top:30px;left:8px;-webkit-text-stroke:1.5px var(--blk);text-shadow:4px 4px 0 var(--acid),6px 6px 0 var(--blk)}
   .tag-issue{font-size:22px;top:-18px;left:-6px}
   .cov-deck{margin-left:0}
   .mag .about{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -140,13 +140,13 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 /* "What on earth is this?" — ChatGPT's intro + the art department sidebar */
 .what{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:var(--s5);padding:var(--s8) var(--m);
   background:var(--pink);background-image:var(--tone);border-bottom:4px solid var(--blk);align-items:start}
-.what-h{grid-column:1/-1;font:400 clamp(56px,8.4vw,136px)/.86 var(--f-hero);text-transform:uppercase;letter-spacing:-.03em;color:var(--pap);
+.what-h{grid-column:1/-1;font:400 clamp(56px,8.4vw,136px)/.86 var(--f-hero);text-transform:uppercase;letter-spacing:.005em;color:var(--pap);
   -webkit-text-stroke:2px var(--blk);text-shadow:6px 6px 0 var(--blk);transform:rotate(-1.5deg);transform-origin:left}
 .what-body{grid-column:1/8;background:var(--pap);border:var(--rule);box-shadow:10px 10px 0 var(--blk);padding:var(--s6) var(--s6) var(--s5);
   font:400 17px/1.6 var(--f-body)}
 .what-body p{margin-bottom:var(--s4)}
 .what-body p:first-child{font:italic 400 clamp(22px,2vw,26px)/1.3 var(--f-ed)}
-.what-body p:last-child{margin:var(--s5) 0 0;font:400 clamp(26px,2.4vw,36px)/1 var(--f-hero);text-transform:uppercase;letter-spacing:-.01em}
+.what-body p:last-child{margin:var(--s5) 0 0;font:400 clamp(26px,2.4vw,36px)/1 var(--f-hero);text-transform:uppercase;letter-spacing:.005em}
 .what-body p:last-child b{font-weight:400;background:var(--acid);padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .what-body a{text-decoration-color:var(--pink);text-decoration-thickness:3px}
 .artdept{grid-column:8/13;background:var(--acid);border:var(--rule);box-shadow:8px 8px 0 var(--blk);padding:var(--s5);transform:rotate(1.4deg);margin-top:var(--s6);
@@ -225,7 +225,7 @@ body.mag{background:var(--turq);color:var(--blk);font:400 16px/1.55 var(--f-body
 .segs{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:stretch}
 .seg{grid-column:span 4;position:relative;background:var(--pap);color:var(--blk);border:var(--rule);box-shadow:6px 6px 0 var(--blk);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);font:400 16px/1.5 var(--f-body)}
 .seg-n{font:500 11px/1 var(--f-mono);letter-spacing:.14em}
-.seg h3{font:400 clamp(30px,2.6vw,42px)/.92 var(--f-hero);text-transform:uppercase;letter-spacing:-.01em;border-bottom:3px solid var(--blk);padding-bottom:var(--s2)}
+.seg h3{font:400 clamp(30px,2.6vw,42px)/.92 var(--f-hero);text-transform:uppercase;letter-spacing:.005em;border-bottom:3px solid var(--blk);padding-bottom:var(--s2)}
 .seg p{max-width:46ch}
 .seg a{text-decoration-thickness:3px;text-decoration-color:currentColor}
 .seg.s1{grid-column:span 5;background:var(--pink)}
