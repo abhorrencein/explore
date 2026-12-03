@@ -384,3 +384,7 @@ main,.essay,.next{overflow-x:clip}
 .foodpage.table .fr-flip{top:0;right:0;background:#F4EF32;color:#111;border:0;border-left:3px solid #111;border-bottom:3px solid #111}
 @media (max-width:767px){.foodpage.table .fr-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4px;padding:4px}.foodpage.table .fr-d{margin-bottom:4px}.fr-stamp{font-size:.5rem;padding:.35rem .45rem}.foodpage.table .fr-d figcaption{padding:.38rem .5rem .34rem}.foodpage.table .fr-d figcaption b{font-size:.98rem}}
 @media (prefers-reduced-motion:reduce){.neon .n1,.neon .n3 i{animation:none}}
+.ig{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;color:inherit}
+.ig svg{flex:none}
+.top .right .ig{margin-left:.9rem}.top .right .ig span{display:none}
+@media (min-width:768px){.top .right .ig span{display:inline}}
