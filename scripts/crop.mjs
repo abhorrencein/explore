@@ -1,49 +1,57 @@
-// Split multi-dish food photos into one entry per dish, and crop faces out of originals.
-// node scripts/crop.mjs  (idempotent: skips crops that exist, face-crops parents once)
+// Food photo cuts: split multi-dish photos into one entry per dish, reframe cluttered or face-bearing shots,
+// and give every cut the house "film" grade (warm, lifted, a touch more colour). See scripts/crops.json.
+// node scripts/crop.mjs            add what's new (idempotent)
+// node scripts/crop.mjs --regrade  re-render every crop with the current grade
 import fs from "node:fs";
 import sharp from "sharp";
-const R = new URL("..", import.meta.url).pathname;
+const R = new URL("..", import.meta.url).pathname, regrade = process.argv.includes("--regrade");
 const spec = JSON.parse(fs.readFileSync(R + "scripts/crops.json", "utf8"));
 const foodF = R + "content/food.json", hiF = R + "i18n/hi.json";
 const food = JSON.parse(fs.readFileSync(foodF, "utf8")), hi = JSON.parse(fs.readFileSync(hiF, "utf8"));
 const IMG = R + "public/img/food/", ORIG = R + "originals/" + food.folder + "/";
 const rid = () => Math.random().toString(36).slice(2, 7);
 const byId = id => food.photos.find(p => p.id === id);
+const S = b => sharp(b, { failOn: "none" });
+const grade = img => img.modulate({ saturation: 1.12, brightness: 1.02 }).linear([1.04, 1.0, 0.93], [6, 3, 4]).gamma(1.06); // 90s print film: warm, soft blacks
 
-async function render(buf, box, id) {
-  const base = sharp(buf, { failOn: "none" }).rotate(), m = await base.metadata();
-  const [W0, H0] = (m.orientation || 1) >= 5 ? [m.height, m.width] : [m.width, m.height];
-  const left = Math.round(box[0] * W0), top = Math.round(box[1] * H0);
-  const width = Math.round((box[2] - box[0]) * W0), height = Math.round((box[3] - box[1]) * H0);
-  const cut = await sharp(buf, { failOn: "none" }).rotate().extract({ left, top, width, height }).toBuffer();
-  const v = rid(), widths = [960, 2400].filter((w, i) => i === 0 || width > 960);
-  for (const w of widths) await sharp(cut).resize({ width: Math.min(w, width) }).webp({ quality: 82 }).toFile(`${IMG}${id}-${v}-${w}.webp`);
-  const tiny = await sharp(cut).resize(24).webp({ quality: 50 }).toBuffer();
-  const { dominant } = await sharp(cut).stats();
-  const hex = "#" + [dominant.r, dominant.g, dominant.b].map(n => n.toString(16).padStart(2, "0")).join("");
-  return { cut, v, w: width, h: height, widths, color: hex, lqip: "data:image/webp;base64," + tiny.toString("base64") };
+async function cut(buf, box) { // box: fractions, or "auto" for an attention-led square
+  const up = await S(buf).rotate().toBuffer({ resolveWithObject: true }), W = up.info.width, H = up.info.height;
+  if (box === "auto") { // attention picks the square, then we step in a little for a tighter, plated frame
+    const s = Math.min(W, H), sq = await S(up.data).resize(s, s, { fit: "cover", position: sharp.strategy.attention }).toBuffer(), i = Math.round(s * .12);
+    return S(sq).extract({ left: i, top: i, width: s - 2 * i, height: s - 2 * i }).toBuffer(); }
+  return S(up.data).extract({ left: Math.round(box[0] * W), top: Math.round(box[1] * H), width: Math.round((box[2] - box[0]) * W), height: Math.round((box[3] - box[1]) * H) }).toBuffer();
 }
-
+async function render(raw, id, old) {
+  const c = await grade(S(raw)).toBuffer({ resolveWithObject: true }), { width, height } = c.info, v = rid();
+  const widths = [960, 2400].filter((w, i) => i === 0 || width > 960);
+  for (const w of widths) await S(c.data).resize({ width: Math.min(w, width) }).webp({ quality: 82 }).toFile(`${IMG}${id}-${v}-${w}.webp`);
+  if (old) for (const w of old.widths || []) fs.rmSync(`${IMG}${id}-${old.v}-${w}.webp`, { force: true });
+  const tiny = await S(c.data).resize(24).webp({ quality: 50 }).toBuffer(), { dominant } = await S(c.data).stats();
+  return { v, w: width, h: height, widths, bytes: c.data.length, color: "#" + [dominant.r, dominant.g, dominant.b].map(n => n.toString(16).padStart(2, "0")).join(""), lqip: "data:image/webp;base64," + tiny.toString("base64"), raw };
+}
+const original = P => fs.readFileSync(ORIG + P.file);
 let made = 0;
 for (const c of spec.crops) {
-  const id = `${c.p}-${c.k}`; if (byId(id)) continue;
-  const P = byId(c.p), r = await render(fs.readFileSync(ORIG + P.file), c.box, id);
-  const { lqip, color, w, h, widths, v } = r;
-  const e = { ...P, id, v, w, h, widths, color, lqip, bytes: r.cut.length, title: c.title, caption: c.caption, origin: c.origin, course: c.course, crop: c.p, reviewed: true };
-  delete e.dup;
-  food.photos.splice(food.photos.indexOf(P) + 1 + made % 1, 0, e); made++;
+  const id = `${c.p}-${c.k}`, ex = byId(id), P = byId(c.p);
+  if (ex && !regrade) continue;
+  const r = await render(await cut(original(P), c.box), id, ex);
+  const words = c.inherit ? { title: P.title, caption: P.caption, how: P.how, origin: P.origin, course: P.course } : { title: c.title, caption: c.caption, how: c.how, origin: c.origin, course: c.course };
+  const meta = { v: r.v, w: r.w, h: r.h, widths: r.widths, color: r.color, lqip: r.lqip, bytes: r.bytes };
+  if (ex) { Object.assign(ex, meta); continue; }
+  const e = { ...P, id, ...meta, ...words, crop: c.p, reviewed: true }; delete e.dup; delete e.faceless; delete e.reframed;
+  food.photos.splice(food.photos.indexOf(P) + 1, 0, e); made++;
   const ph = hi.photos["food/" + c.p] || {};
-  hi.photos["food/" + id] = { ...c.hi, ...(ph.location ? { location: ph.location } : {}) };
+  hi.photos["food/" + id] = c.inherit ? { ...ph } : { ...c.hi, ...(ph.location ? { location: ph.location } : {}) };
 }
-for (const [pid, o] of Object.entries(spec.parents)) {
-  const P = byId(pid); if (o.hide) P.dup = true;
-  if (o.face && !P.faceless) {
-    const file = ORIG + P.file, r = await render(fs.readFileSync(file), o.face, pid);
-    for (const w of P.widths) fs.rmSync(`${IMG}${pid}-${P.v}-${w}.webp`, { force: true });
-    await sharp(r.cut).jpeg({ quality: 92 }).toFile(file + ".tmp"); fs.renameSync(file + ".tmp", file);
-    Object.assign(P, { v: r.v, w: r.w, h: r.h, widths: r.widths, color: r.color, lqip: r.lqip, bytes: fs.statSync(file).size, faceless: true });
-  }
+for (const [pid, o] of Object.entries(spec.parents)) { const P = byId(pid); if (o.hide) P.dup = true; if (o.face && !P.faceless) spec.reframe[pid] = o.face, (spec.faceless ||= []).push(pid); }
+const reframes = [...Object.entries(spec.reframe || {}), ...(spec.auto || []).map(id => [id, "auto"])];
+for (const [pid, box] of reframes) {
+  const P = byId(pid); if (P.reframed && !regrade) continue;
+  const src = P.reframed ? null : original(P); if (!src) continue; // regrade of an already-reframed photo would double-cut; skip
+  const r = await render(await cut(src, box), pid, P);
+  if ((spec.faceless || []).includes(pid)) { const f = ORIG + P.file; await S(await cut(src, box)).jpeg({ quality: 92 }).toFile(f + ".tmp"); fs.renameSync(f + ".tmp", f); P.faceless = true; }
+  Object.assign(P, { v: r.v, w: r.w, h: r.h, widths: r.widths, color: r.color, lqip: r.lqip, bytes: r.bytes, reframed: box === "auto" ? "auto" : true });
 }
 fs.writeFileSync(foodF, JSON.stringify(food, null, 2));
 fs.writeFileSync(hiF, JSON.stringify(hi, null, 1) + "\n");
-console.log("crops added:", made);
+console.log("new crops:", made, regrade ? "(regraded all)" : "");

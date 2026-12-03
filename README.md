@@ -32,5 +32,5 @@ R.'s photo journal, built as a 1990s National Geographic homage. It's a static s
 ## Proof Desk (optional)
 For a big batch, Claude can load new photos onto the Proof Desk artifact (`scripts/proofs.mjs`) for sign-off. Otherwise, review happens in chat. There are no scheduled jobs and no CI.
 
-### Splitting multi-dish photos
-`scripts/crops.json` lists a box per dish (fractions of the upright photo) plus parents to hide or face-crop. `node scripts/crop.mjs` cuts each dish into its own entry (no 1:1 original link) and is safe to re-run. The wall counts dishes as "100+", never a precise number.
+### Splitting, reframing and grading food photos
+`scripts/crops.json` holds every cut: `crops` (one entry per dish, box = fractions of the upright photo; `inherit` reuses the parent's words), `parents` (hide once split, or face-crop), `reframe` (re-cut a photo in place; `faceless` ones also replace the original), `auto` (attention-led square, stepped in). Every cut gets the house film grade (warm, soft blacks, a touch more colour). `node scripts/crop.mjs` adds what's new; `--regrade` re-renders all crops. The wall counts dishes as "100+", never a precise number.
