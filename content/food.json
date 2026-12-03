@@ -3168,9 +3168,9 @@
     {
       "id": "20241214-003928",
       "file": "20241214_003928.jpg",
-      "title": "Smash Burger",
-      "caption": "An American diner technique: a ball of patty is pressed hard onto a searing griddle so its edges spread thin and turn lacy and crisp. Stacked with melted cheese in a soft bun, it arrives wrapped in paper with fries and dip, the universal food of late nights.",
-      "location": "Bangkok",
+      "title": "Impossible Burger",
+      "caption": "The Impossible patty, built in a California lab from soy and coconut fat and coloured with heme so that it sears and 'bleeds' like beef, here smashed hard on a hot griddle until its edges go lacy and crisp. Stacked with cheese in a soft bun and wrapped in paper with fries and dip, it is late-night fuel on Bangkok's backpacker strip.",
+      "location": "Khao San Road, Bangkok",
       "device": "phone",
       "v": "oi6f3",
       "camera": "Samsung Galaxy S22 Ultra",
@@ -3193,7 +3193,7 @@
       "origin": "United States",
       "course": "main",
       "reviewed": true,
-      "how": "Press a ball of patty hard onto a searing griddle, flip, add cheese, stack in a soft bun."
+      "how": "Press a ball of plant-based patty onto a searing griddle, flip, add cheese, stack in a soft bun."
     },
     {
       "id": "20241214-191159",
@@ -3863,8 +3863,8 @@
     {
       "id": "20261124-163606-beancurd",
       "file": "20261124_163606.jpg",
-      "title": "Green Pepper Stir-Fry",
-      "caption": "A Hunan classic of the xiaochao, 'small stir-fry', kind: long green chillies, sliced on the bias and blistered hard in a hammered wok with garlic and soy alongside thin slices, then kept hot over the table's own burner. Smoky, sharp and fragrant with wok heat.",
+      "title": "Hunan Chilli Pork",
+      "caption": "Lajiao chao rou, pork fried with chillies, is the plain-spoken home dish of Hunan, Mao's home province and the hottest kitchen in China. Long green chillies are blistered in a dry wok, then tossed with thin slices of pork, garlic and soy until smoky and glossy, and kept sizzling over the table's own burner.",
       "location": "Singapore",
       "device": "phone",
       "v": "y2dt6",
@@ -3889,7 +3889,7 @@
       "course": "main",
       "reviewed": true,
       "crop": "20261124-163606",
-      "how": "Blister sliced green chillies in a very hot dry wok, add garlic, the slices and soy, toss fast, serve over a burner."
+      "how": "Blister sliced green chillies in a dry wok, fry thin pork slices with garlic, toss together with soy, serve over a burner."
     },
     {
       "id": "20261124-163606-cauli",
@@ -4137,8 +4137,8 @@
     {
       "id": "20261127-150829-paneer",
       "file": "20261127_150829.jpg",
-      "title": "Paneer Makhani",
-      "caption": "The makhani gravy was born in Delhi's Moti Mahal in the years after Partition, when its Punjabi cooks simmered tomatoes with butter and cream. With cubes of fresh paneer instead of chicken, it becomes this: rich, mild and gently sweet, scented with dried fenugreek leaf and swirled with cream.",
+      "title": "Paneer Butter Masala",
+      "caption": "A child of the makhani gravy born in Delhi's Moti Mahal after Partition, when Punjabi cooks simmered tomatoes with butter and cream. Cubes of fresh paneer sit in the smooth orange sauce, rich, mild and gently sweet, scented with dried fenugreek leaf and finished with a swirl of cream. A fixture of every North Indian menu abroad.",
       "location": "Singapore",
       "device": "phone",
       "v": "8po22",
@@ -4162,7 +4162,7 @@
       "course": "main",
       "reviewed": true,
       "crop": "20261127-150829",
-      "how": "Simmer tomatoes with butter and spices, blend smooth, add cream, fenugreek and paneer cubes."
+      "how": "Simmer tomatoes, cashews and spices, blend smooth, finish with butter, cream, kasuri methi and paneer cubes."
     },
     {
       "id": "20261127-150829-dal",
@@ -4227,8 +4227,8 @@
     {
       "id": "20261127-150829-paratha",
       "file": "20261127_150829.jpg",
-      "title": "Paratha",
-      "caption": "The everyday flatbread of North India: unleavened wheat dough folded over itself with ghee, rolled out and cooked on an iron tawa, so that the layers separate into flaky, golden sheets. Cut into wedges, it is used to scoop curries and dal.",
+      "title": "Missi Roti",
+      "caption": "A Punjabi village bread, from the days when wheat was stretched with whatever the field gave: besan, the flour of roasted chickpeas, kneaded with wheat, onion, green chilli, coriander and ajwain, then cooked until it turns golden and freckled. Nutty, earthy and faintly peppery, it is eaten with ghee, dal or a bowl of curry.",
       "location": "Singapore",
       "device": "phone",
       "v": "qvy79",
@@ -4252,7 +4252,7 @@
       "course": "starter",
       "reviewed": true,
       "crop": "20261127-150829",
-      "how": "Roll wheat dough, smear with ghee, fold into layers, roll again and cook on a hot tawa."
+      "how": "Knead besan and wheat flour with onion, chilli, coriander and ajwain, roll out, cook on a tawa or in the tandoor, brush with ghee."
     },
     {
       "id": "20261127-150829-naan",
