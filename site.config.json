@@ -153,5 +153,17 @@
       "No analytics, no cookies, no trackers, no database, no CMS, no login for visitors, no AI running on the site, no API keys."
     ]
   ],
-  "foodIntro": "Not a food blog. Just whatever we've eaten around the world so far: street snacks, national dishes, the odd regret, filed by country.\n\nThese are **phone photos**, shot at the table before the first bite (usually), untouched and straight off the camera roll. The lighting is whatever the restaurant had. The Nikon was not consulted; it was busy being precious.\n\nNo ratings, no stars, no \"hidden gem\". Just what was on the plate, and proof we ate it."
+  "foodIntro": "Not a food blog. Just whatever we've eaten around the world so far: street snacks, national dishes, the odd regret, filed by country.\n\nThese are **phone photos**, shot at the table before the first bite (usually), untouched and straight off the camera roll. The lighting is whatever the restaurant had. The Nikon was not consulted; it was busy being precious.\n\nNo ratings, no stars, no \"hidden gem\". Just what was on the plate, and proof we ate it.",
+  "editorPic": {
+    "src": "/img/home/editor-mx7bwyr4-{w}.webp",
+    "widths": [
+      960,
+      1440
+    ],
+    "w": 1440,
+    "h": 2079,
+    "color": "#959173",
+    "lqip": "data:image/webp;base64,UklGRooDAABXRUJQVlA4WAoAAAAgAAAAFwAAIgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggnAEAAHAIAJ0BKhgAIwA+0VqiTaglIqIqqgEAGglsAJ0zR0PXNHRXfAENJTgjgVwEqsbtyvbI3LUGL7bEFDxpFfN7FIXsy/rgVnFyykPaJIAA/pkpJEAdPQLI9g1jw7M3E3W2a8Lo+ZwaP6DCYTZ9UtUFQ+9AKCw7a31xQ29cS34cV5UqrrOPDqTnkTg14ZEff1Bgf/OvYc9w3r4UQpNbW/8rnjZgTf0CkX8s8RR7S57c3DRlBERRAtZeZYg0v8iNBefHhZefe2f7fdjAMyL/YOsRfv/g3/AFbex371xkKDeF6fu3rBIdn6tEHGwZ8AJwaGDrwjORSfPBA/34qQKvNaKDb5zXJkPBodwl04be8+O8t5VlcMv5ZR0XWXawMSrolY27m2sy/eSOw6n95rkSPcjZiTkjNy8XPWEhdb2sdGSlPoHLonLQz5jpAosAGPto49agEPhBmsGo4HRtQoEJHZsn1GOWcHWd3vHyv/Wk67VPiII+5wQJaS/6M39gBVsDGVGPYht2+5QaQfOzclHhLVgchK3U5RjPSfMEKttAAAA=",
+    "caption": ""
+  }
 }
