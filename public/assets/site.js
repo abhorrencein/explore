@@ -342,6 +342,16 @@ function toast(msg) {
   const sl = document.querySelectorAll(".safelight"), lamp = on => { root.classList.toggle("darkroom", on); sl.forEach(b => b.setAttribute("aria-pressed", on)); try { localStorage.setItem("ig-safelight", on ? "on" : "off"); } catch {} };
   try { if (localStorage.getItem("ig-safelight") === "on") lamp(true); } catch {}
   sl.forEach(b => b.addEventListener("click", () => lamp(!root.classList.contains("darkroom"))));
+  // the cord: hangs from the masthead on every page; pull it down to switch the safelight
+  const cord = document.createElement("button"); cord.type = "button"; cord.className = "cord"; cord.setAttribute("aria-label", "Pull the safelight cord"); cord.title = "Safelight: pull";
+  cord.innerHTML = '<span class="cord-line"></span><span class="cord-bead"></span>'; document.body.append(cord);
+  const pull = () => { lamp(!root.classList.contains("darkroom")); cord.setAttribute("aria-pressed", root.classList.contains("darkroom")); };
+  cord.setAttribute("aria-pressed", root.classList.contains("darkroom"));
+  let y0 = null, dy = 0, dragged = false;
+  cord.addEventListener("pointerdown", e => { y0 = e.clientY; dy = 0; dragged = false; cord.setPointerCapture(e.pointerId); cord.classList.add("held"); });
+  cord.addEventListener("pointermove", e => { if (y0 == null) return; dy = Math.max(0, Math.min(70, e.clientY - y0)); if (dy > 4) dragged = true; cord.style.setProperty("--pull", dy + "px"); });
+  cord.addEventListener("pointerup", () => { if (y0 == null) return; if (!dragged || dy > 24) pull(); y0 = null; cord.classList.remove("held"); cord.style.setProperty("--pull", "0px"); cord.classList.add("snap"); setTimeout(() => cord.classList.remove("snap"), 450); });
+  cord.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pull(); cord.classList.add("snap"); setTimeout(() => cord.classList.remove("snap"), 450); } });
   // a section's own tab icon, and a plea when you wander off
   const ico = food ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#111"/><path d="M10 5v9a3 3 0 0 0 3 3v10M10 5v7M13 5v7M16 5v9a3 3 0 0 1-3 3M23 5c-3 3-3 9 0 11v11" fill="none" stroke="#F4EF32" stroke-width="2.4" stroke-linecap="round"/></svg>'
     : vol ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="3" fill="#111"/><rect x="5" y="9" width="22" height="6" fill="#F4EF32"/><circle cx="11" cy="20" r="3" fill="#F7F3E9"/><circle cx="21" cy="20" r="3" fill="#F7F3E9"/></svg>' : null;
