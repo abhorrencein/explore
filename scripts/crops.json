@@ -1459,6 +1459,27 @@
     "caption": "मोटा कटा बैंगन, हल्के घोल में डुबोकर तब तक तला जाता है जब तक बाहर सुनहरा और चटकता न हो जाए और भीतर का गूदा लगभग मलाई-सा न पिघल जाए। दक्षिण वियतनाम में इसे डुबोने के लिए नुओक चाम या मिर्च-सोया के साथ परोसा जाता है, देश की बौद्ध शाकाहारी रसोइयों का प्रिय।",
     "how": "बैंगन मोटा काटो, मसालेदार घोल में लपेटो, सुनहरा तलो, डिप के साथ परोसो।"
    }
+  },
+  {
+   "p": "screenshot-20261203-144322-cropped",
+   "k": "latte",
+   "box": [
+    0.52,
+    0.26,
+    0.86,
+    0.99
+   ],
+   "title": "Latte",
+   "origin": "Italy",
+   "course": "drink",
+   "caption": "The second cup at Sokopo, poured with a heart. A latte is the flat white's milkier, foamier relative: the same espresso, more milk, a deeper cap of foam. In Italy, caffè latte simply means coffee with milk, and ordering just a 'latte' there gets you a glass of milk.",
+   "how": "Pull a shot of espresso, add plenty of steamed milk, finish with a layer of foam and a poured heart.",
+   "hi": {
+    "title": "लाते",
+    "origin": "इटली",
+    "caption": "सोकोपो का दूसरा कप, दिल के साथ डाला गया। लाते फ़्लैट व्हाइट का ज़्यादा दूध और झाग वाला रिश्तेदार है: वही एस्प्रेसो, ज़्यादा दूध, झाग की गहरी टोपी। इटली में 'कफ़े लाते' का मतलब बस दूध वाली कॉफ़ी है, और वहाँ सिर्फ़ 'लाते' माँगने पर दूध का गिलास मिलता है।",
+    "how": "एस्प्रेसो का शॉट, ढेर सारा भाप वाला दूध, ऊपर झाग की परत और डाला हुआ दिल।"
+   }
   }
  ],
  "reframe": {

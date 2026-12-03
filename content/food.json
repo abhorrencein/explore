@@ -5085,6 +5085,37 @@
       "reviewed": true,
       "how": "Bake light sponge layers, fill with cream, coat in grated coconut and a sweet crumble.",
       "reframed": true
+    },
+    {
+      "id": "screenshot-20261203-144322-cropped-latte",
+      "file": "Screenshot_20261203-144322_cropped.png",
+      "title": "Latte",
+      "caption": "The second cup at Sokopo, poured with a heart. A latte is the flat white's milkier, foamier relative: the same espresso, more milk, a deeper cap of foam. In Italy, caffè latte simply means coffee with milk, and ordering just a 'latte' there gets you a glass of milk.",
+      "location": "Sokopo, Singapore",
+      "note": "Sokopo coffee i think their original flat white, also the dessert is a coconut kinda cake they had (u gotta chek their menu)",
+      "device": "phone",
+      "v": "36oja",
+      "camera": "Samsung Galaxy S22 Ultra",
+      "lens": "",
+      "focal": "",
+      "aperture": "",
+      "shutter": "",
+      "iso": "",
+      "w": 490,
+      "h": 592,
+      "widths": [
+        960
+      ],
+      "ext": "webp",
+      "color": "#180808",
+      "lqip": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAADwBgCdASoYAB0APtFcpU6oJSMiKAqpABoJbACdOUFSfkBxkfKc0Ijm3mnTVay3zieSO7vHMQsdRL8XLPBsDk0AAP5g6+/VBN5JhgPPhtin4Gcd2L7/6ez7eKebkFV2brC5R/hAYNqnZuBfgzO7XFDZfXzBDgtIYc0Va2G58cGMAEaCAgxcgc4y4iLhyFT7snPDEzeYVKVKeSgSEukzwheV1YIhLBgQTy+puAy6+tt4AQ4p6PO6uoTECkxdepogyFQotUWUuL72UDhlA/UYocJ8bVfmug6lIOrW3We36zaJ8gRoQcpWs0r/dF2HZu/PX0xMkqJ3femnwLBuvCDqo+wU/6w9gPAnkI6sc5AzhTYBntl8bqgAAA==",
+      "bytes": 616035,
+      "origin": "Italy",
+      "course": "drink",
+      "country": "Singapore",
+      "reviewed": true,
+      "how": "Pull a shot of espresso, add plenty of steamed milk, finish with a layer of foam and a poured heart.",
+      "crop": "screenshot-20261203-144322-cropped"
     }
   ]
 }
