@@ -461,8 +461,8 @@
     {
       "id": "20261129-144406-noodles",
       "file": "20261129_144406.jpg",
-      "title": "Hand-Pulled Noodles",
-      "caption": "Wheat dough is stretched, folded and slapped against the counter until it gives way to long, even ribbons, a craft with roots in the noodle kitchens of northern China, here performed at the table with a flourish. Dropped into the hotpot, they turn bouncy, slippery and chewy.",
+      "title": "Lotus Root Slices",
+      "caption": "Lotus root, the rhizome of the sacred lotus, grows in the mud of ponds across China; cut crosswise it reveals a lace of air channels. Served raw on ice at the hotpot table, the slices are dropped into the broth for a minute and come out still crisp, sweet and starchy, holding the broth in their holes.",
       "location": "Haidilao, Singapore",
       "device": "phone",
       "v": "w5mdk",
@@ -484,9 +484,9 @@
       "country": "Singapore",
       "reviewed": true,
       "origin": "China",
-      "course": "main",
+      "course": "starter",
       "crop": "20261129-144406",
-      "how": "Stretch, fold and slap wheat dough into long ribbons, drop straight into the boiling pot."
+      "how": "Peel the root, slice it thin across the grain, keep on ice, cook briefly in the boiling hotpot."
     },
     {
       "id": "20261129-144406-rolls",
@@ -582,7 +582,7 @@
       "file": "20240928_153353.jpg",
       "title": "Cà Phê Sữa Đá",
       "caption": "The French brought coffee to Vietnam in the 1850s; the Vietnamese made it their own. Dark, robusta-heavy grounds drip slowly through a small metal phin onto a layer of sweetened condensed milk, a habit born when fresh milk was scarce, then the mix is stirred and poured over ice. Bitter, chocolatey and syrup-sweet, it fuels Saigon's pavements from dawn.",
-      "location": "",
+      "location": "The Coffee Bean & Tea Leaf, Vietnam",
       "device": "phone",
       "v": "kkbt8",
       "camera": "Samsung Galaxy S22 Ultra",
@@ -1301,8 +1301,8 @@
     {
       "id": "20260107-193021",
       "file": "20260107_193021.jpg",
-      "title": "Vegetable Kottu",
-      "caption": "You hear kottu before you see it. After dark, Sri Lanka's street cooks chop godamba roti on a hot iron griddle with vegetables, onion, chilli and curry, their two steel blades clattering out a rhythm that carries down the block. The result is smoky, spicy and chewy, served on a banana leaf with a ladle of curry alongside.",
+      "title": "String Hopper Kottu",
+      "caption": "Kottu made not from roti but from string hoppers, idiyappam, the steamed nests of rice-flour noodles eaten at Sri Lankan breakfasts. Chopped on a hot griddle with vegetables, onion, chilli and curry, the short strands turn soft, spiced and slightly smoky; it is served on a banana leaf with curry alongside.",
       "location": "Wew Thawulla Restaurant, Sigiriya",
       "device": "phone",
       "v": "l8pja",
@@ -1326,7 +1326,7 @@
       "reviewed": true,
       "origin": "Sri Lanka",
       "course": "main",
-      "how": "Shred roti, then chop it on a hot griddle with vegetables, spices and curry, blades clattering."
+      "how": "Steam string hoppers, break them up, then chop on a hot griddle with vegetables, spices and curry."
     },
     {
       "id": "20260110-165753",
@@ -1995,9 +1995,9 @@
     {
       "id": "20230707-224950",
       "file": "20230707_224950.jpg",
-      "title": "Brown Sugar Boba",
-      "caption": "Taiwan, homeland of bubble tea, produced this variation in the 2010s: thick brown-sugar syrup is swirled down the inside of the cup so it streaks like tiger stripes through cold fresh milk, over warm, chewy tapioca pearls simmered in the same syrup. Shaken, sipped and chewed through a fat straw.",
-      "location": "Dubai",
+      "title": "Black Sugar Boba Milk",
+      "caption": "Taiwan, homeland of bubble tea, produced this variation in the 2010s, and Tiger Sugar of Taichung made it famous: thick black-sugar syrup swirled down the inside of the cup so it streaks like tiger stripes through cold fresh milk, over warm, chewy tapioca pearls simmered in the same syrup. Shaken, sipped and chewed through a fat straw.",
+      "location": "Tiger Sugar, Dubai",
       "device": "phone",
       "v": "muovz",
       "camera": "Samsung Galaxy S22 Ultra",
@@ -2020,7 +2020,7 @@
       "origin": "Taiwan",
       "course": "drink",
       "reviewed": true,
-      "how": "Simmer tapioca pearls in brown-sugar syrup, smear syrup up the cup's walls, add pearls, then cold milk."
+      "how": "Simmer tapioca pearls in black-sugar syrup, smear syrup up the cup's walls, add pearls, then cold milk and cream mousse."
     },
     {
       "id": "20230716-100634",
@@ -2537,7 +2537,7 @@
       "file": "20241206_193312.jpg",
       "title": "Hainan Kopi",
       "caption": "Hainanese immigrants who cooked aboard British ships and in colonial households gave Malaysia its kopi. Robusta beans are roasted with butter and sugar for a dark, caramel edge, brewed through a cloth sock and sweetened with condensed milk. To take away, it is handed over iced in a plastic bag with a straw, the street's own cup.",
-      "location": "Kuala Lumpur",
+      "location": "S.Tea, Kuala Lumpur",
       "device": "phone",
       "v": "nqo1d",
       "camera": "Samsung Galaxy S22 Ultra",
@@ -3050,7 +3050,7 @@
       "file": "20241213_150753.jpg",
       "title": "Som Tam",
       "caption": "Green papaya salad from Isan, the dry north-east of Thailand bordering Laos. Shredded unripe papaya is pounded in a clay mortar with lime, chilli, garlic, palm sugar, tomato, long beans and roasted peanuts; the name means 'sour pounded'. Hot, sour, sweet and salty at once, crunchy and loud, it is eaten with sticky rice by hand.",
-      "location": "Bangkok",
+      "location": "Mango Tree, Bangkok",
       "device": "phone",
       "v": "oi3du",
       "camera": "Samsung Galaxy S22 Ultra",
@@ -3110,7 +3110,7 @@
       "file": "20241213_150940.jpg",
       "title": "Pad Thai",
       "caption": "Promoted in the 1930s and 40s by Prime Minister Plaek Phibunsongkhram as a dish of national unity, pad Thai became the country's emblem. Flat rice noodles are stir-fried with tamarind, palm sugar and chilli, tossed with tofu and vegetables, and finished at the table with crushed peanuts, bean sprouts, spring onion and a squeeze of lime.",
-      "location": "Bangkok",
+      "location": "Mango Tree, Bangkok",
       "device": "phone",
       "v": "oi4y2",
       "camera": "Samsung Galaxy S22 Ultra",
@@ -3863,8 +3863,8 @@
     {
       "id": "20261124-163606-beancurd",
       "file": "20261124_163606.jpg",
-      "title": "Dry-Pot Beancurd with Green Chillies",
-      "caption": "Dry-pot cooking, ganguo, comes from the Hunan and Sichuan kitchens: ingredients are stir-fried with little sauce and brought to the table still sizzling in a small wok over its own burner. Here beancurd is tossed with long green chillies, garlic and soy until blistered and glossy, smoky and sharp.",
+      "title": "Green Pepper Stir-Fry",
+      "caption": "A Hunan classic of the xiaochao, 'small stir-fry', kind: long green chillies, sliced on the bias and blistered hard in a hammered wok with garlic and soy alongside thin slices, then kept hot over the table's own burner. Smoky, sharp and fragrant with wok heat.",
       "location": "Singapore",
       "device": "phone",
       "v": "y2dt6",
@@ -3889,7 +3889,7 @@
       "course": "main",
       "reviewed": true,
       "crop": "20261124-163606",
-      "how": "Stir-fry beancurd hard with green chillies, garlic and soy, transfer to a small wok kept hot on a burner."
+      "how": "Blister sliced green chillies in a very hot dry wok, add garlic, the slices and soy, toss fast, serve over a burner."
     },
     {
       "id": "20261124-163606-cauli",
@@ -4197,8 +4197,8 @@
     {
       "id": "20261127-150829-kadai",
       "file": "20261127_150829.jpg",
-      "title": "Kadai Vegetables",
-      "caption": "Named for the kadai, the deep iron wok of North Indian kitchens, in which it is cooked hot and fast. Vegetables are tossed with tomato, onion and capsicum in a freshly pounded masala of coriander seed and dried red chilli, giving a thick, coarse, aromatic coating rather than a gravy.",
+      "title": "Aloo Gobi",
+      "caption": "Potato and cauliflower, the two most dependable vegetables of the North Indian winter, cooked dry with onion, tomato, ginger, turmeric and garam masala until the florets brown at the edges and the potatoes turn soft and golden. Humble, everyday and found on every Punjabi table, it is finished with fresh coriander and a slit green chilli.",
       "location": "Singapore",
       "device": "phone",
       "v": "b1euc",
@@ -4222,7 +4222,7 @@
       "course": "main",
       "reviewed": true,
       "crop": "20261127-150829",
-      "how": "Pound coriander seed and dried chilli, fry with onion and tomato in a kadai, toss in vegetables and capsicum."
+      "how": "Fry cumin, onion, ginger and tomato, add turmeric and spices, then potato and cauliflower; cook covered until tender, finish with garam masala and coriander."
     },
     {
       "id": "20261127-150829-paratha",
@@ -4257,8 +4257,8 @@
     {
       "id": "20261127-150829-naan",
       "file": "20261127_150829.jpg",
-      "title": "Garlic Naan",
-      "caption": "Naan came to India from Persia with the courts of the Delhi Sultanate. Leavened dough is slapped against the inner wall of a clay tandoor, where it puffs and chars in seconds, then brushed with butter and scattered with chopped garlic. Torn by hand, it carries everything else on the table.",
+      "title": "Butter Naan",
+      "caption": "Naan came to India from Persia with the courts of the Delhi Sultanate. Leavened dough is slapped against the inner wall of a clay tandoor, where it puffs and chars in seconds, then brushed generously with butter. Torn by hand, it carries everything else on the table.",
       "location": "Singapore",
       "device": "phone",
       "v": "thrcy",
@@ -4283,7 +4283,7 @@
       "course": "starter",
       "reviewed": true,
       "crop": "20261127-150829",
-      "how": "Slap leavened dough onto the tandoor wall, pull it off charred and puffed, brush with garlic butter."
+      "how": "Slap leavened dough onto the tandoor wall, pull it off charred and puffed, brush with melted butter."
     },
     {
       "id": "20261129-183551",

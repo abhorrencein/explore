@@ -386,3 +386,23 @@ html.js .unravel:not(.open) .what-body{display:none}
 .food-tease b{font:400 clamp(40px,5vw,72px)/.9 var(--f-hero);text-transform:uppercase}
 .ft-s{font:italic 400 clamp(16px,1.3vw,20px)/1.3 var(--f-ed)}
 .food-tease .hph{flex:0 1 180px;aspect-ratio:1 !important;border:var(--rule)}
+/* ——— food: the late-night neon window ——— */
+.food-tease.ft-neon{display:grid;grid-template-columns:minmax(300px,.85fr) 1.6fr;align-items:center;gap:var(--s6);padding:var(--s7) 0 var(--s7) var(--m);background:#120d18 radial-gradient(ellipse at 20% 30%,#2a1838 0,#120d18 65%);border-top:4px solid var(--blk);border-bottom:4px solid var(--blk);overflow:hidden}
+.ft-neon .ft-sign{display:grid;justify-items:start;gap:var(--s4);text-decoration:none;color:#fff}
+.ft-neon .neon{justify-items:start}
+.ft-neon .neon .n1{font-size:clamp(4rem,9vw,8rem)}
+.ft-neon .neon .n2{font-size:clamp(2rem,3.6vw,3.2rem);margin-left:.3em}
+.ft-go{font:400 clamp(18px,1.6vw,24px)/1 var(--f-hero);text-transform:uppercase;letter-spacing:.04em;background:var(--acid);color:var(--blk);border:var(--rule);box-shadow:6px 6px 0 #F5228D;padding:var(--s3) var(--s5);transition:transform .15s}
+.ft-sign:hover .ft-go{transform:translate(-2px,-2px)}
+.ft-rail-w{min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%)}
+.ft-rail{display:flex;gap:var(--s4);width:max-content;animation:ftrail 60s linear infinite;padding:var(--s2) 0 var(--s5)}
+.ft-rail-w:hover .ft-rail{animation-play-state:paused}
+@keyframes ftrail{to{transform:translateX(-50%)}}
+.ft-t{position:relative;flex:0 0 auto;width:clamp(150px,14vw,220px);border:3px solid var(--blk);box-shadow:0 0 0 2px var(--c),0 0 22px -4px var(--c);text-decoration:none;background:#000}
+.ft-t:nth-child(even){transform:translateY(18px)}
+.ft-t .hph{aspect-ratio:4/5 !important}
+.ft-t b{position:absolute;left:0;right:0;bottom:0;background:var(--c);color:var(--blk);border-top:3px solid var(--blk);font:400 15px/1.05 var(--f-hero);text-transform:uppercase;padding:6px 8px}
+@media (max-width:860px){.food-tease.ft-neon{grid-template-columns:1fr;padding:var(--s6) 0}.ft-neon .ft-sign{padding:0 var(--m)}}
+@media (prefers-reduced-motion:reduce){.ft-rail{animation:none}}
+.food-tease.ft-neon>a.ft-sign{background:none;border:0;box-shadow:none;padding:0;transform:none}
+@media (max-width:860px){.food-tease.ft-neon>a.ft-sign{padding:0 var(--m)}.ft-neon .neon .n1{font-size:clamp(3.4rem,16vw,5rem)}}
