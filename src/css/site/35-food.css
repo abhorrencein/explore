@@ -22,3 +22,7 @@
 .ig svg{flex:none}
 .top .right .ig{margin-left:.9rem}.top .right .ig span{display:none}
 @media (min-width:768px){.top .right .ig span{display:inline}}
+/* repeat dishes: a "2nd helping" ticket, bottom-right, opposite the origin stamp */
+.fr-encore{position:absolute;top:0;right:0;z-index:2;font:600 .58rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#111;background:var(--c,#F4EF32);padding:.42rem .6rem;border-left:2px dashed rgba(17,17,17,.55)}
+.mb-also{opacity:.85}
+@media (max-width:767px){.fr-encore{font-size:.5rem;padding:.35rem .45rem}}
