@@ -3501,6 +3501,40 @@
       "dup": true
     },
     {
+      "id": "img-20241207-wa0023-hummus",
+      "file": "IMG-20241207-WA0023.jpeg",
+      "title": "Hummus",
+      "caption": "The fourth bowl of the KL mezze: chickpeas blended smooth with tahini and lemon, a pool of olive oil on top, a carrot curl standing guard.",
+      "location": "Kuala Lumpur",
+      "device": "phone",
+      "v": "llvyn",
+      "camera": "Samsung Galaxy S22 Ultra",
+      "lens": "",
+      "focal": "23mm eq.",
+      "aperture": "ƒ/1.8",
+      "shutter": "1/50",
+      "iso": 531,
+      "w": 766,
+      "h": 616,
+      "widths": [
+        960
+      ],
+      "ext": "webp",
+      "color": "#f8c898",
+      "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABQBgCdASoYABMAPtFcqE4oJSQiKAqpABoJbACdMoSBeN+0EBpjrixZG2zd4d4ATT18F+Q6iPKkdlqSYAD+BXS5XkbXRVCRc7ATsiJT5VuA4+n3bbMIrhLoupCwirLD+67Rx+98c5AhXgkgb5ZUjt5Mdy1VCLJvT1zONrGQZzDFvEUeMidTsYOV01JL9e0NEkU1+Y8x3YfuKfBnuK78+5kYjhyvwu2a+rbidlHt4g7oGPHiuL10wgpjxpQVTw56j/gpgAAA",
+      "bytes": 45869,
+      "country": "Malaysia",
+      "origin": "the Levant",
+      "course": "starter",
+      "reviewed": true,
+      "crop": "img-20241207-wa0023",
+      "how": "Simmer chickpeas until very soft, blend with tahini, lemon, garlic and ice water, finish with olive oil.",
+      "moods": [
+        "savoury",
+        "creamy"
+      ]
+    },
+    {
       "id": "img-20241207-wa0023-khubz",
       "file": "IMG-20241207-WA0023.jpeg",
       "title": "Khubz",
@@ -3642,7 +3676,7 @@
       "file": "20241208_210011.jpg",
       "title": "Thakali Thali",
       "caption": "The Thakali come from the Kali Gandaki valley, on the old salt route between Tibet and India, and their set meal fed the caravans passing through Mustang. It is now the standard of a good Nepali lunch: rice, black-lentil dal, seasonal vegetables, greens, sharp pickles and papad on a metal plate, refilled until you surrender. Jimbu Thakali takes its name from jimbu, a dried Himalayan herb used to temper the dal.",
-      "location": "Kuala Lumpur",
+      "location": "de' Kasthamandap, Kuala Lumpur",
       "device": "phone",
       "v": "ole9h",
       "camera": "Samsung Galaxy S22 Ultra",
@@ -5739,32 +5773,42 @@
     {
       "id": "screenshot-20261204-182327-cropped",
       "file": "Screenshot_20261204-182327_cropped.png",
-      "title": "Screenshot 20261204-182327 cropped",
-      "caption": "",
-      "location": "",
+      "title": "Iced Latte",
+      "caption": "Espresso settling down through cold milk and ice, on a table wrapped in rose-print paper. The Wi-Fi slip under it said Percent, Phạm Ngũ Lão: Kyoto's % Arabica, pouring in the backpacker quarter of Saigon.",
+      "location": "% Arabica, Phạm Ngũ Lão, Ho Chi Minh City",
       "device": "phone",
-      "v": "zx2at",
+      "v": "jvv33",
       "camera": "Samsung Galaxy S22 Ultra",
       "lens": "",
       "focal": "",
       "aperture": "",
       "shutter": "",
       "iso": "",
-      "w": 1440,
-      "h": 1946,
+      "w": 1123,
+      "h": 1362,
       "widths": [
         960,
-        1440
+        2400
       ],
       "ext": "webp",
-      "color": "#9a806b",
-      "lqip": "data:image/webp;base64,UklGRggDAABXRUJQVlA4WAoAAAAgAAAAFwAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggGgEAAPAFAJ0BKhgAIAA+0VqqTaglJCIoCqkAGglAE6ZQDOAqr0nU7bW5ZMxY6RZFFoaxnyUSmGHWY1owAPoMrvDpFBPnv4Wg9I1NKX+NrhECpKMiSfxfkvjKX+Zwy3jTpIhFDU+As61/9Xsb5PW0yiFg+p8KRmon5ioyAAl9AZInXcOO/FcdgYU+lDEAZw0+jv5HBLg6vz/ayzWqF51o2abzCD+i7aDlZAjF/0GfjQBIGmfpVvjif2cAIAM+OHGY7AQM+gCq6hAj3fcAYSrNTk5Z6w+zMkL3btjbsf3dEnkCSv/jIz+m+O8y8s/xpm0oidAg1qJZj/KmLAhAIbrgWv8GPD6nqrwTxfhQBhR0wuJ72dDrCMY+7Q5fAHP8AA==",
-      "bytes": 2351690
+      "color": "#c87838",
+      "lqip": "data:image/webp;base64,UklGRioBAABXRUJQVlA4IB4BAAAQBwCdASoYAB0APtFepk6oJSMiKAqpABoJaACdMoR7Pf/2P/aIu2DJKtHBSqv2o0ZXGzD85N55mtBLSVzs/Ye7gADyf0svMmYVSl6DqkIIVqZmllrkHDZskMxpPdQ6ATpZafwRl4SblhophLFmNJuqrN/U1EY4DH+4PxksMCNkfwQlZ5btqwbK6HmE+ywY4iXZPyAfEfPGoGjDm0d7DriaMPRdj9d6imLB8hkWmDcMKfuBlme8UngaxsWWAK467MviE4D3eTkVdmZf4cr8sykERZcQXn/qpHTxbBMPhmVvy8HE5Fei/WdPUzpvOMslZ7pbZrVjRh0d3QI4YyrdpyJRUBhzWWv2QFTXdYgAEy9lM1TLJ873ID80GcJmcAAA",
+      "bytes": 2407365,
+      "origin": "Italy, by way of the fridge",
+      "how": "Pull a shot of espresso and pour it over ice and cold milk; don't stir, let it bleed.",
+      "country": "Vietnam",
+      "course": "drink",
+      "moods": [
+        "caffeinated",
+        "creamy"
+      ],
+      "reviewed": true,
+      "reframed": true
     },
     {
       "id": "screenshot-20261204-182550-cropped",
       "file": "Screenshot_20261204-182550_cropped.png",
-      "title": "Screenshot 20261204-182550 cropped",
+      "title": "Lebanese Mezze",
       "caption": "Lebanese restaurant near that big ass christmas tree in KLL",
       "location": "",
       "device": "phone",
@@ -5784,12 +5828,14 @@
       "ext": "webp",
       "color": "#755e46",
       "lqip": "data:image/webp;base64,UklGRrICAABXRUJQVlA4WAoAAAAgAAAAFwAADgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggxAAAAPAEAJ0BKhgADwA+0VSjS6gkoyGwCAEAGglqAJ0vXj+TymTtH59lqA2oljiPPnKw8AD+8zXguXYGZIfwGc51ctRjeDgZYuqjth6X7rI4bkCsZmWT4dCp4Qb+xUkXKZv/m+rnifJ+Zc087wf5tEl/vLt0wpBse9l/zzV74upvZJz5KcUbNMAwBQClCa1V4XmPMUa7glrExl9NX/5noBqaCb6bqRR9SPtonqfhsII/ns4VFkkPh8hXKsI5FNXKsmQPCoSCSAA=",
-      "bytes": 1759384
+      "bytes": 1759384,
+      "reviewed": true,
+      "dup": true
     },
     {
       "id": "screenshot-20261204-182710-cropped",
       "file": "Screenshot_20261204-182710_cropped.png",
-      "title": "Screenshot 20261204-182710 cropped",
+      "title": "Thakali Thali",
       "caption": "De Kasthamandap thakali thali",
       "location": "",
       "device": "phone",
@@ -5809,12 +5855,14 @@
       "ext": "webp",
       "color": "#774c2c",
       "lqip": "data:image/webp;base64,UklGRvICAABXRUJQVlA4WAoAAAAgAAAAFwAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggBAEAADAGAJ0BKhgAIAA+0VKgS6gkoyGwCAEAGgloAJ05QVS1KuGLLJYQSxpPeDIMlQbp8Oxxlrj0Q0OWswAA/cPONqSc0Kh8sJPO3VkK5dZ3zXTKOrimwtDKd9SYOxHUYAKGGcf2AiXhCcwF7feaabMODBL83nHNWmqsOKHax8Y9qp43HX+x5r9TOsxpX0nQYlg+2RXmisHFX+auscZhXLpCVN5NpBoXmb2ZWFqnQ0qcrnEhSgLX/M0geP159hCCxi/3PJLtG2EdyXbt2feSbZ9fJWcxoLaLlc8I2k7IU2UFWUF2aI/PrdP+w6jd2c9fbpoqYpyXOR6mOePN361K8jjXGUA6gAAA",
-      "bytes": 3140974
+      "bytes": 3140974,
+      "reviewed": true,
+      "dup": true
     },
     {
       "id": "screenshot-20261204-182901-cropped",
       "file": "Screenshot_20261204-182901_cropped.png",
-      "title": "Screenshot 20261204-182901 cropped",
+      "title": "Mozzarella Sticks & Pizza",
       "caption": "",
       "location": "",
       "note": "Some Pizzeria in BKK which had some spicy neapolitan style pizza quite good",
@@ -5835,7 +5883,9 @@
       "ext": "webp",
       "color": "#5d5044",
       "lqip": "data:image/webp;base64,UklGRsoCAABXRUJQVlA4WAoAAAAgAAAAFwAAEQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg3AAAABAGAJ0BKhgAEgA+0VqnTigko6IoCqkAGgliAKwVCAU/4QvJathj4gne2O3o5j0ek8NFYvHsdWr7AAD+wg2Ij+Pd+3JrzLniYHD2qdASEKxsLscP0bu9G2FT0OGxOVo0cuWVo4ZOsTY3iStDbJQeLSJzC9OlmuiuqRM5G6WvukU1ZkewAjbveul4ggElGO9uLYGYHFWC6oe7h3hHHY/9X10SX8D+50uB/bnbujdtiODJ54vyerdnaPye7oOB9V1ofMTm+GXaqBHsi7Zx0UDdEXza1WS1W93eribgAAA=",
-      "bytes": 2359794
+      "bytes": 2359794,
+      "reviewed": true,
+      "dup": true
     },
     {
       "id": "20241215-101252",
